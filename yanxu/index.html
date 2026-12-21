@@ -1,4 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url=https://summer-pasta-cubic-jackie.trycloudflare.com/"><title>研序 · 工作台入口</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>研序 · 工作台入口</title>
 <style>body{background:#f4f5ef;color:#183e39;font:16px/1.8 system-ui;margin:10vh auto;max-width:660px;padding:24px}h1{font-size:clamp(34px,6vw,56px);line-height:1.2}a{color:inherit}main{border-top:1px solid;margin-top:42px;padding:24px 0}main a{background:#183e39;color:white;padding:12px 22px;text-decoration:none;display:inline-block}small{letter-spacing:.15em}</style>
 <a href="../#projects">← 李立宏　/　项目经历</a><main><small>YANXU　/　V2.0</small><h1>研序研发工作台</h1><p>需求管理、交付批次、版本评审与材料归档</p>
-<p>正在前往研序登录页，请使用已授权账号登录。</p><a href="https://summer-pasta-cubic-jackie.trycloudflare.com/" rel="noreferrer">进入工作台 ↗</a></main></html>
+<p id="notice">正在检查工作台连接…</p><a href="./" id="retry">重新连接</a>
+<script>
+const url="https://precious-pendant-lets-nancy.trycloudflare.com/";
+async function check(){
+ try{
+ const r=await fetch(url+'online',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ if(r.ok&&await r.text()==='yanxu-v2'){location.replace(url);return}
+ }catch{}
+ document.getElementById('notice').textContent='工作台暂时离线，请稍后重试。若你正在运行研序的电脑上，可直接打开本机服务。';
+ document.querySelector('main').insertAdjacentHTML('beforeend','　<a href="http://127.0.0.1:18885/" rel="noreferrer">打开本机服务</a>');
+}
+document.getElementById('retry').href='./?retry='+Date.now();check()
+</script></main></html>
