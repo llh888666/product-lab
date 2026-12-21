@@ -1,22 +1,112 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Token 模型路由 · 李立宏</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI Token · 模型服务</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#162e43;font:15px/1.7 Arial,"Microsoft YaHei",sans-serif}header{background:#10283c;color:white}header div,main{max-width:1180px;margin:auto;padding:18px 5%}a{color:inherit;text-decoration:none}header div,.split,.controls,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header span,small{font-size:13px}header span{color:#a8dcd8}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;line-height:1.25;margin:12px 0}h2{font-size:21px;margin:0 0 14px}p{margin:8px 0 16px}main{padding-bottom:64px}main>small{display:block;color:#02746c;margin-top:15px;font-weight:bold;letter-spacing:.12em}nav{justify-content:flex-start;gap:22px;border-bottom:1px solid #c4d1de;padding:8px 0 15px;margin-bottom:20px}nav a:hover,summary{color:#07675e}section{background:white;padding:clamp(16px,3vw,30px);margin:16px 0;border:1px solid #dce3e9;border-radius:8px}button,input,select{font:inherit;padding:8px 12px;border:1px solid #b6c5cf;border-radius:5px;color:inherit;background:white;max-width:100%}button,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),button.on{background:#00685f;color:white}label{display:flex;flex-direction:column;gap:5px;font-size:14px}.controls{justify-content:flex-start;align-items:end}input{width:142px}output{display:block;background:#eaf6f3;border-left:3px solid #00786b;padding:16px;margin:18px 0 0;overflow-wrap:anywhere}output b{display:block;font-size:21px;color:#00685f}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{padding:12px 8px;border-bottom:1px solid #e0e6eb}th{color:#53687b;font-weight:normal}.scroll{overflow:auto}summary{font-weight:600;padding:14px 0}details{border-top:1px solid #dce3ea}ol{display:flex;flex-wrap:wrap;padding:0;gap:5px;list-style:none}li{padding:9px;background:#eef3f8}li:not(:last-child):after{content:' →';color:#16756b}#log{font-size:14px;line-height:2}footer{color:#526b7c}button:focus-visible,a:focus-visible{outline:3px solid #da8b24}
-</style><header><div><a href="./index.html#projects">← 李立宏　/　个人作品集</a><span>交互演示 · 合成数据 · 不连接生产系统</span></div></header>
-<main><small>03　/　PRODUCT LAB</small><h1>AI Token 模型路由</h1><p>预算有限时先确定数据能去哪里，再决定能否复用答案以及选择哪种算力。</p><nav><a href="#demo">01　业务演示</a><a href="#cost">02　成本测算</a><a href="#arch">03　技术架构</a><a href="#qa">04　问题复盘</a></nav>
-<section id="demo"><div class="split"><h2>模型路由推演</h2><button id="reset">重置演示</button></div><div class="controls"><label>数据边界<select id="scope"><option>仅本地</option><option>允许外部服务</option></select></label><label>请求<select id="query"><option>实时工单</option><option>通用规程 · 有有效缓存</option><option>新问题</option></select></label><label>本地资源<select id="gpu"><option>可用</option><option>繁忙</option></select></label><button class="on" id="run">查看决策</button></div><output id="result" aria-live="polite"></output></section>
-<section id="cost"><h2>相同用量下的成本比较</h2><p>以下为可编辑的情景测算。修改输入即可查看结果，金额均为示例。</p><div class="controls" id="inputs"></div><output id="value" aria-live="polite"></output></section>
-<section id="arch"><h2>技术架构与业务边界</h2><ol><li>Higress</li><li>数据边界</li><li>语义缓存</li><li>模型池</li><li>用量核对</li></ol><p>此处采用本地优先的简化策略。正式方案还需要同时考虑模型能力、时延、健康状态和应用配额。</p></section>
-<section id="qa"><h2>关键问题与处理方式</h2><details open><summary>本地繁忙能直接转外部吗？</summary><p>仅在业务允许出域且目标服务合规时可以切换。</p></details><details><summary>语义缓存和 KV Cache 差别在哪？</summary><p>前者复用已有答案，后者复用推理过程中的上下文计算。两者的命中和成本口径要分开。</p></details></section><footer class="split"><a href="./index.html#projects">← 返回项目经历</a><a href="iptv.html">继续体验 新疆 IPTV 内容存储调度 →</a></footer></main>
+*{box-sizing:border-box}body{margin:0;font:14px/1.7 "Microsoft YaHei",sans-serif;background:#f2f5fa;color:#182c46}aside{position:fixed;width:210px;inset:0 auto 0 0;background:#102840;padding:26px 15px;color:white}main{margin-left:210px;padding:0 3vw 40px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #dae2ed}article,section{background:white;border:1px solid #e1e8ef;border-radius:9px;padding:20px;margin:16px 0}article{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}article div{border-left:3px solid #3587f5;padding-left:14px}strong{display:block;font-size:26px}button,input,select{font:inherit;padding:7px 13px;border-radius:5px;border:1px solid #d6dfeb;background:white;color:inherit;max-width:100%}button,a{cursor:pointer;color:#1265d6;text-decoration:none}button:hover,.go{color:white;background:#176ae4;border-color:#176ae4}aside button,aside a{color:#d3e1ef;display:block;text-align:left;width:100%;background:none;border:none;padding:12px;margin:5px 0}aside b{font-size:21px;display:block;margin:0 10px 32px}small,label,p{color:#5f728a}small{font-size:13px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;margin-top:18px}td:last-child,th:last-child{position:sticky;right:0;background:white}td{max-width:260px;white-space:normal;overflow-wrap:anywhere}td,th{padding:14px 10px;border-bottom:1px solid #edf0f5}th{background:#f5f8fc;color:#61748b;font-weight:500}tr:hover{background:#f5faff}em{font-style:normal;color:#00816b;background:#e7f8f4;padding:4px 8px;border-radius:4px}.bad{color:#bd5300;background:#fff1dd}dialog{width:580px;max-width:100%;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border:0;padding:28px;color:inherit}dialog::backdrop{background:#08234166}label{display:block;margin:13px 0}label input,select{display:block;width:100%;margin-top:5px;color:#18334e}section{overflow:auto}summary{cursor:pointer}h2{margin:24px 0 6px}h3{margin:0}p{overflow-wrap:anywhere}details{margin:16px 0}nav{justify-content:flex-start}hr{border:0;border-top:1px solid #dde6ed;margin:24px 0}@media(max-width:780px){aside{position:static;width:auto;padding:10px}aside b{display:none}aside button,aside a{width:auto;display:inline-block;font-size:12px;padding:7px}main{margin:0}article{grid-template-columns:1fr 1fr}dialog{padding:18px}}
+</style><aside id=side></aside><main><header><b>AI Token · 模型服务</b><small id=mode></small></header><div id=view></div></main><dialog id=panel></dialog>
 <script>
-const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:2})
-const fields=[["月分摊成本（元）", 60000], ["月有效用量（百万 Token）", 3000], ["外部综合单价（元／百万）", 25]]
-$('inputs').innerHTML=fields.map(([t,v],i)=>'<label>'+t+'<input id="f'+i+'" type="number" min="0" max="1000000000" step="any" value="'+v+'"></label>').join('')
-function cost(){let v=fields.map((_,i)=>$('f'+i).valueAsNumber);$('value').innerHTML=v.some(x=>!Number.isFinite(x)||x<0||x>1e9)?'请输入有效的非负数值。':compute(...v)}
-$('inputs').oninput=cost
-$('reset').onclick=()=>{fields.forEach(([,v],i)=>$('f'+i).value=v);cost();init()}
-function compute(a,b,c){return !b?'请输入大于零的有效用量。':'<b>自有算力 '+fmt(a/b)+' 元 / 百万 Token</b>外部同量成本 '+fmt(b*c)+' 元，外部减自建的月差额 '+fmt(b*c-a)+' 元。应采用相同模型质量和输入输出比例。'}
-function run(){let local=!$('scope').selectedIndex,q=$('query').selectedIndex,busy=$('gpu').selectedIndex;$('result').innerHTML='<b>'+(q===1?'复用本范围的有效答案':!busy?'GPUStack 本地推理':local?'等待本地资源':'使用合规外部模型')+'</b>'+(q===0?'实时工单跳过答案缓存，先查当前状态。':q===1?'假定版本、权限、语义和有效期均符合。':'无缓存可用，进入模型选择。')+(local?' 数据仅限本地。':' 仅在授权模型集合内选路。')}
-$('run').onclick=run
-function init(){for(let id of ['scope','query','gpu'])$(id).selectedIndex=0;run()}
-init();cost()
-</script></html>
+const apps={
+yanxu:['研序 · 研发过程管理','YX','需求台账','交付批次','材料核验','月度归档','需求名称','所属项目','交付月份','新建需求','拆分批次','提交核验','验收归档','FastAPI 接收需求与批次，材料按批次关联，核验通过后进入月包。','同一份评审纪要可供多个批次引用，测试报告必须对应当前交付范围。','按每批节约 15 分钟估算整理工时，不包含评审时间。'],
+iptv:['新疆移动 · IPTV 调度中心','TV','运行调度','路由策略','规则下发','回源记录','媒资编号','接入厂商','主源状态','发起拨测','调整策略','下发规则','回查验证','入口鉴权 → 调度路由 → 同厂商源站 → 跨厂商备源。探测结果与策略版本共同决定选路。','主源异常时先确认备源健康，再放开跨厂商访问。下发后对照请求记录验证。','等容量下 7 副本降至 4 副本，理论占用降幅 42.9%。未计跨网流量和容灾预留。'],
+aiops:['AIOps · 内容网络运维','AI','消息工作台','技能中心','任务执行','客户回执','客户消息','消息渠道','操作权限','接收消息','确认技能','执行任务','发送回执','Clawith 智能体接收消息，按意图选择 Skill，鉴权后调用工具，记录任务与回执。','用消息编号关联执行记录。根目录刷新必须拦截，工具超时需复查，避免重复操作。','按每次派单 90 秒估算人工时间，复核与异常处理需另计。'],
+token:['AI Token · 模型服务','AT','模型接入','网关路由','调用测试','用量账单','模型别名','推理服务','实例状态','接入模型','配置路由','发起调用','确认入账','GPUStack 管理自建推理实例，Higress 统一接入自建及第三方模型，负责路由、限流和用量统计。','自建实例不可用时，先核对请求是否允许外发。前缀复用受推理引擎和实例亲和性影响。','示例按每百万输入 / 输出 Token 自建 2 / 6 元、外部 6 / 18 元测算。GPU 实际成本还要分摊空闲时长。']}
+const samples={
+yanxu:[['刷新任务回执补查','内容运维','2026-12'],['回源策略灰度发布','调度中心','2026-12'],['测试报告批次关联','研序','2026-12'],['资源池用量统计','模型网关','2026-12']],
+iptv:[['MOV-2049','华为','异常'],['VOD-7312','中兴','正常'],['TV-8810','华为','正常'],['HD-0361','中兴','异常']],
+aiops:[['请刷新 /live/news.m3u8','飞书','已授权'],['查询节点 5xx 异常','移动办公','已授权'],['帮我提交故障工单','钉钉','已授权'],['刷新 /vod/a.ts','飞书','已授权']],
+token:[['Qwen-32B','GPUStack','离线'],['DeepSeek-R1','第三方','在线'],['Qwen-7B','GPUStack','在线'],['Qwen-14B','GPUStack','在线']]}
+function fields(k,s,r){
+if(!s)return [null,...({yanxu:[null,'month'],iptv:[['华为','中兴'],['异常','正常']],aiops:[['飞书','移动办公','钉钉'],['已授权','未授权']],token:[['GPUStack','第三方'],['在线','离线']]}[k])]
+return ({
+yanxu:[[],['批次名称','交付负责人','范围'],['评审纪要编号','研发材料','材料编号','测试报告编号'],['验收意见']],
+iptv:[[],['回源策略','备源状态','变更说明'],['下发范围','节点应答'],['访问鉴权']],
+aiops:[[],['执行技能','操作对象'],['工具响应'],['回复内容']],
+token:[[],['路由策略','外发权限','单次 Token 上限'],['请求内容','输入 Token','输出 Token','复用前缀 Token'],['费用归属']]
+})[k][s]}
+const options={'研发材料':['设计说明','代码评审','开发自测'],'回源策略':['同厂商优先，跨厂商互备','仅同厂商'],'备源状态':['正常','异常'],'下发范围':['试点节点','全量节点'],'节点应答':['全部成功','部分超时'],'访问鉴权':['通过','拒绝'],'执行技能':['内容刷新','5xx 分析','故障派单','设备纳管'],'工具响应':['正常','超时'],'路由策略':['自建优先，异常转第三方','仅自建','指定第三方'],'外发权限':['允许','禁止']}
+function run(k,db,{op,id,v=[]}){
+let a=apps[k],R=db.rows,r=R.find(x=>x.id===id),fail=m=>{throw Error(m)}
+if(op==='reset')return seed(k)
+if(op==='create'||op==='fork'){
+if(op==='fork'){if(k!=='yanxu'||!r)fail('无法拆分');v=r.base}
+if(v.length!==3||v.some(x=>!String(x).trim()))fail('请补全基本信息')
+let num=++db.seq
+r={id:a[1]+'-'+num,base:v,group:op==='fork'?r.group:num,s:0,steps:[],log:[],result:'等待处理',cost:0};R.unshift(r)
+}else if(!r)fail('记录不存在')
+let msg=a[9],s=r.s+1,[x,y,z,w]=v,b=r.base
+if(op==='back'){
+if(!r.s)fail('已在起点')
+r.s--;r.steps.pop();r.cost=0;r.result=r.steps.at(-1)?.msg||'等待处理';msg='撤回上一步 · '+r.result
+}else if(op==='next'){
+if(s>3||fields(k,s,r).length!==v.length||v.some(q=>typeof q!=='string'||!q.trim()))fail('请完整填写')
+let prev=r.steps[0]?.v||[],ok=true
+if(k==='yanxu'){
+msg=s===1?'批次已分派给 '+y:s===2?'评审、研发、测试材料已齐套':'验收通过 · 已列入 '+b[2]+' 月包'
+if(s===2&&R.some(t=>t!==r&&t.steps[1]?.v[3]===w)){ok=false;msg='报告已归属其他批次，请核对报告编号'}
+}
+if(k==='iptv'){
+let other=b[1]==='华为'?'中兴':'华为'
+msg=s===1?'策略待发布 · '+x:s===2?x+'已生效':x==='拒绝'?'403 · 鉴权拦截':b[2]==='正常'?b[1]+' · 主源命中':prev[0].startsWith('同')&&prev[1]==='正常'?other+' · 跨厂商回源成功':'503 · 无可用源站'
+if(s===2&&y==='部分超时'){ok=false;msg='节点 B 未应答，保留旧版本，请重试'}
+}
+if(k==='aiops'){
+msg=s===1?x+' · 待执行':s===2?({'内容刷新':'刷新完成 · 1 个路径','5xx 分析':'502 集中在节点 B，建议检查上游超时','故障派单':'已派单 WO-'+r.id,'设备纳管':'CMDB 去重通过，设备已登记'})[prev[0]]:'已回复至'+b[1]+' · '+x
+if(s===2&&(b[2]!=='已授权'||prev[0]==='内容刷新'&&!/^\/[a-z0-9_-][\w./-]*$/i.test(prev[1])||x==='超时')){ok=false;msg=b[2]!=='已授权'?'拒绝执行 · 缺少权限':x==='超时'?'未取得回执 · 待复查':'拒绝执行 · 请指定具体路径'}
+}
+if(k==='token'){
+msg=s===1?'路由已保存':s===3?'已入账 · '+x:''
+if(s===1&&!(+z>0&&Number.isSafeInteger(+z)))fail('请填写有效限额')
+if(s===2){
+let ext=prev[0]==='指定第三方'||b[1]==='第三方'||b[2]==='离线'
+if(![y,z,w].every(q=>Number.isSafeInteger(+q)&&+q>=0)||+w>+y||!+y||!+z)fail('请核对用量与复用长度')
+if(+y + +z>+prev[2]){msg='429 · 超过单次限额';ok=false}
+else if(ext&&(prev[1]==='禁止'||prev[0]==='仅自建')){msg='无可用路由 · 请核对实例及外发授权';ok=false}
+else{r.cost=(+y*2+z*6)*(ext?3:1)/1e6;msg=(ext?'第三方':'GPUStack')+' · '+(+y + +z)+' Token · ¥'+r.cost.toFixed(6)+(ext?' · 未复用':' · 复用 '+w)}}
+}
+if(ok){r.s=s;r.steps.push({v,msg})}
+r.result=msg;r.block=!ok
+}else if(op!=='back'&&!['create','fork'].includes(op))fail('非法操作')
+if(op==='back')r.block=false
+r.log.unshift({time:new Date().toISOString(),msg,v});return db}
+function defaults(k,r){
+let n=r.id.split('-')[1],t=r.base[0]
+return ({yanxu:[['迭代 '+n,'研发一组',t],['REV-12','设计说明','DEV-'+n,'TEST-'+n],['范围及证据核验通过']],iptv:[['同厂商优先，跨厂商互备','正常','主源容灾切换'],['试点节点','全部成功'],['通过']],aiops:[[t.includes('刷新')?'内容刷新':t.includes('5xx')?'5xx 分析':'故障派单',t.match(/\/\S*/)?.[0]||t],['正常'],[r.result]],token:[['自建优先，异常转第三方','允许','8192'],['分析昨天的异常回源记录','1200','360','0'],['运维应用']]})[k][r.s]}
+function seed(k){let db={seq:1000,rows:[]};for(let i of [3,2,1,0]){run(k,db,{op:'create',v:samples[k][i]});let r=db.rows[0];for(let j=0;j<i;j++)run(k,db,{op:'next',id:r.id,v:defaults(k,r)})}return db}
+if(typeof module!=='undefined')module.exports={run,seed,apps}
+
+const k='token',a=apps[k],local=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.port==='8936',key='business-v3-'+k
+let db,page=0,q='',rev=0
+function e(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+const btn=(t,c,g=false)=>'<button class="'+(g?'go':'')+'" onclick="'+c+'">'+t+'</button>'
+async function sync(cmd){
+if(local){let res=await fetch('/api/'+k,cmd?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,rev})}:{}),d=await res.json();if(!res.ok)throw Error(d.error);db=d.db;rev=d.rev}
+else{db=cmd?run(k,structuredClone(db),cmd):JSON.parse(localStorage.getItem(key)||'null')||seed(k);localStorage.setItem(key,JSON.stringify(db))}
+render()}
+function go(i){page=i;q='';render()}
+function render(){
+mode.textContent=(local?'本地服务 · SQLite':'浏览器存储')+'　/　演示数据 · 外部调用模拟'
+side.innerHTML='<b>◈　'+a[1]+' Console</b>'+[...a.slice(2,6),'操作审计','架构与成本'].map((t,i)=>btn('0'+(i+1)+'　'+t,'go('+i+')',page===i)).join('')+'<a href="./index.html">←　返回作品集</a>'
+let R=db.rows,N=R.filter(r=>r.s===3),sum=N.reduce((s,r)=>s+r.cost,0)
+view.innerHTML='<h2>'+[...a.slice(2,6),'操作审计','架构与成本'][page]+'</h2><small>'+['从列表打开一条记录，查看当前状态和下一步操作。','选择待配置记录，保存后可在下一环节继续处理。','处理待执行记录，失败后可在详情中修正并重试。','查看处理结果及待确认项。','按编号追溯各次操作。','公开版在浏览器内运行，本地版由服务端校验并存储。'][page]+'</small><article>'+['记录总量','处理中','异常待查',k==='token'?'已入账 / 元':'已完成'].map((t,i)=>'<div><small>'+t+'</small><strong>'+[R.length,R.length-N.length,R.filter(r=>r.block).length,k==='token'?sum.toFixed(6):N.length][i]+'</strong></div>').join('')+'</article>'+
+(page===5?['技术链路','业务难点','成本口径'].map((t,i)=>'<section><h3>'+t+'</h3><p>'+a[13+i]+'</p></section>').join(''):'<section><div class=row><input placeholder="搜索编号、内容或状态" oninput="q=this.value;list()" value="'+e(q)+'"><nav>'+btn('导出 CSV','download()')+btn('＋ '+a[9],'show()',true)+'</nav></div><div id=grid style="overflow:auto"></div></section>')+btn('重置演示','resetData()')
+if(page!==5)list()}
+function rows(){return db.rows.filter(r=>(page===0||page===4||r.s>=page-1)&&JSON.stringify(r).toLowerCase().includes(q.toLowerCase()))}
+function list(){
+let log=page===4, vals=r=>page===0?r.base:[r.base[0],...(r.steps[page-1]?.v||fields(k,page,r).map(()=> '待处理'))]
+let heads=page===0?a.slice(6,9):[a[6],...(log?[]:fields(k,page,{}))]
+let tips={
+iptv:['以媒资编号跟踪拨测。对比主源和备源状态，检查是否满足跨厂商切换条件。','同厂商优先可减少跨网流量。主源故障时检查备源健康状态。','试点下发时可模拟部分超时，检查旧规则保留和重试结果。','对照鉴权结果，区分访问被拒与源站不可用。'],
+yanxu:['同一需求可在详情中新增并行批次，各批次独立验收。','按需求组核对交付边界与负责人。','评审纪要允许共享，测试报告编号跨批次重复将退回。','输入月份筛选后导出已验收批次清单。'],
+token:['登记推理服务，离线实例可用于验证故障切换。','设定单次配额及数据外发边界。','输入模拟用量，核对路由、限额和前缀复用情况。','按应用核算费用，已入账总额按全平台汇总。'],
+aiops:['接收渠道消息，检查识别结果与用户权限。','复核技能和操作对象，避免误刷根目录。','查看工具响应，确认超时任务没有提前回复成功。','根据工具结果编辑回执，按原渠道回复。']}[k]
+grid.innerHTML=(log?'':'<p>'+tips[page]+'</p>')+'<table><tr>'+(log?['时间','编号','事件','参数','']:['编号',...heads,'当前环节','最近结果','操作']).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows().flatMap(r=>(log?r.log:[null]).map(l=>'<tr><td>'+(log?[new Date(l.time).toLocaleString(),r.id,e(l.msg),e(l.v.join(' / '))]:[r.id,...vals(r).map(e),'<em class="'+(r.block?'bad':'')+'">'+(r.s===3?'已完成':a[10+r.s])+'</em>',e(r.result)]).join('</td><td>')+'</td><td>'+btn(log||r.s===3?'详情':a[10+r.s],"show('"+r.id+"')")+'</td></tr>')).join('')+'</table>'+(rows().length?'':'<p>暂无匹配记录</p>')}
+function show(id){
+let r=db.rows.find(t=>t.id===id),s=r?r.s+1:0,v=r?defaults(k,r):['',...samples[k][0].slice(1)]
+panel.innerHTML='<div class=row><h3>'+(id||a[9])+'</h3>'+btn('关闭 ×','panel.close()')+'</div>'+(r?'<h2>'+e(r.base[0])+'</h2><p>'+e(r.base.slice(1).join(' · '))+(k==='yanxu'?'　需求组 '+r.group:'')+'</p><em class="'+(r.block?'bad':'')+'">'+e(r.result)+'</em>'+r.steps.map((t,i)=>'<p>✓ '+a[10+i]+'　'+e(t.v.join(' / '))+'<br>'+e(t.msg)+'</p>').join('')+'<hr>':'')+(s<=3?'<h3>'+a[9+s]+'</h3><form>'+fields(k,s,r).map((f,i)=>{let title=s?f:a[6+i],opts=s?options[f]:Array.isArray(f)?f:null;return '<label>'+title+(opts?'<select name=v>'+opts.map(o=>'<option '+(o===v[i]?'selected':'')+'>'+o+'</option>').join('')+'</select>':'<input required maxlength=160 name=v type='+(f==='month'?'month':'text')+' value="'+e(v[i])+'">')+'</label>'}).join('')+'<button class=go>'+a[9+s]+'</button></form>':'<h3>流程已完成</h3>')+(r?'<hr><nav>'+(r.s?btn('撤回上一步',"act('back','"+id+"')"):'')+(k==='yanxu'?btn('新增并行批次',"act('fork','"+id+"')"):'')+'</nav><h4>操作历史</h4>'+r.log.map(l=>'<p>'+new Date(l.time).toLocaleTimeString()+'　'+e(l.msg)+'</p>').join(''):'')
+let form=panel.querySelector('form');if(form)form.onsubmit=ev=>{ev.preventDefault();act(r?'next':'create',id,new FormData(form).getAll('v'))}
+panel.showModal();panel.scrollTop=0}
+async function act(op,id,v){try{await sync({op,id,v});show(['fork','create'].includes(op)?db.rows[0].id:id)}catch(err){alert(err.message)}}
+function resetData(){if(confirm('恢复初始示例？当前平台的修改将清空。')){page=0;q='';sync({op:'reset'})}}
+function download(){
+let data=[['编号',...a.slice(6,9),'结果','金额','操作明细'],...rows().filter(r=>page!==3||r.s===3).map(r=>[r.id,...r.base,r.result,r.cost,r.steps.map(t=>t.v.join('/')).join(' | ')])]
+let el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(c=>'"'+String(c).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));el.download=k+'-records.csv';el.click()}
+sync().catch(err=>alert(err.message))
+</script>
