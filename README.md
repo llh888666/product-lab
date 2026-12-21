@@ -1,2 +1,3 @@
-# product-lab
-Li Lihong | AI Product &amp; FDE Portfolio
+# Product Lab
+
+Personal portfolio and engineering case studies. Application servers, databases and access credentials are maintained separately.
