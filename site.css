@@ -13,3 +13,702 @@
 .practiceProject li{border-top:1px solid #a6c5de;padding:8px 0;font-size:14px}
 .practiceProject li small{display:block;font-variant-numeric:tabular-nums;margin-bottom:5px}
 @media(max-width:680px){.practiceProject ol{grid-template-columns:1fr 1fr}.directory .also{grid-column:2;grid-row:3;margin:0}.identity .entryLink{font-size:14px}}
+
+
+/* === 2026 Visual Redesign: Warm Tactile Editorial Theme (aligned with llh888666.github.io) === */
+html, body {
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Homepage hero cinematic readability scrim */
+#root > section.relative::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 16, 24, 0.56) 0%, rgba(12, 16, 24, 0.14) 28%, rgba(12, 16, 24, 0.22) 62%, rgba(12, 16, 24, 0.84) 100%),
+    linear-gradient(100deg, rgba(12, 16, 24, 0.72) 0%, rgba(12, 16, 24, 0.34) 48%, rgba(12, 16, 24, 0.08) 100%);
+}
+
+#root > section > header,
+#root > section > footer,
+#root > section > .identity {
+  z-index: 25;
+}
+
+/* Header nav polish */
+#root > section > header a {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+#root > section > header a:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  opacity: 1;
+}
+
+/* Hero identity & tactile pill CTA hierarchy */
+.identity {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.identity span {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.identity small {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+
+.identity > button.entryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.identity > button.entryLink:hover {
+  background: #1D4ED8;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+}
+
+.identity div .entryLink {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(20, 22, 27, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.identity div .entryLink:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #FFFFFF;
+  color: #14161B;
+  transform: translateY(-1px);
+}
+
+/* Softer hero bottom hairline & footer legibility */
+.anim-line {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  height: 1px !important;
+}
+
+#root > section > footer {
+  background: linear-gradient(transparent, rgba(10, 14, 22, 0.68) 45%, rgba(10, 14, 22, 0.88));
+  padding-top: 48px;
+}
+
+/* Warm Tactile Paper Reader Drawer */
+dialog:not(.viewer) {
+  width: min(100%, 920px);
+  background: #F7F5F0;
+  color: #14161B;
+  box-shadow: -24px 0 64px rgba(10, 14, 24, 0.38);
+  scrollbar-width: thin;
+  scrollbar-color: #CFC9BC #F7F5F0;
+}
+
+dialog:not(.viewer)::-webkit-scrollbar {
+  width: 8px;
+}
+
+dialog:not(.viewer)::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+
+dialog:not(.viewer)::-webkit-scrollbar-thumb {
+  background: #CFC9BC;
+  border-radius: 999px;
+}
+
+dialog:not(.viewer)::backdrop {
+  background: rgba(14, 18, 27, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.reader {
+  padding: 0 clamp(20px, 4.5vw, 56px) 68px;
+  color: #14161B;
+}
+
+/* Edge-to-edge frosted sticky drawer header (prevents text bleed during scroll) */
+.reader > div.sticky {
+  background: rgba(247, 245, 240, 0.94) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E6E2D8 !important;
+  margin: 0 calc(-1 * clamp(20px, 4.5vw, 56px));
+  padding: 16px clamp(20px, 4.5vw, 56px);
+  align-items: center;
+  z-index: 30;
+}
+
+.reader > div.sticky > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.reader > div.sticky > button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #E6E2D8;
+  background: #FFFFFF;
+  color: #14161B;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.reader > div.sticky > button:hover {
+  opacity: 1;
+  border-color: #14161B;
+  background: #14161B;
+  color: #FFFFFF;
+}
+
+.reader h2 {
+  font-size: clamp(32px, 4.8vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #14161B;
+  margin: 30px 0 22px;
+}
+
+.reader h3 {
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #14161B;
+  margin: 6px 0 12px;
+}
+
+.reader p {
+  font-size: 15px;
+  line-height: 1.85;
+  margin-bottom: 14px;
+  color: #374151;
+}
+
+.reader small {
+  color: #6B7280;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.reader strong {
+  display: block;
+  margin: 4px 0 12px;
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 30px);
+  color: #2563EB;
+  letter-spacing: -0.02em;
+}
+
+.impact strong {
+  display: inline;
+  margin: 0;
+}
+
+/* Quick jump anchors as tactile pills */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.jump button {
+  padding: 7px 14px;
+  border: 1px solid #E6E2D8;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #14161B;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(20, 22, 27, 0.04);
+  transition: all 0.16s ease;
+}
+
+.jump button:hover {
+  opacity: 1;
+  border-color: #2563EB;
+  color: #2563EB;
+  transform: translateY(-1px);
+}
+
+/* Porcelain Bento cards for projects & resume articles */
+.reader article,
+.reader details {
+  background: #FFFFFF;
+  border: 1px solid #E6E2D8;
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(20, 22, 27, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.reader details[open] {
+  border-color: #D5CFC2;
+  box-shadow: 0 8px 24px rgba(20, 22, 27, 0.06);
+}
+
+.reader summary {
+  padding-right: 44px;
+}
+
+.reader summary:after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid #E6E2D8;
+  background: #F7F5F0;
+  color: #14161B;
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reader details[open] > summary:after {
+  content: "−";
+  background: #14161B;
+  border-color: #14161B;
+  color: #FFFFFF;
+}
+
+/* Standout Cobalt CTA for live project demo links */
+.openCase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 18px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: #2563EB;
+  color: #FFFFFF !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.openCase:hover {
+  opacity: 1 !important;
+  background: #1D4ED8;
+  transform: translateY(-1px);
+}
+
+/* Framed KPI cards & numbered ops steps */
+.ops h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #14161B;
+  margin: 26px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid #E6E2D8;
+}
+
+.ops ol {
+  display: grid;
+  gap: 12px;
+}
+
+.ops li {
+  background: #F7F5F0;
+  border: 1px solid #E6E2D8;
+  border-radius: 14px;
+  padding: 14px 16px 6px 52px;
+}
+
+.ops li:before {
+  content: "0" counter(stage);
+  left: 14px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ops li b {
+  font-weight: 700;
+  color: #14161B;
+  font-size: 14.5px;
+}
+
+.impact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 12px;
+}
+
+.impact > div {
+  background: #F7F5F0;
+  border: 1px solid #E6E2D8;
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.impact strong {
+  color: #2563EB;
+  font-size: clamp(28px, 3.6vw, 38px);
+}
+
+.impact small {
+  margin-top: 4px;
+  color: #4B5563;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ops .basis {
+  font-size: 13px;
+  color: #6B7280;
+}
+
+/* Architecture diagram preview blends naturally on porcelain surface */
+.preview {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid #E6E2D8;
+  background: #F7F5F0;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.preview:hover {
+  opacity: 1 !important;
+  border-color: #2563EB;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.preview img {
+  border-radius: 10px;
+  border: 1px solid #E6E2D8;
+}
+
+.preview span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E6E2D8;
+  color: #14161B;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Platform & Alerting tactile pill switches */
+.switches,
+.alertFlow div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+.switches button,
+.alertFlow button {
+  padding: 6px 14px;
+  border: 1px solid #E6E2D8;
+  border-radius: 999px;
+  background: #F7F5F0;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.switches button:hover,
+.alertFlow button:hover {
+  opacity: 1 !important;
+  border-color: #14161B;
+  color: #14161B;
+}
+
+.switches button[aria-pressed=true],
+.alertFlow button[aria-pressed=true] {
+  background: #14161B;
+  border-color: #14161B;
+  color: #FFFFFF;
+}
+
+.ops .scope {
+  margin: 12px 0 20px;
+  padding: 14px 18px;
+  border-left: 3px solid #2563EB;
+  border-radius: 0 14px 14px 0;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  font-size: 14.5px;
+}
+
+.alertFlow {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid #E6E2D8;
+  border-radius: 16px;
+  background: #F7F5F0;
+}
+
+/* Engineering Q&A accordion */
+.reader .engineering {
+  margin: 26px 0 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid #E6E2D8;
+  background: #F7F5F0;
+}
+
+.engineering h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #14161B;
+  margin: 0 0 6px;
+}
+
+.reader .engineering > p {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  color: #2563EB;
+  margin-bottom: 12px;
+}
+
+.engineering ol {
+  gap: 6px 8px;
+  margin: 12px 0 18px;
+}
+
+.engineering li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E6E2D8;
+  font-size: 12.5px;
+  color: #14161B;
+  font-weight: 500;
+}
+
+.engineering li:not(:last-child):after {
+  content: "→";
+  color: #F97316;
+  margin-left: 8px;
+}
+
+.topic {
+  border-top: 1px solid #E6E2D8;
+}
+
+.topic button {
+  padding: 14px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #14161B;
+}
+
+.topic button span {
+  color: #2563EB;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.topic h5 {
+  color: #2563EB;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.reader .topic p {
+  font-size: 14.5px;
+  color: #374151;
+}
+
+/* Atlas & Directory cards */
+.atlas .route,
+.lab p {
+  color: #2563EB;
+  font-weight: 600;
+  background: #EFF6FF;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.atlas .question {
+  border-top: 1px solid #E6E2D8;
+  color: #14161B;
+}
+
+.answer,
+.question[aria-pressed=true] {
+  color: #2563EB;
+}
+
+.practiceRow button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #E6E2D8;
+  background: #FFFFFF;
+  color: #14161B;
+  font-weight: 500;
+}
+
+.directory {
+  background: transparent !important;
+}
+
+.directory .dirLabel {
+  color: #14161B;
+  font-weight: 700;
+  margin: 28px 0 12px;
+}
+
+.directory .dirItem {
+  background: #FFFFFF;
+  border: 1px solid #E6E2D8;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(20, 22, 27, 0.03);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.directory .dirItem:hover {
+  opacity: 1 !important;
+  border-color: #2563EB;
+  transform: translateY(-1px);
+}
+
+.directory b {
+  font-weight: 700;
+  color: #14161B;
+}
+
+.directory span {
+  color: #4B5563;
+}
+
+.directory a,
+.directory em,
+.directory .dirItem button {
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.practiceProject li {
+  border-top: 2px solid #2563EB;
+  background: #F7F5F0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #14161B;
+}
+
+/* Profile photo rounded card in About view */
+.reader img.float-right {
+  border-radius: 18px;
+  border: 1px solid #E6E2D8;
+  box-shadow: 0 6px 18px rgba(20, 22, 27, 0.1);
+}
+
+/* Bottom reader navigation pills */
+.reader > nav {
+  border-top: 1px solid #E6E2D8 !important;
+  gap: 10px !important;
+}
+
+.reader > nav button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #E6E2D8;
+  background: #FFFFFF;
+  color: #14161B;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.reader > nav button:hover {
+  opacity: 1 !important;
+  border-color: #2563EB;
+  color: #2563EB;
+}
+
+/* Fullscreen image viewer polish */
+.viewer {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #14161B;
+  color: #FFFFFF;
+}
+
+.viewer div {
+  background: rgba(20, 22, 27, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.viewer div button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .impact {
+    grid-template-columns: 1fr;
+  }
+  .reader article,
+  .reader details {
+    padding: 18px 16px;
+  }
+}
