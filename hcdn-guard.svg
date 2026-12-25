@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <filter id="softShadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .title { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .subtitle { font-size: 13px; fill: #4B5563; }
+    .col-title { font-size: 16px; font-weight: 800; fill: #FFFFFF; }
+    .item-title { font-size: 13.5px; font-weight: 700; fill: #14161B; }
+    .item-desc { font-size: 12px; fill: #4B5563; }
+    .kpi-num { font-size: 22px; font-weight: 800; fill: #2563EB; }
+    .kpi-label { font-size: 11.5px; fill: #4B5563; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="680" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font-sans title">HCDN 终端安全纳管、四重过载保护与平台子系统架构</text>
+  <text x="40" y="70" class="font-sans subtitle">面向海量家庭机顶盒构建安全可控、过载自动回源、不干扰电视主业务的端边协同治理体系</text>
+  <rect x="978" y="28" width="182" height="28" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="1069" y="46" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="600" fill="#047857">SAFETY &amp; GOVERNANCE</text>
+
+  <!-- Top Layer: 6 Core Subsystems -->
+  <rect x="36" y="94" width="1128" height="114" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#softShadow)"/>
+  <text x="58" y="122" class="font-sans" font-size="14" font-weight="800" fill="#14161B">HCDN 业务管理平台 · 6 大核心子系统（容器化微服务 + 双活高可用）</text>
+  <text x="1142" y="122" text-anchor="end" class="font-mono" font-size="11" fill="#6B7280">INNER API · RBAC · AUDIT LOG</text>
+
+  <g transform="translate(58, 136)">
+    <rect x="0" y="0" width="170" height="54" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="85" y="23" text-anchor="middle" class="font-sans item-title" fill="#1D4ED8">统一管控台</text>
+    <text x="85" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#3B82F6">域名 / 证书 / 角色权限</text>
+
+    <rect x="183" y="0" width="170" height="54" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+    <text x="268" y="23" text-anchor="middle" class="font-sans item-title">资源管理子系统</text>
+    <text x="268" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">节点上下架 · 带宽限额</text>
+
+    <rect x="366" y="0" width="170" height="54" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+    <text x="451" y="23" text-anchor="middle" class="font-sans item-title">调度与决策中心</text>
+    <text x="451" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">302 调度 · 热点统计模型</text>
+
+    <rect x="549" y="0" width="170" height="54" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+    <text x="634" y="23" text-anchor="middle" class="font-sans item-title">内容管理子系统</text>
+    <text x="634" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">预热下发 · 刷新 · URL 封禁</text>
+
+    <rect x="732" y="0" width="170" height="54" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+    <text x="817" y="23" text-anchor="middle" class="font-sans item-title">监控告警子系统</text>
+    <text x="817" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">带宽/QPS/状态码/设备阈值</text>
+
+    <rect x="915" y="0" width="170" height="54" rx="11" fill="#F7F5F0" stroke="#E6E2D8"/>
+    <text x="1000" y="23" text-anchor="middle" class="font-sans item-title">大数据日志平台</text>
+    <text x="1000" y="41" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">命中明细 · 计费 · 异常归档</text>
+  </g>
+
+  <!-- Middle Layer: Three Pillars of Security & Protection -->
+  <!-- Pillar 1: Node Access & Lifecycle -->
+  <rect x="36" y="228" width="360" height="328" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="36" y="228" width="360" height="44" rx="18" fill="#2563EB"/>
+  <rect x="36" y="252" width="360" height="20" fill="#2563EB"/>
+  <text x="58" y="256" class="font-sans col-title">01 · 节点安全纳管</text>
+
+  <rect x="56" y="288" width="320" height="72" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="72" y="311" class="font-sans item-title">开机双向身份认证</text>
+  <text x="72" y="331" class="font-sans item-desc">每次开机 APK 与管控平台认证签发证书，</text>
+  <text x="72" y="348" class="font-sans item-desc">拦截非法终端与越权节点接入。</text>
+
+  <rect x="56" y="374" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="72" y="397" class="font-sans item-title">多维度秒级启停与隔离</text>
+  <text x="72" y="417" class="font-sans item-desc">支持按地市/区县、终端型号、APK 版本或</text>
+  <text x="72" y="434" class="font-sans item-desc">单台设备实时下线，质差节点秒级摘除。</text>
+
+  <rect x="56" y="462" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="72" y="485" class="font-sans item-title">静默升级与守护进程保活</text>
+  <text x="72" y="505" class="font-sans item-desc">系统签名守护进程开机自启、异常 15 秒自</text>
+  <text x="72" y="522" class="font-sans item-desc">动拉起，OTA 静默升级不打断电视播放。</text>
+
+  <!-- Pillar 2: 4-Layer Terminal Overload Guard -->
+  <rect x="420" y="228" width="360" height="328" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="420" y="228" width="360" height="44" rx="18" fill="#F97316"/>
+  <rect x="420" y="252" width="360" height="20" fill="#F97316"/>
+  <text x="442" y="256" class="font-sans col-title">02 · 终端四重过载兜底</text>
+
+  <rect x="440" y="288" width="320" height="72" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="456" y="311" class="font-sans item-title" fill="#9A3412">CPU / 内存健康度硬限额</text>
+  <text x="456" y="331" class="font-sans item-desc">支持自定义阈值（默认总利用率 ≤70%），</text>
+  <text x="456" y="348" class="font-sans item-desc">超限即刻停止端侧调度并 302 回源大网。</text>
+
+  <rect x="440" y="374" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="456" y="397" class="font-sans item-title">上行带宽与并发双重流控</text>
+  <text x="456" y="417" class="font-sans item-desc">“调度策略 + APK 本地限制”双保护，约束</text>
+  <text x="456" y="434" class="font-sans item-desc">单机上行占比与最大对外服务客户端数。</text>
+
+  <rect x="440" y="462" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="456" y="485" class="font-sans item-title">磁盘寿命保护与黑名单机制</text>
+  <text x="456" y="505" class="font-sans item-desc">控制周/月擦写频率与剩余空间上限（≤70%），</text>
+  <text x="456" y="522" class="font-sans item-desc">自动排除质差节点与重点保障用户。</text>
+
+  <!-- Pillar 3: Content Security & Failover -->
+  <rect x="804" y="228" width="360" height="328" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="804" y="228" width="360" height="44" rx="18" fill="#10B981"/>
+  <rect x="804" y="252" width="360" height="20" fill="#10B981"/>
+  <text x="826" y="256" class="font-sans col-title">03 · 内容安全与高可用容灾</text>
+
+  <rect x="824" y="288" width="320" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="840" y="311" class="font-sans item-title" fill="#065F46">分段离散存储与双环节防篡改</text>
+  <text x="840" y="331" class="font-sans item-desc">开机与传输前两次校验摘要；篡改 1 字节</text>
+  <text x="840" y="348" class="font-sans item-desc">即触发告警、自动删档并 302 回源。</text>
+
+  <rect x="824" y="374" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="840" y="397" class="font-sans item-title">URL 一键封禁与实时关停</text>
+  <text x="840" y="417" class="font-sans item-desc">在线节点秒级删除并阻断分发，离线节点</text>
+  <text x="840" y="434" class="font-sans item-desc">下次开机立即清理，满足广电合规要求。</text>
+
+  <rect x="824" y="462" width="320" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="840" y="485" class="font-sans item-title">故障无感降级回源大网</text>
+  <text x="840" y="505" class="font-sans item-desc">节点断联 10 秒内摘除；单台调度/穿透/决策</text>
+  <text x="840" y="522" class="font-sans item-desc">服务异常均自动切换至大网 CDN 保障播放。</text>
+
+  <!-- Bottom Strip: Verified Engineering Metrics -->
+  <rect x="36" y="574" width="1128" height="76" rx="16" fill="#14161B"/>
+  <g transform="translate(64, 592)">
+    <text x="0" y="18" class="font-mono" font-size="20" font-weight="800" fill="#60A5FA">≤ 4%</text>
+    <text x="0" y="38" class="font-sans" font-size="11.5" fill="#CBD5E1">分发时 APK 平均 CPU 占用</text>
+
+    <line x1="205" y1="4" x2="205" y2="40" stroke="#334155"/>
+    <text x="230" y="18" class="font-mono" font-size="20" font-weight="800" fill="#34D399">≤ 3%</text>
+    <text x="230" y="38" class="font-sans" font-size="11.5" fill="#CBD5E1">分发时 APK 平均内存占用</text>
+
+    <line x1="435" y1="4" x2="435" y2="40" stroke="#334155"/>
+    <text x="460" y="18" class="font-mono" font-size="20" font-weight="800" fill="#FB923C">≤ 2 MB</text>
+    <text x="460" y="38" class="font-sans" font-size="11.5" fill="#CBD5E1">单节点峰值上行流量控制</text>
+
+    <line x1="665" y1="4" x2="665" y2="40" stroke="#334155"/>
+    <text x="690" y="18" class="font-mono" font-size="20" font-weight="800" fill="#FFFFFF">≤ 10 s</text>
+    <text x="690" y="38" class="font-sans" font-size="11.5" fill="#CBD5E1">机顶盒断联自动摘除回源</text>
+
+    <line x1="890" y1="4" x2="890" y2="40" stroke="#334155"/>
+    <text x="915" y="18" class="font-mono" font-size="20" font-weight="800" fill="#60A5FA">0 丢帧</text>
+    <text x="915" y="38" class="font-sans" font-size="11.5" fill="#CBD5E1">与大网 CDN 播放码率对比</text>
+  </g>
+</svg>

@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .title { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .subtitle { font-size: 13px; fill: #4B5563; }
+    .zone-title { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    .node-title { font-size: 14px; font-weight: 700; fill: #14161B; }
+    .node-sub { font-size: 11.5px; fill: #4B5563; }
+    .flow-label { font-size: 11.5px; font-weight: 600; }
+    .badge-text { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="680" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font-sans title">HCDN 家庭终端边缘分发 · 两级调度与全链路解析架构</text>
+  <text x="40" y="70" class="font-sans subtitle">大网 CDN 与终端算力协同：优先端侧就近分发，未命中或过载自动 302 回源大网（全链路脱敏示意）</text>
+  <rect x="975" y="28" width="185" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1067" y="46" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="600" fill="#2563EB">CLOUD · EDGE · TERMINAL</text>
+
+  <!-- Zone 1: Left - Macro CDN & Origin -->
+  <rect x="36" y="96" width="236" height="546" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="36" y="96" width="236" height="38" rx="18" fill="#14161B"/>
+  <rect x="36" y="118" width="236" height="16" fill="#14161B"/>
+  <text x="154" y="120" text-anchor="middle" class="font-sans zone-title" fill="#FFFFFF">一级大网 CDN 与客户源站</text>
+
+  <!-- GSLB -->
+  <rect x="56" y="156" width="196" height="74" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="154" y="182" text-anchor="middle" class="font-sans node-title">一级 GSLB 全局调度</text>
+  <text x="154" y="202" text-anchor="middle" class="font-sans node-sub">按区域与策略 CNAME 引导至</text>
+  <text x="154" y="218" text-anchor="middle" class="font-mono" font-size="11" fill="#2563EB">sched.hcdn.internal</text>
+
+  <!-- Macro Edge Fallback -->
+  <rect x="56" y="276" width="196" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="154" y="302" text-anchor="middle" class="font-sans node-title" fill="#9A3412">大网 CDN 边缘兜底节点</text>
+  <text x="154" y="324" text-anchor="middle" class="font-sans node-sub">未缓存 / 节点过载 / 断联时</text>
+  <text x="154" y="342" text-anchor="middle" class="font-sans node-sub">承接 302 回源，保障业务无感</text>
+  <text x="154" y="357" text-anchor="middle" class="font-mono" font-size="10.5" fill="#C2410C">HTTP 302 Fallback</text>
+
+  <!-- Origin -->
+  <rect x="56" y="424" width="196" height="78" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="154" y="452" text-anchor="middle" class="font-sans node-title">客户内容源站</text>
+  <text x="154" y="472" text-anchor="middle" class="font-sans node-sub">点播片源 / 下载文件原始存储</text>
+  <text x="154" y="489" text-anchor="middle" class="font-sans node-sub">支持热点切片预热拉取</text>
+
+  <!-- Legend box inside Zone 1 -->
+  <rect x="56" y="534" width="196" height="88" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="70" y="556" class="font-sans" font-size="11.5" font-weight="700" fill="#14161B">链路图例</text>
+  <line x1="70" y1="573" x2="104" y2="573" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="112" y="577" class="font-sans" font-size="11" fill="#374151">调度 / DNS 解析流</text>
+  <line x1="70" y1="592" x2="104" y2="592" stroke="#10B981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="112" y="596" class="font-sans" font-size="11" fill="#374151">HTTPS 端侧分发流</text>
+  <line x1="70" y1="611" x2="104" y2="611" stroke="#F97316" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrowOrange)"/>
+  <text x="112" y="615" class="font-sans" font-size="11" fill="#374151">回源兜底 / 预热流</text>
+
+  <!-- Zone 2: Right Top - HCDN Control & Scheduling Plane -->
+  <rect x="298" y="96" width="866" height="236" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="298" y="96" width="866" height="38" rx="18" fill="#2563EB"/>
+  <rect x="298" y="118" width="866" height="16" fill="#2563EB"/>
+  <text x="320" y="120" class="font-sans zone-title" fill="#FFFFFF">省级 HCDN 调度与业务管控平面</text>
+  <text x="1142" y="120" text-anchor="end" class="font-mono" font-size="11" fill="#DBEAFE">LVS 主备 + 核心组件双活部署</text>
+
+  <!-- Control Plane Cards Row -->
+  <rect x="320" y="152" width="184" height="82" rx="12" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="412" y="176" text-anchor="middle" class="font-sans node-title" fill="#1D4ED8">二级 HTTP 调度中心</text>
+  <text x="412" y="196" text-anchor="middle" class="font-sans node-sub">接收用户请求，返回 302</text>
+  <text x="412" y="213" text-anchor="middle" class="font-sans node-sub">支持 IPv4 / 双栈演进</text>
+
+  <rect x="526" y="152" width="184" height="82" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="618" y="176" text-anchor="middle" class="font-sans node-title">决策引擎 + Redis 集群</text>
+  <text x="618" y="196" text-anchor="middle" class="font-sans node-sub">按健康度 / 就近 / 负载评级</text>
+  <text x="618" y="213" text-anchor="middle" class="font-sans node-sub">三类高低频数据实时汇聚</text>
+
+  <rect x="732" y="152" width="194" height="82" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="829" y="176" text-anchor="middle" class="font-sans node-title">管控台与证书中心</text>
+  <text x="829" y="196" text-anchor="middle" class="font-sans node-sub">设备上下架 / 热点策略 / 封禁</text>
+  <text x="829" y="213" text-anchor="middle" class="font-sans node-sub">签发通配型 CA 泛域名证书</text>
+
+  <rect x="948" y="152" width="194" height="82" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="1045" y="176" text-anchor="middle" class="font-sans node-title">追踪服务 + 大数据平台</text>
+  <text x="1045" y="196" text-anchor="middle" class="font-sans node-sub">WebSocket 长连接秒级下发</text>
+  <text x="1045" y="213" text-anchor="middle" class="font-sans node-sub">Kafka 采集命中/带宽/告警日志</text>
+
+  <!-- Control plane horizontal arrows -->
+  <line x1="504" y1="193" x2="524" y2="193" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="732" y1="193" x2="712" y2="193" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="948" y1="193" x2="928" y2="193" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Middle services inside Zone 2 -->
+  <rect x="424" y="254" width="234" height="58" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="541" y="278" text-anchor="middle" class="font-sans node-title" fill="#065F46">终端动态 NS 解析服务</text>
+  <text x="541" y="297" text-anchor="middle" class="font-mono" font-size="11" fill="#047857">*.edge.hcdn.internal → 公网 IP</text>
+
+  <rect x="700" y="254" width="234" height="58" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="817" y="278" text-anchor="middle" class="font-sans node-title" fill="#9A3412">TCP 内网穿透服务</text>
+  <text x="817" y="297" text-anchor="middle" class="font-sans node-sub">NAT1 / UPnP 穿透，打通端侧直连</text>
+
+  <rect x="962" y="254" width="180" height="58" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="1052" y="278" text-anchor="middle" class="font-sans node-title">内容预热与刷新</text>
+  <text x="1052" y="297" text-anchor="middle" class="font-sans node-sub">切片分散缓存 · 冷点清理</text>
+
+  <!-- Zone 3: Right Bottom - DNS & Access Terminal Plane -->
+  <rect x="298" y="356" width="866" height="286" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="298" y="356" width="866" height="38" rx="18" fill="#10B981"/>
+  <rect x="298" y="378" width="866" height="16" fill="#10B981"/>
+  <text x="320" y="380" class="font-sans zone-title" fill="#FFFFFF">域名解析与家庭终端分发平面（用户侧 + 机顶盒节点）</text>
+  <text x="1142" y="380" text-anchor="end" class="font-mono" font-size="11" fill="#D1FAE5">HTTPS 分段缓存 · 秒级启停管控</text>
+
+  <!-- Local DNS & Auth DNS -->
+  <rect x="324" y="424" width="154" height="66" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="401" y="451" text-anchor="middle" class="font-sans node-title">本地 DNS</text>
+  <text x="401" y="471" text-anchor="middle" class="font-sans node-sub">迭代查询节点域名</text>
+
+  <rect x="518" y="424" width="174" height="66" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="605" y="451" text-anchor="middle" class="font-sans node-title">权威 DNS</text>
+  <text x="605" y="471" text-anchor="middle" class="font-sans node-sub">泛域名指向 NS 服务</text>
+
+  <!-- User Client -->
+  <rect x="324" y="532" width="248" height="86" rx="14" fill="#14161B"/>
+  <text x="448" y="560" text-anchor="middle" class="font-sans" font-size="15" font-weight="700" fill="#FFFFFF">用户播放 / 下载客户端</text>
+  <text x="448" y="582" text-anchor="middle" class="font-sans" font-size="12" fill="#CBD5E1">音视频点播 · 大文件下载加速</text>
+  <text x="448" y="601" text-anchor="middle" class="font-mono" font-size="11" fill="#60A5FA">HTTPS / HTTP 302 透明切换</text>
+
+  <!-- STB HCDN Node -->
+  <rect x="742" y="440" width="398" height="178" rx="16" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="764" y="468" class="font-sans" font-size="15" font-weight="800" fill="#065F46">家庭机顶盒边缘节点（HCDN APK）</text>
+  <rect x="1032" y="450" width="90" height="22" rx="11" fill="#10B981"/>
+  <text x="1077" y="465" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="700" fill="#FFFFFF">端侧算力池</text>
+
+  <rect x="764" y="484" width="170" height="54" rx="10" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="849" y="506" text-anchor="middle" class="font-sans" font-size="12.5" font-weight="700" fill="#14161B">本地分段缓存</text>
+  <text x="849" y="524" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">磁盘限额 + 擦写保护</text>
+
+  <rect x="950" y="484" width="170" height="54" rx="10" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="1035" y="506" text-anchor="middle" class="font-sans" font-size="12.5" font-weight="700" fill="#14161B">证书校验与防篡改</text>
+  <text x="1035" y="524" text-anchor="middle" class="font-sans" font-size="11" fill="#4B5563">通配 CA + 开机/传输校验</text>
+
+  <rect x="764" y="550" width="356" height="50" rx="10" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="942" y="572" text-anchor="middle" class="font-sans" font-size="12.5" font-weight="700" fill="#14161B">分配临时域名：&lt;node-id&gt;.edge.hcdn.internal</text>
+  <text x="942" y="590" text-anchor="middle" class="font-sans" font-size="11" fill="#047857">守护进程开机自启 · 异常 15s 自动拉起 · 状态心跳实时上报</text>
+
+  <!-- Key Cross-Zone Flow Arrows with Numbered Badges -->
+  <!-- 1: User -> GSLB -->
+  <path d="M 324 560 L 284 560 L 284 193 L 254 193" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <circle cx="284" cy="378" r="11" fill="#2563EB"/>
+  <text x="284" y="382" text-anchor="middle" class="font-mono badge-text">1</text>
+
+  <!-- 2: GSLB -> L2 HTTP Scheduler -->
+  <line x1="252" y1="184" x2="318" y2="184" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <circle cx="284" cy="184" r="11" fill="#2563EB"/>
+  <text x="284" y="188" text-anchor="middle" class="font-mono badge-text">2</text>
+
+  <!-- 3: L2 HTTP Scheduler -> Local DNS / User (302 node domain) -->
+  <path d="M 360 234 L 360 422" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="308" y="328" width="110" height="22" rx="11" fill="#2563EB"/>
+  <text x="363" y="343" text-anchor="middle" class="font-sans badge-text">③ 302 节点域名</text>
+
+  <!-- 4: Local DNS <-> Auth DNS <-> NS Service -->
+  <line x1="478" y1="457" x2="516" y2="457" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 605 424 L 605 314" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <circle cx="605" cy="368" r="11" fill="#2563EB"/>
+  <text x="605" y="372" text-anchor="middle" class="font-mono badge-text">4</text>
+
+  <!-- Local DNS -> User IP result -->
+  <line x1="401" y1="490" x2="401" y2="530" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- 5: User -> STB HTTPS Direct Distribution -->
+  <line x1="572" y1="575" x2="738" y2="575" stroke="#10B981" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <rect x="594" y="553" width="128" height="22" rx="11" fill="#10B981"/>
+  <text x="658" y="568" text-anchor="middle" class="font-sans badge-text">⑤ HTTPS 端侧分发</text>
+
+  <!-- NAT1 Traversal -> STB -->
+  <line x1="817" y1="312" x2="817" y2="438" stroke="#F97316" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowOrange)"/>
+  <text x="826" y="424" class="font-sans flow-label" fill="#C2410C">NAT1 穿透建连</text>
+
+  <!-- Preheat & WebSocket -> STB -->
+  <line x1="1052" y1="312" x2="1052" y2="438" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
+  <text x="1060" y="424" class="font-sans flow-label" fill="#475569">指令/心跳</text>
+
+  <!-- Fallback: L2 Scheduler -> Macro Edge Fallback -->
+  <path d="M 320 218 L 284 218 L 284 320 L 254 320" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowOrange)"/>
+  <text x="275" y="308" text-anchor="end" class="font-sans" font-size="10.5" font-weight="600" fill="#C2410C">回源兜底</text>
+
+  <!-- Edge Fallback <-> Origin -->
+  <line x1="154" y1="366" x2="154" y2="422" stroke="#F97316" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowOrange)"/>
+</svg>
