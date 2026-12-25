@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580">
+  <defs>
+    <marker id="qb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="qg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="qo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <filter id="qsh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .s { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .t { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .sub { font-size: 13px; fill: #4B5563; }
+    .zt { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+    .nt { font-size: 14px; font-weight: 700; fill: #14161B; }
+    .ns { font-size: 12px; fill: #4B5563; }
+  </style>
+
+  <rect width="1200" height="580" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="s t">美股与 BTC 量化工作台 · 本机多市场接入业务架构</text>
+  <text x="40" y="70" class="s sub">券商与交易所分路接入并优先验证只读连接，账户、资产与 API 密钥严格留存本机环境</text>
+  <rect x="960" y="28" width="204" height="28" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="1062" y="46" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#047857">LOCAL DOCKER · READ-ONLY</text>
+
+  <!-- Col 1: External Markets -->
+  <rect x="36" y="102" width="290" height="436" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#qsh)"/>
+  <rect x="36" y="102" width="290" height="38" rx="18" fill="#14161B"/>
+  <rect x="36" y="124" width="290" height="16" fill="#14161B"/>
+  <text x="56" y="126" class="s zt">01 · 分路外部数据源</text>
+
+  <rect x="56" y="160" width="250" height="114" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="74" y="188" class="s nt" fill="#1D4ED8">美股券商接口（IBKR）</text>
+  <text x="74" y="211" class="s ns">• 保留券商原有连接协议与行情订阅</text>
+  <text x="74" y="231" class="s ns">• 接入前先核对标的来源与只读权限</text>
+  <text x="74" y="253" class="m" font-size="11" fill="#2563EB">US Equities · Market &amp; Account</text>
+
+  <rect x="56" y="298" width="250" height="114" rx="14" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="74" y="326" class="s nt" fill="#9A3412">加密交易所接口（Binance）</text>
+  <text x="74" y="349" class="s ns">• 独立接入 BTC 现货/行情与账户查询</text>
+  <text x="74" y="369" class="s ns">• 只读 API 凭证与美股通道物理隔离</text>
+  <text x="74" y="391" class="m" font-size="11" fill="#C2410C">BTC · Spot Feed &amp; Balance</text>
+
+  <rect x="56" y="436" width="250" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="74" y="462" class="s nt" fill="#065F46">本地安全边界</text>
+  <text x="74" y="484" class="s ns">账户、持仓资产与密钥均留存本机，</text>
+  <text x="74" y="502" class="s ns">不托管至第三方云端服务。</text>
+
+  <!-- Col 2: Local QuantDinger Backend & MCP -->
+  <rect x="376" y="102" width="410" height="436" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#qsh)"/>
+  <rect x="376" y="102" width="410" height="38" rx="18" fill="#2563EB"/>
+  <rect x="376" y="124" width="410" height="16" fill="#2563EB"/>
+  <text x="396" y="126" class="s zt">02 · 本机编排后端（Docker Compose）</text>
+
+  <rect x="398" y="160" width="366" height="96" rx="14" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="416" y="186" class="s nt">QuantDinger Python 服务内核</text>
+  <text x="416" y="209" class="s ns">沿用 QuantDinger 后端结构并适配本机容器编排，</text>
+  <text x="416" y="228" class="s ns">统一封装行情拉取、连接健康校验与账户快照。</text>
+  <text x="416" y="246" class="m" font-size="10.5" fill="#2563EB">Python · FastAPI / Flask · Docker Compose</text>
+
+  <rect x="398" y="278" width="366" height="106" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="416" y="304" class="s nt" fill="#1D4ED8">数据查询与跨市场分析层</text>
+  <text x="416" y="327" class="s ns">• 统一时间轴对齐美股交易时段与 7×24 BTC 行情</text>
+  <text x="416" y="347" class="s ns">• 汇总多市场仓位、收益指标与行情异动记录</text>
+  <text x="416" y="367" class="s ns">• 严格隔离只读查询与策略研究数据</text>
+
+  <rect x="398" y="406" width="366" height="110" rx="14" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="416" y="432" class="s nt" fill="#9A3412">MCP 智能体工具接口</text>
+  <text x="416" y="455" class="s ns">• 向本地 AI 助手开放只读行情与资产查询工具</text>
+  <text x="416" y="475" class="s ns">• 辅助日常复盘与指标对比，不暴露原始 API 密钥</text>
+  <text x="416" y="497" class="m" font-size="10.5" fill="#C2410C">MCP Read-Only Tools · Local Invocation</text>
+
+  <!-- Col 3: Unified Vue Workbench -->
+  <rect x="836" y="102" width="328" height="436" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#qsh)"/>
+  <rect x="836" y="102" width="328" height="38" rx="18" fill="#10B981"/>
+  <rect x="836" y="124" width="328" height="16" fill="#10B981"/>
+  <text x="856" y="126" class="s zt">03 · Vue 统一量化工作台</text>
+
+  <rect x="858" y="160" width="284" height="104" rx="14" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="876" y="188" class="s nt" fill="#065F46">多市场统一行情视图</text>
+  <text x="876" y="211" class="s ns">在同一界面切换或并排查看美股</text>
+  <text x="876" y="230" class="s ns">与 BTC 价格走势、成交与状态</text>
+  <text x="876" y="250" class="m" font-size="10.5" fill="#047857">Vue · Local Web UI</text>
+
+  <rect x="858" y="286" width="284" height="104" rx="14" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="876" y="314" class="s nt">数据源连接与只读核验面板</text>
+  <text x="876" y="337" class="s ns">展示 IBKR 与 Binance 实时连接状态，</text>
+  <text x="876" y="356" class="s ns">进入分析前确认数据源准确与只读模式</text>
+
+  <rect x="858" y="412" width="284" height="104" rx="14" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="876" y="440" class="s nt">本机资产看板与复盘记录</text>
+  <text x="876" y="463" class="s ns">按市场维度查看本地账户持仓结构、</text>
+  <text x="876" y="482" class="s ns">历史查询快照与分析结果</text>
+
+  <!-- Cross-column arrows -->
+  <line x1="326" y1="216" x2="374" y2="216" stroke="#2563EB" stroke-width="2.2" marker-end="url(#qb)"/>
+  <line x1="326" y1="355" x2="374" y2="355" stroke="#F97316" stroke-width="2.2" marker-end="url(#qo)"/>
+  <line x1="786" y1="216" x2="834" y2="216" stroke="#10B981" stroke-width="2.2" marker-end="url(#qg)"/>
+  <line x1="786" y1="336" x2="834" y2="336" stroke="#2563EB" stroke-width="2.2" marker-end="url(#qb)"/>
+  <line x1="786" y1="462" x2="834" y2="462" stroke="#F97316" stroke-width="2.2" marker-end="url(#qo)"/>
+</svg>

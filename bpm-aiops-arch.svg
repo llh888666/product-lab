@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .s { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .t { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .sub { font-size: 13px; fill: #4B5563; }
+    .zt { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+    .nt { font-size: 13.5px; font-weight: 700; fill: #14161B; }
+    .ns { font-size: 11.5px; fill: #4B5563; }
+    .bt { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+
+  <!-- Warm studio canvas -->
+  <rect width="1200" height="680" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="s t">微信 BPM 客响工作台 × AIOps 智能运维平台 · 联动业务架构</text>
+  <text x="40" y="70" class="s sub">微信群诉求采集聚合 → 脱敏联动 AIOps SSE 分析与工具执行 → 移动办公下行回传 → 本地确定性后评估闭环</text>
+  <rect x="962" y="28" width="202" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1063" y="46" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#2563EB">BPM × AIOPS LINKAGE</text>
+
+  <!-- Zone 1: Left - WeChat BPM Local Listener & Aggregation -->
+  <rect x="36" y="96" width="356" height="332" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#sh)"/>
+  <rect x="36" y="96" width="356" height="38" rx="18" fill="#10B981"/>
+  <rect x="36" y="118" width="356" height="16" fill="#10B981"/>
+  <text x="54" y="120" class="s zt">01 · 微信 BPM 本地采集端</text>
+  <text x="376" y="120" text-anchor="end" class="m" font-size="10.5" fill="#D1FAE5">FastAPI · wechat-cli</text>
+
+  <rect x="56" y="150" width="316" height="62" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="72" y="174" class="s nt" fill="#065F46">CDN 客响微信群 · 结构化读群</text>
+  <text x="72" y="194" class="s ns">复用 wechat-cli 解密缓存，保留消息 ID、群标识与 txt 附件</text>
+
+  <rect x="56" y="232" width="316" height="64" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="72" y="256" class="s nt">短窗口诉求聚合引擎（MessageAggregator）</text>
+  <text x="72" y="276" class="s ns">合并同群连续追问与 URL 链接，剔除系统提示与重复反馈</text>
+
+  <rect x="56" y="316" width="316" height="92" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="72" y="340" class="s nt" fill="#9A3412">发送前安全脱敏 + 本机控制台（Vue 3.5）</text>
+  <text x="72" y="360" class="s ns">自动隐藏 Token / Bearer / API Key 等认证凭证</text>
+  <text x="72" y="378" class="s ns">5 大视图：运行总览 · 群聊管理 · 聊天记录 · 运行日志 · 服务设置</text>
+  <text x="72" y="396" class="m" font-size="10.5" fill="#C2410C">Element Plus · Vite · 127.0.0.1 Local Console</text>
+
+  <!-- Internal vertical arrows in Zone 1 -->
+  <line x1="214" y1="212" x2="214" y2="230" stroke="#10B981" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="214" y1="296" x2="214" y2="314" stroke="#10B981" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- Zone 2: Right Top - AIOps Intelligent Operations Platform (Linked Core!) -->
+  <rect x="448" y="96" width="716" height="332" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" filter="url(#sh)"/>
+  <rect x="448" y="96" width="716" height="38" rx="18" fill="#2563EB"/>
+  <rect x="448" y="118" width="716" height="16" fill="#2563EB"/>
+  <text x="468" y="120" class="s zt">02 · AIOps 智能运维平台联动平面（识别 · 校验 · 执行 · 回查）</text>
+  <text x="1144" y="120" text-anchor="end" class="m" font-size="10.5" fill="#DBEAFE">SSE STREAM · MCP / SKILL</text>
+
+  <!-- AIOps Sub-blocks Row 1 -->
+  <rect x="470" y="152" width="212" height="86" rx="12" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="576" y="177" text-anchor="middle" class="s nt" fill="#1D4ED8">意图识别与参数补齐</text>
+  <text x="576" y="198" text-anchor="middle" class="s ns">识别刷新 / 预热 / 排障诉求</text>
+  <text x="576" y="216" text-anchor="middle" class="s ns">提取域名、URL、路径并核对编号</text>
+
+  <rect x="704" y="152" width="212" height="86" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="810" y="177" text-anchor="middle" class="s nt" fill="#9A3412">安全风控与权限校验中台</text>
+  <text x="810" y="198" text-anchor="middle" class="s ns">核验账号归属、域名与路径范围</text>
+  <text x="810" y="216" text-anchor="middle" class="s ns">根目录等高风险动作转人工确认</text>
+
+  <rect x="938" y="152" width="204" height="86" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="1040" y="177" text-anchor="middle" class="s nt" fill="#065F46">运维工具与异步回查</text>
+  <text x="1040" y="198" text-anchor="middle" class="s ns">提交刷新/预热或客响派单</text>
+  <text x="1040" y="216" text-anchor="middle" class="s ns">按任务编号定时回查边缘状态</text>
+
+  <line x1="682" y1="195" x2="702" y2="195" stroke="#2563EB" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="916" y1="195" x2="936" y2="195" stroke="#2563EB" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- AIOps Sub-blocks Row 2: Data/Eval support + Push back -->
+  <rect x="470" y="264" width="318" height="142" rx="14" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="488" y="290" class="s nt">知识数据中台 × 评测回归中台联动</text>
+  <text x="488" y="313" class="s ns">• 数据中台：关联历史工单、DSS 日志、CMDB 与运维 SOP</text>
+  <text x="488" y="333" class="s ns">• 评测中台：沉淀误派/漏识别样本，版本上线前历史回放对比</text>
+  <text x="488" y="353" class="s ns">• 研序联动：规则缺陷或代码改动转需求批次闭环验收</text>
+  <rect x="488" y="368" width="282" height="24" rx="12" fill="#FFFFFF" stroke="#E6E2D8"/>
+  <text x="629" y="384" text-anchor="middle" class="m" font-size="10.5" fill="#2563EB">RAG 检索 · 样本回放 · 证据可追溯</text>
+
+  <rect x="810" y="264" width="332" height="142" rx="14" fill="#14161B"/>
+  <text x="828" y="290" class="s" font-size="14" font-weight="700" fill="#FFFFFF">移动办公下行推送与原会话回传</text>
+  <text x="828" y="314" class="s" font-size="12" fill="#CBD5E1">• PushClient 封装结果卡片下行至移动办公端</text>
+  <text x="828" y="334" class="s" font-size="12" fill="#CBD5E1">• 区分“接口受理(200)”与“业务核验成功”</text>
+  <text x="828" y="354" class="s" font-size="12" fill="#CBD5E1">• 异常或超时任务自动触发重试与人工跟进入口</text>
+  <rect x="828" y="370" width="296" height="22" rx="11" fill="#1E293B"/>
+  <text x="976" y="385" text-anchor="middle" class="m" font-size="10.5" fill="#34D399">HTTP 重试分离记录 · 兜底不误计成功</text>
+
+  <line x1="1040" y1="238" x2="1040" y2="262" stroke="#10B981" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- Cross-zone BPM <-> AIOps Linkage Arrows -->
+  <line x1="392" y1="195" x2="466" y2="195" stroke="#2563EB" stroke-width="2.6" marker-end="url(#ab)"/>
+  <rect x="394" y="168" width="52" height="20" rx="10" fill="#2563EB"/>
+  <text x="420" y="182" text-anchor="middle" class="m bt">SSE</text>
+
+  <line x1="468" y1="348" x2="394" y2="348" stroke="#F97316" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#ao)"/>
+  <rect x="394" y="356" width="52" height="20" rx="10" fill="#F97316"/>
+  <text x="420" y="370" text-anchor="middle" class="s bt">回执</text>
+
+  <!-- Zone 3: Bottom - Local Runtime Journal & Deterministic Post-Evaluation -->
+  <rect x="36" y="454" width="1128" height="192" rx="18" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#sh)"/>
+  <rect x="36" y="454" width="1128" height="36" rx="18" fill="#14161B"/>
+  <rect x="36" y="474" width="1128" height="16" fill="#14161B"/>
+  <text x="56" y="477" class="s zt">03 · 本地运行日志与确定性使用后评估层（无大模型依赖即可离线产出）</text>
+  <text x="1144" y="477" text-anchor="end" class="m" font-size="10.5" fill="#94A3B8">SQLITE WAL · ZERO BODY STORAGE</text>
+
+  <rect x="56" y="508" width="246" height="118" rx="12" fill="#F7F5F0" stroke="#E6E2D8"/>
+  <text x="72" y="532" class="s nt">本地运行账本（SQLite WAL）</text>
+  <text x="72" y="553" class="s ns">• 自动记录任务、调用与推送起止耗时</text>
+  <text x="72" y="572" class="s ns">• 独立区分 HTTP 重试与逻辑受理</text>
+  <text x="72" y="591" class="s ns">• 严格不落盘消息正文、密钥与接收人</text>
+  <text x="72" y="611" class="m" font-size="10.5" fill="#2563EB">runtime/operations.sqlite3</text>
+
+  <rect x="334" y="508" width="276" height="118" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="350" y="532" class="s nt" fill="#1D4ED8">确定性指标计算引擎</text>
+  <text x="350" y="553" class="s ns">• 群覆盖统计：配置群 vs 实际监听群</text>
+  <text x="350" y="572" class="s ns">• 规则识别刷新/预热指令，排除系统反馈</text>
+  <text x="350" y="591" class="s ns">• 本机账号首回时序匹配，多任务标待确认</text>
+  <text x="350" y="611" class="m" font-size="10.5" fill="#1D4ED8">33 项自动测试覆盖边界与歧义场景</text>
+
+  <rect x="642" y="508" width="240" height="118" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="658" y="532" class="s nt" fill="#9A3412">可选叠加 AIOps 文字解读</text>
+  <text x="658" y="553" class="s ns">• 默认不勾选，离线纯统计即可成稿</text>
+  <text x="658" y="572" class="s ns">• 勾选后按需生成自然语言复盘解读</text>
+  <text x="658" y="591" class="s ns">• 模型超时/失败时完整保留本地统计</text>
+  <text x="658" y="611" class="m" font-size="10.5" fill="#C2410C">统计与模型解读解耦</text>
+
+  <rect x="914" y="508" width="230" height="118" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="930" y="532" class="s nt" fill="#065F46">可视化预览与独立导出</text>
+  <text x="930" y="553" class="s ns">• 网页即时预览按群/时段评估结论</text>
+  <text x="930" y="572" class="s ns">• 一键下载静态无脚本 HTML 报告</text>
+  <text x="930" y="591" class="s ns">• 缺失时段如实留空，不做估算补齐</text>
+  <text x="930" y="611" class="m" font-size="10.5" fill="#047857">reports/analysis/*.html</text>
+
+  <!-- Bottom horizontal flow arrows -->
+  <line x1="302" y1="567" x2="332" y2="567" stroke="#2563EB" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="610" y1="567" x2="640" y2="567" stroke="#F97316" stroke-width="2" marker-end="url(#ao)"/>
+  <line x1="882" y1="567" x2="912" y2="567" stroke="#10B981" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- Vertical feeds into Bottom Zone -->
+  <line x1="178" y1="428" x2="178" y2="452" stroke="#64748B" stroke-width="2" marker-end="url(#as)"/>
+  <line x1="976" y1="428" x2="976" y2="452" stroke="#64748B" stroke-width="2" marker-end="url(#as)"/>
+</svg>
