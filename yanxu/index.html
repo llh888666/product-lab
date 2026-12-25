@@ -1,16 +1,989 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>研序 · 工作台入口</title>
-<style>body{background:#f4f5ef;color:#183e39;font:16px/1.8 system-ui;margin:10vh auto;max-width:660px;padding:24px}h1{font-size:clamp(34px,6vw,56px);line-height:1.2}a{color:inherit}main{border-top:1px solid;margin-top:42px;padding:24px 0}main a{background:#183e39;color:white;padding:12px 22px;text-decoration:none;display:inline-block}small{letter-spacing:.15em}</style>
-<a href="../#projects">← 李立宏　/　项目经历</a><main><small>YANXU　/　V2.0</small><h1>研序研发工作台</h1><p>需求管理、交付批次、版本评审与材料归档</p>
-<p id="notice">正在为你打开独立管理员体验空间，请勿上传真实资料…</p><a href="./" id="retry">重新连接</a>
-<script>
-const url="https://spokesman-pharmacology-sega-completed.trycloudflare.com/";
-async function check(){
- try{
- const r=await fetch(url+'online',{cache:'no-store',signal:AbortSignal.timeout(8000)});
- if(r.ok&&await r.text()==='yanxu-v2'){location.replace(url);return}
- }catch{}
- document.getElementById('notice').textContent='工作台暂时离线，请稍后重试。若你正在运行研序的电脑上，可直接打开本机服务。';
- document.querySelector('main').insertAdjacentHTML('beforeend','　<a href="http://127.0.0.1:18885/" rel="noreferrer">打开本机服务</a>');
-}
-document.getElementById('retry').href='./?retry='+Date.now();check()
-</script></main></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>研序 · AI 研发效能与交付核查工作台</title>
+  <style>
+    :root {
+      --canvas: #F7F5F0;
+      --card: #FFFFFF;
+      --ink: #14161B;
+      --muted: #5B6270;
+      --border: #E6E2D8;
+      --cobalt: #2563EB;
+      --cobalt-soft: #EFF6FF;
+      --emerald: #10B981;
+      --emerald-soft: #ECFDF5;
+      --orange: #F97316;
+      --orange-soft: #FFF7ED;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 22, 27, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--cobalt);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .brand b { font-size: 16px; letter-spacing: -0.01em; }
+    .brand span { font-size: 12px; color: #94A3B8; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover { background: #fff; color: var(--ink); }
+    .pill-live {
+      background: rgba(16,185,129,0.18);
+      border-color: rgba(16,185,129,0.45);
+      color: #6EE7B7;
+    }
+
+    /* Layout */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    aside {
+      position: sticky;
+      top: 72px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(20,22,27,0.04);
+    }
+    .nav-label {
+      padding: 8px 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--canvas); }
+    .nav-btn.active { background: var(--ink); color: #fff; font-weight: 600; }
+    .nav-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--canvas);
+      color: var(--muted);
+    }
+    .nav-btn.active .nav-count { background: rgba(255,255,255,0.18); color: #fff; }
+    .sidebar-note {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    main { min-width: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(20,22,27,0.04);
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(20,22,27,0.03);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-val.cobalt { color: var(--cobalt); }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-val.orange { color: var(--orange); }
+    .kpi-sub { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+
+    /* Controls & buttons */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], select, textarea {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cobalt); background: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--canvas); }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--emerald-soft); color: #047857; }
+    .b-warn { background: var(--orange-soft); color: #C2410C; }
+    .b-info { background: var(--cobalt-soft); color: #1D4ED8; }
+    .b-risk { background: var(--red-soft); color: var(--red); }
+
+    /* Evidence grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .evidence-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      margin-bottom: 10px;
+    }
+    .evidence-row.missing { background: var(--orange-soft); border-color: #FDBA74; }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--cobalt);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* COSMIC output */
+    .cosmic-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      margin-top: 12px;
+    }
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* Architecture viewer */
+    .arch-frame {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      padding: 12px;
+    }
+    .arch-frame img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(20,22,27,0.22);
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: var(--card);
+      box-shadow: 0 24px 60px rgba(20,22,27,0.28);
+    }
+    dialog::backdrop { background: rgba(20,22,27,0.62); backdrop-filter: blur(4px); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-body { padding: 18px 20px; overflow: auto; }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .form-row input, .form-row select { width: 100%; }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">研</div>
+        <div>
+          <b>研序 · AI 研发效能与交付核查工作台</b>
+          <div class="mono" style="font-size:11px;color:#94A3B8;">YANXU V2 · 交互演示沙盒（示例数据 · 浏览器本地运行）</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill-link pill-live">● 独立交互演示就绪</span>
+        <a class="pill-link" href="http://127.0.0.1:18885/" target="_blank" rel="noreferrer" title="若已在本地启动研序容器，可直接打开本机服务">本机服务 18885 ↗</a>
+        <a class="pill-link" href="../#projects">返回项目经历 ↗</a>
+        <a class="pill-link" href="https://llh888666.github.io/">个人主站 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <div class="nav-label">工作台模块</div>
+      <button class="nav-btn active" data-tab="overview">
+        <span>总览与交付看板</span>
+        <span class="nav-count mono" id="cnt-reqs">4</span>
+      </button>
+      <button class="nav-btn" data-tab="requirements">
+        <span>需求与交付批次</span>
+        <span class="nav-count mono">批次</span>
+      </button>
+      <button class="nav-btn" data-tab="evidence">
+        <span>原件核查与补证</span>
+        <span class="nav-count mono" id="cnt-missing">2</span>
+      </button>
+      <button class="nav-btn" data-tab="cosmic">
+        <span>EOMS 与 COSMIC 自检</span>
+        <span class="nav-count mono">AI</span>
+      </button>
+      <button class="nav-btn" data-tab="arch">
+        <span>V2 本机架构图</span>
+        <span class="nav-count mono">图谱</span>
+      </button>
+
+      <div class="sidebar-note">
+        <b style="color:var(--ink);display:block;margin-bottom:4px;">演示说明</b>
+        页面还原研序核心业务规则（需求 ID 关联、公共纪要不抵扣单项验收、COSMIC 风险自检），所有操作实时生效并保存在当前页面。
+      </div>
+    </aside>
+
+    <main>
+      <!-- Tab 1: Overview -->
+      <section data-panel="overview">
+        <div class="page-head">
+          <div>
+            <h1>交付核查与研发效能总览</h1>
+            <p>按需求 ID 串联交付批次、任务、测试记录与归档原件，逐条定位缺项证据与扣减风险。</p>
+          </div>
+          <div class="filters">
+            <button class="btn" onclick="switchTab('evidence')">查看缺项清单 →</button>
+            <button class="btn btn-primary" onclick="openAddModal()">+ 登记示例需求</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">已审批次核查扣减率</div>
+            <div class="kpi-val cobalt mono">10% → 5%</div>
+            <div class="kpi-sub">较历史水平下降约 5 个百分点</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">当前在管需求 / 批次</div>
+            <div class="kpi-val mono" id="kpi-total">4 条</div>
+            <div class="kpi-sub">归档月与排期月独立统计</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">原件证据齐套率</div>
+            <div class="kpi-val emerald mono" id="kpi-rate">81%</div>
+            <div class="kpi-sub">公共纪要入月包，不抵扣单项</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">待补证缺项条目</div>
+            <div class="kpi-val orange mono" id="kpi-missing">3 项</div>
+            <div class="kpi-sub">可点击“原件核查”模拟补交</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="toolbar">
+              <h3 style="margin:0;font-size:16px;">重点交付批次进度</h3>
+              <span class="badge b-info mono">2026-11 月包</span>
+            </div>
+            <div id="batch-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <h3 style="margin:0;font-size:16px;">近期核查校验规则命中</h3>
+              <span class="badge b-ok">规则校验 + 人工复核</span>
+            </div>
+            <div class="evidence-row">
+              <div>
+                <b style="font-size:13px;">跨月交付归属校验</b>
+                <div style="font-size:12px;color:var(--muted);">同一需求分三次发布时，按内部需求 ID 归集至对应批次，分别记录排期月与归档月。</div>
+              </div>
+              <span class="badge b-ok">已开启</span>
+            </div>
+            <div class="evidence-row">
+              <div>
+                <b style="font-size:13px;">公共纪要防误抵扣</b>
+                <div style="font-size:12px;color:var(--muted);">月度评审纪要允许进入月包，但系统拦截其抵扣单项测试报告或上线验收单。</div>
+              </div>
+              <span class="badge b-warn">硬阻断</span>
+            </div>
+            <div class="evidence-row" style="margin-bottom:0;">
+              <div>
+                <b style="font-size:13px;">MCP 协同白名单</b>
+                <div style="font-size:12px;color:var(--muted);">智能体与网页共用 FastAPI 鉴权，工具仅生成个人草稿，需本人核对后追加正式进展。</div>
+              </div>
+              <span class="badge b-info">已接入</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Requirements & Batches -->
+      <section data-panel="requirements" hidden>
+        <div class="page-head">
+          <div>
+            <h1>需求与交付批次台账</h1>
+            <p>按批次、归档月与核查状态筛选需求，点击「核查原件」直接进入逐项证据比对。</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddModal()">+ 新增示例需求</button>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="filters">
+              <input type="text" id="req-search" placeholder="搜索需求编号、标题或批次..." oninput="renderAll()" />
+              <select id="req-status-filter" onchange="renderAll()">
+                <option value="all">全部核查状态</option>
+                <option value="missing">存在缺项</option>
+                <option value="passed">证据齐套</option>
+              </select>
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--muted);" id="req-filter-meta"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>需求 ID</th>
+                  <th>需求标题</th>
+                  <th>交付批次</th>
+                  <th>排期月 / 归档月</th>
+                  <th>原件实收</th>
+                  <th>COSMIC 风险</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="req-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Evidence Audit -->
+      <section data-panel="evidence" hidden>
+        <div class="page-head">
+          <div>
+            <h1>材料原件核查与缺项补证</h1>
+            <p>逐条核对需求应交清单、原件归属与公共纪要限制，支持点击模拟补交原件或修正错误编号。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="filters">
+              <label for="audit-req-select" style="font-size:13px;font-weight:600;">选择待核查需求：</label>
+              <select id="audit-req-select" onchange="renderEvidence()"></select>
+            </div>
+            <div id="audit-req-badges" class="filters"></div>
+          </div>
+          <div id="evidence-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: EOMS & COSMIC Self-check -->
+      <section data-panel="cosmic" hidden>
+        <div class="page-head">
+          <div>
+            <h1>EOMS 生成与 COSMIC 扣减风险自检</h1>
+            <p>参考 Pi Agent Harness 将业务规则与模型分析解耦：先从代码变更生成 EOMS 草稿，再逐条过扣减风险规则并交人工复核。</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:16px;">输入代码变更与需求说明</h3>
+            <div class="form-row">
+              <label>选择关联需求</label>
+              <select id="cosmic-req-select" onchange="loadCosmicPreset()"></select>
+            </div>
+            <div class="form-row">
+              <label>变更摘要（可编辑后重新生成）</label>
+              <textarea id="cosmic-input" rows="5" style="width:100%;resize:vertical;"></textarea>
+            </div>
+            <div class="filters">
+              <button class="btn btn-primary" onclick="runCosmicCheck()">生成 EOMS 草稿并运行自检</button>
+              <button class="btn" onclick="approveCosmic()">人工确认通过</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:8px;">
+              <h3 style="margin:0;font-size:16px;">估算与风险自检结果</h3>
+              <span class="badge b-info mono" id="cosmic-status-badge">等待运行</span>
+            </div>
+            <div id="cosmic-output" class="cosmic-box">
+              点击左侧「生成 EOMS 草稿并运行自检」，查看功能点拆分、数据移动（E/X/R/W）估算与扣减风险提示。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Architecture -->
+      <section data-panel="arch" hidden>
+        <div class="page-head">
+          <div>
+            <h1>研序 V2 本机架构与交付边界</h1>
+            <p>单实例 Docker 运行 Uvicorn，网页、REST 接口与 MCP 白名单工具共用一套权限与业务校验逻辑。</p>
+          </div>
+          <a class="btn btn-dark" href="../#projects">查看完整项目复盘 ↗</a>
+        </div>
+        <div class="card">
+          <div class="arch-frame">
+            <img src="../yanxu.png" alt="研序 AI 研发效能平台架构图" onclick="openImgModal()" />
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span style="font-size:12.5px;color:var(--muted);">Vue 3 → FastAPI / MCP → 业务校验 → SQLite 与原件目录（点击架构图放大）</span>
+              <button class="btn btn-sm" onclick="openImgModal()">全屏放大查看 ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add sample requirement modal -->
+  <dialog id="add-modal">
+    <div class="modal-head">
+      <b>登记示例需求</b>
+      <button class="btn btn-sm" onclick="document.getElementById('add-modal').close()">关闭 ×</button>
+    </div>
+    <form class="modal-body" style="width:420px;max-width:85vw;" onsubmit="submitNewReq(event)">
+      <div class="form-row">
+        <label>需求标题</label>
+        <input type="text" id="new-title" required placeholder="例如：CDN 边缘日志按域名导出功能" />
+      </div>
+      <div class="form-row">
+        <label>交付批次</label>
+        <select id="new-batch">
+          <option value="BATCH-2026-11A">BATCH-2026-11A</option>
+          <option value="BATCH-2026-11B">BATCH-2026-11B</option>
+          <option value="BATCH-2026-12A">BATCH-2026-12A</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>排期月 / 归档月</label>
+        <input type="text" id="new-months" value="2026-11 / 2026-11" required />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button type="button" class="btn" onclick="document.getElementById('add-modal').close()">取消</button>
+        <button type="submit" class="btn btn-primary">创建并生成应交清单</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Image zoom modal -->
+  <dialog id="img-modal">
+    <div class="modal-head">
+      <b>研序 AI 研发效能平台架构图</b>
+      <button class="btn btn-sm" onclick="document.getElementById('img-modal').close()">关闭 ×</button>
+    </div>
+    <div class="modal-body" style="background:var(--canvas);">
+      <img src="../yanxu.png" alt="研序架构大图" style="max-width:100%;height:auto;border-radius:10px;display:block;" />
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      activeTab: 'overview',
+      selectedReqId: 'REQ-2026-0418',
+      reqs: [
+        {
+          id: 'REQ-2026-0418',
+          title: 'CDN 刷新预热策略升级与根目录保护',
+          batch: 'BATCH-2026-11A',
+          planMonth: '2026-10',
+          archiveMonth: '2026-11',
+          cosmicStatus: '待复核',
+          changeSummary: '新增根目录刷新人工二次确认接口；补齐域名归属权校验逻辑；改造异步回查状态表并补充单元测试。',
+          evidences: [
+            { name: '需求规格与接口变更说明', status: 'received', note: '已按有效需求编号逐行关联原件' },
+            { name: '测试记录与回归截图', status: 'received', note: '已覆盖正常刷新、根目录拦截与重复任务关联' },
+            { name: '生产版本发布验收单', status: 'missing', note: '缺失原件：月度公共纪要不能抵扣单项验收单' },
+            { name: '代码变更与 EOMS 条目核对表', status: 'received', note: '已自动生成草稿并核对提交哈希' }
+          ]
+        },
+        {
+          id: 'REQ-2026-0421',
+          title: '5xx 异常排查日志与 CMDB 资源关联',
+          batch: 'BATCH-2026-11A',
+          planMonth: '2026-11',
+          archiveMonth: '2026-11',
+          cosmicStatus: '已通过',
+          changeSummary: '接入 DSS 日志查询与蓝鲸 CMDB 资源映射接口；结果页面拆分“日志事实”与“原因推断”区块。',
+          evidences: [
+            { name: '需求规格与数据字段说明', status: 'received', note: '原件校验通过' },
+            { name: '联调测试与异常样本回放记录', status: 'received', note: '覆盖证据不足停止推断边界' },
+            { name: '生产版本发布验收单', status: 'received', note: '已归档至 2026-11 月包' },
+            { name: '代码变更与 EOMS 条目核对表', status: 'received', note: 'COSMIC 估算已由人工复核' }
+          ]
+        },
+        {
+          id: 'REQ-2026-0425',
+          title: 'AI Token 网关租户配额与预算告警',
+          batch: 'BATCH-2026-11B',
+          planMonth: '2026-11',
+          archiveMonth: '2026-12',
+          cosmicStatus: '有风险',
+          changeSummary: '按租户与应用配置 Token 额度上限；区分自有 GPU 算力与外部 API 账单计量；流式请求单独关闭代理缓冲。',
+          evidences: [
+            { name: '需求规格与计量口径说明', status: 'received', note: '已关联跨月交付批次' },
+            { name: '测试记录与配额超限压测报告', status: 'missing', note: '原件编号填写错误，需人工更正归属' },
+            { name: '生产版本发布验收单', status: 'missing', note: '跨月排期中，待 12 月补交上线验收原件' },
+            { name: '代码变更与 EOMS 条目核对表', status: 'received', note: '存在 1 项拆分粒度偏粗提示' }
+          ]
+        },
+        {
+          id: 'REQ-2026-0429',
+          title: 'MCP 白名单工具与个人周进展草稿协同',
+          batch: 'BATCH-2026-11B',
+          planMonth: '2026-11',
+          archiveMonth: '2026-11',
+          cosmicStatus: '已通过',
+          changeSummary: '新增 Streamable HTTP MCP 鉴权中间件；限制工具仅写入个人草稿表，本人审核后追加正式记录；后台线程池执行草稿生成。',
+          evidences: [
+            { name: 'MCP 权限白名单与安全边界说明', status: 'received', note: '与网页端共用 FastAPI 业务鉴权' },
+            { name: '角色登录与权限隔离测试记录', status: 'received', note: '已回归验证无权限区域安全占位' },
+            { name: '生产版本发布验收单', status: 'received', note: '原件归档完整' },
+            { name: '代码变更与 EOMS 条目核对表', status: 'received', note: 'COSMIC 核查通过' }
+          ]
+        }
+      ]
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== tab);
+      renderAll();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function openAddModal() {
+      document.getElementById('add-modal').showModal();
+    }
+    function openImgModal() {
+      document.getElementById('img-modal').showModal();
+    }
+
+    function submitNewReq(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      const batch = document.getElementById('new-batch').value;
+      const months = document.getElementById('new-months').value.split('/').map(s => s.trim());
+      const nextNum = 430 + state.reqs.length;
+      const id = 'REQ-2026-0' + nextNum;
+      state.reqs.unshift({
+        id,
+        title,
+        batch,
+        planMonth: months[0] || '2026-11',
+        archiveMonth: months[1] || months[0] || '2026-11',
+        cosmicStatus: '待复核',
+        changeSummary: '新增功能需求：' + title + '，包含接口权限校验、前端交互页面与回归测试用例。',
+        evidences: [
+          { name: '需求规格与业务边界说明', status: 'received', note: '新建需求已关联初始规格原件' },
+          { name: '测试记录与验收截图', status: 'missing', note: '待开发联调完成后补交原件' },
+          { name: '生产版本发布验收单', status: 'missing', note: '待发布上线后归档' }
+        ]
+      });
+      state.selectedReqId = id;
+      document.getElementById('new-title').value = '';
+      document.getElementById('add-modal').close();
+      renderAll();
+      showToast('已登记需求 ' + id + ' 并生成应交原件清单');
+    }
+
+    function toggleEvidence(reqId, evIdx) {
+      const req = state.reqs.find(r => r.id === reqId);
+      if (!req) return;
+      const ev = req.evidences[evIdx];
+      if (ev.status === 'missing') {
+        ev.status = 'received';
+        ev.note = '已完成补交并通过需求编号归属核验';
+        showToast('已补交原件：' + ev.name);
+      } else {
+        ev.status = 'missing';
+        ev.note = '已标记为待人工更正或补交原件';
+        showToast('已退回待补证：' + ev.name);
+      }
+      renderAll();
+    }
+
+    function jumpToEvidence(reqId) {
+      state.selectedReqId = reqId;
+      switchTab('evidence');
+    }
+
+    function loadCosmicPreset() {
+      const id = document.getElementById('cosmic-req-select').value;
+      state.selectedReqId = id;
+      const req = state.reqs.find(r => r.id === id);
+      if (req) {
+        document.getElementById('cosmic-input').value = req.changeSummary;
+      }
+    }
+
+    function runCosmicCheck() {
+      const id = document.getElementById('cosmic-req-select').value;
+      const text = document.getElementById('cosmic-input').value.trim();
+      const req = state.reqs.find(r => r.id === id);
+      if (!req) return;
+      const clauses = text.split(/[；;。]/).filter(s => s.trim().length > 3);
+      const cfp = Math.max(8, clauses.length * 6 + 4);
+      const missingCount = req.evidences.filter(e => e.status === 'missing').length;
+      const badge = document.getElementById('cosmic-status-badge');
+      badge.textContent = missingCount > 0 ? '发现 ' + missingCount + ' 项扣减风险' : '自检通过 · 待人工确认';
+      badge.className = 'badge mono ' + (missingCount > 0 ? 'b-warn' : 'b-ok');
+
+      document.getElementById('cosmic-output').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <b>EOMS 草稿：${req.id} · ${req.title}</b>
+          <span class="badge b-info mono">估算 ${cfp} CFP</span>
+        </div>
+        <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">
+          数据移动拆分：E（输入）${Math.ceil(cfp*0.3)} · X（输出）${Math.ceil(cfp*0.25)} · R（读）${Math.floor(cfp*0.25)} · W（写）${Math.max(2, cfp - Math.ceil(cfp*0.3) - Math.ceil(cfp*0.25) - Math.floor(cfp*0.25))}
+        </div>
+        <div class="rule-item">
+          <div>
+            <b style="font-size:12.5px;">规则 01 · 需求拆分粒度检查</b>
+            <div style="font-size:12px;color:var(--muted);">已识别 ${clauses.length || 1} 项可追踪功能子过程，规则与模型调用已解耦。</div>
+          </div>
+          <span class="badge b-ok">通过</span>
+        </div>
+        <div class="rule-item">
+          <div>
+            <b style="font-size:12.5px;">规则 02 · 原件证据完整性检查</b>
+            <div style="font-size:12px;color:var(--muted);">${missingCount > 0 ? '当前缺少 ' + missingCount + ' 份原件，直接提审存在核减风险，建议先补齐证据。' : '应交原件均已实收并匹配需求编号，无证据缺项。'}</div>
+          </div>
+          <span class="badge ${missingCount > 0 ? 'b-warn' : 'b-ok'}">${missingCount > 0 ? '需补证' : '齐套'}</span>
+        </div>
+      `;
+      showToast('已生成 EOMS 草稿并完成 COSMIC 规则自检');
+    }
+
+    function approveCosmic() {
+      const id = document.getElementById('cosmic-req-select').value;
+      const req = state.reqs.find(r => r.id === id);
+      if (!req) return;
+      req.cosmicStatus = '已通过';
+      renderAll();
+      showToast(req.id + ' 已由人工确认放行');
+    }
+
+    function renderEvidence() {
+      const sel = document.getElementById('audit-req-select');
+      const req = state.reqs.find(r => r.id === sel.value) || state.reqs[0];
+      if (!req) return;
+      state.selectedReqId = req.id;
+      const received = req.evidences.filter(e => e.status === 'received').length;
+      const total = req.evidences.length;
+      document.getElementById('audit-req-badges').innerHTML = `
+        <span class="badge b-info mono">${req.batch}</span>
+        <span class="badge ${received === total ? 'b-ok' : 'b-warn'} mono">实收 ${received} / ${total}</span>
+      `;
+      document.getElementById('evidence-list').innerHTML = req.evidences.map((ev, idx) => `
+        <div class="evidence-row ${ev.status === 'missing' ? 'missing' : ''}">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <b style="font-size:13.5px;">${ev.name}</b>
+              <span class="badge ${ev.status === 'received' ? 'b-ok' : 'b-warn'}">${ev.status === 'received' ? '已实收' : '缺项待补'}</span>
+            </div>
+            <div style="margin-top:4px;font-size:12.5px;color:var(--muted);">${ev.note}</div>
+          </div>
+          <button class="btn btn-sm ${ev.status === 'missing' ? 'btn-primary' : ''}" onclick="toggleEvidence('${req.id}', ${idx})">
+            ${ev.status === 'missing' ? '模拟补交原件' : '标记待更正'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const totalEv = state.reqs.reduce((sum, r) => sum + r.evidences.length, 0);
+      const recvEv = state.reqs.reduce((sum, r) => sum + r.evidences.filter(e => e.status === 'received').length, 0);
+      const missingEv = totalEv - recvEv;
+      const missingReqs = state.reqs.filter(r => r.evidences.some(e => e.status === 'missing')).length;
+      const rate = totalEv ? Math.round((recvEv / totalEv) * 100) : 100;
+
+      document.getElementById('cnt-reqs').textContent = state.reqs.length;
+      document.getElementById('cnt-missing').textContent = missingReqs;
+      document.getElementById('kpi-total').textContent = state.reqs.length + ' 条';
+      document.getElementById('kpi-rate').textContent = rate + '%';
+      document.getElementById('kpi-missing').textContent = missingEv + ' 项';
+
+      // Batch bars
+      const batches = [...new Set(state.reqs.map(r => r.batch))];
+      document.getElementById('batch-bars').innerHTML = batches.map(b => {
+        const list = state.reqs.filter(r => r.batch === b);
+        const bTotal = list.reduce((s, r) => s + r.evidences.length, 0);
+        const bRecv = list.reduce((s, r) => s + r.evidences.filter(e => e.status === 'received').length, 0);
+        const pct = Math.round((bRecv / (bTotal || 1)) * 100);
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <b class="mono">${b}</b>
+              <span class="mono" style="color:var(--muted);">${list.length} 条需求 · 原件 ${bRecv}/${bTotal} (${pct}%)</span>
+            </div>
+            <div class="progress-bar"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+
+      // Requirements table
+      const q = (document.getElementById('req-search')?.value || '').trim().toLowerCase();
+      const sf = document.getElementById('req-status-filter')?.value || 'all';
+      const filtered = state.reqs.filter(r => {
+        const hasMissing = r.evidences.some(e => e.status === 'missing');
+        if (sf === 'missing' && !hasMissing) return false;
+        if (sf === 'passed' && hasMissing) return false;
+        if (q && !(r.id + r.title + r.batch).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('req-filter-meta').textContent = `显示 ${filtered.length} / ${state.reqs.length} 条需求`;
+      document.getElementById('req-tbody').innerHTML = filtered.map(r => {
+        const recv = r.evidences.filter(e => e.status === 'received').length;
+        const tot = r.evidences.length;
+        const statusCls = r.cosmicStatus === '已通过' ? 'b-ok' : (r.cosmicStatus === '有风险' ? 'b-risk' : 'b-warn');
+        return `
+          <tr>
+            <td class="mono" style="font-weight:600;">${r.id}</td>
+            <td style="font-weight:600;">${r.title}</td>
+            <td class="mono" style="font-size:12px;">${r.batch}</td>
+            <td class="mono" style="font-size:12px;color:var(--muted);">${r.planMonth} / ${r.archiveMonth}</td>
+            <td><span class="badge ${recv === tot ? 'b-ok' : 'b-warn'} mono">${recv} / ${tot}</span></td>
+            <td><span class="badge ${statusCls}">${r.cosmicStatus}</span></td>
+            <td><button class="btn btn-sm" onclick="jumpToEvidence('${r.id}')">核查原件</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Sync selects
+      const opts = state.reqs.map(r => `<option value="${r.id}" ${r.id === state.selectedReqId ? 'selected' : ''}>${r.id} · ${r.title}</option>`).join('');
+      const auditSel = document.getElementById('audit-req-select');
+      const cosmicSel = document.getElementById('cosmic-req-select');
+      if (auditSel) auditSel.innerHTML = opts;
+      if (cosmicSel) cosmicSel.innerHTML = opts;
+      renderEvidence();
+      if (!document.getElementById('cosmic-input').value) loadCosmicPreset();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,17 +1,488 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>AIDN · 智算运营控制台</title>
-<style>body{max-width:920px;margin:6vh auto;background:#101923;color:#ebf2f9;padding:0 24px;font:15px/1.7 system-ui}a{color:#91ccff}header{display:flex;justify-content:space-between}h1{font-size:clamp(28px,5vw,48px);margin-bottom:4px}p,small{color:#b3c2d2}details{border-top:1px solid #36485c;padding:16px 0}summary{cursor:pointer;font-size:17px}article{padding:12px 20px;border-left:2px solid #679ad3;margin:16px 0;overflow-wrap:anywhere}b{margin-right:16px}</style>
-<header><a href="../#portfolio">← 项目目录</a><small>独立体验环境 · 示例数据</small></header>
-<h1>AIDN 智算运营控制台</h1><p id="status">正在打开管理员体验空间…</p>
-<a href="./">重新连接</a>　<a href="?preview">查看模块配置</a>
-<section hidden id="offline"><p>以下为原版控制台的只读预置配置。模型推理、网关调用和计费均为模拟。</p><h2>AI 网关</h2><details><summary>AI 服务提供者</summary><article><b>OpenAI 兼容服务</b><small>运行中</small><br>协议　OpenAI</article><article><b>本地推理服务</b><small>运行中</small><br>协议　OpenAI</article></details><details><summary>模型路由</summary><article><b>chat-default</b><small>运行中</small><br>服务提供者　OpenAI 兼容服务<br>模型部署　Qwen3-8B 服务<br>超时秒数　30</article><article><b>code-assist</b><small>运行中</small><br>服务提供者　本地推理服务<br>模型部署　Coder 服务<br>超时秒数　45</article></details><details><summary>Token 限流</summary><article><b>Token 限流策略</b><small>运行中</small><br>模型路由　chat-default<br>每分钟上限　60000</article></details><details><summary>内容安全</summary><article><b>内容安全策略</b><small>运行中</small><br>模型路由　chat-default<br>拦截词（逗号分隔）　示例敏感词,测试拦截</article></details><details><summary>语义缓存</summary><article><b>语义缓存策略</b><small>运行中</small><br>模型路由　chat-default<br>缓存时长（秒）　600<br>相似度阈值（%）　90</article></details><details><summary>Token 计费</summary><article><b>Token 计费策略</b><small>运行中</small><br>模型路由　chat-default<br>每千Token单价（元）　0.012</article></details><details><summary>访问鉴权</summary><article><b>访问鉴权策略</b><small>运行中</small><br>模型路由　chat-default<br>允许的调用方（逗号分隔）　demo</article></details><details><summary>域名管理</summary><article><b>api.example.invalid</b><small>运行中</small><br>证书　演示证书<br>模型路由　chat-default<br>协议　HTTPS</article></details><details><summary>证书管理</summary><article><b>演示证书</b><small>运行中</small><br>绑定域名　*.example.invalid<br>有效期至　2028-12-31<br>颁发机构　Demo CA</article></details><h2>模型管理</h2><details><summary>模型库</summary><article><b>Qwen3-8B</b><small>运行中</small><br>模型类型　对话<br>参数规模　8B<br>来源　Qwen</article><article><b>DeepSeek-Coder</b><small>运行中</small><br>模型类型　代码<br>参数规模　6.7B<br>来源　DeepSeek</article><article><b>BGE-M3</b><small>运行中</small><br>模型类型　向量<br>参数规模　0.6B<br>来源　BAAI</article></details><details><summary>模型部署</summary><article><b>Qwen3-8B 服务</b><small>运行中</small><br>模型　Qwen3-8B<br>推理引擎　vLLM 主引擎<br>GPU设备　GPU-01<br>分配显存（GB）　24</article><article><b>Coder 服务</b><small>运行中</small><br>模型　DeepSeek-Coder<br>推理引擎　Ollama 引擎<br>GPU设备　GPU-02<br>分配显存（GB）　16</article></details><details><summary>推理引擎部署</summary><article><b>vLLM 主引擎</b><small>运行中</small><br>引擎类型　vLLM<br>版本　0.9<br>所属集群　华北推理集群</article><article><b>Ollama 引擎</b><small>运行中</small><br>引擎类型　Ollama<br>版本　0.8<br>所属集群　华北推理集群</article></details><h2>资源管理</h2><details><summary>集群管理</summary><article><b>华北推理集群</b><small>运行中</small><br>区域　北京<br>集群类型　Kubernetes</article><article><b>华东测试集群</b><small>运行中</small><br>区域　上海<br>集群类型　独立节点</article></details><details><summary>节点管理</summary><article><b>worker-01</b><small>运行中</small><br>所属集群　华北推理集群<br>CPU核数　64</article><article><b>worker-02</b><small>运行中</small><br>所属集群　华北推理集群<br>CPU核数　32</article><article><b>worker-03</b><small>运行中</small><br>所属集群　华东测试集群<br>CPU核数　32</article></details><details><summary>GPU 管理</summary><article><b>GPU-01</b><small>运行中</small><br>所属节点　worker-01<br>显卡型号　A100<br>显存总量（GB）　80</article><article><b>GPU-02</b><small>运行中</small><br>所属节点　worker-02<br>显卡型号　L40S<br>显存总量（GB）　48</article><article><b>GPU-03</b><small>运行中</small><br>所属节点　worker-03<br>显卡型号　A10<br>显存总量（GB）　24</article></details><details><summary>K8s 纳管</summary><article><b>生产环境示例</b><small>运行中</small><br>所属集群　华北推理集群<br>命名空间　inference</article></details></section><script>
-const url="https://new-chronicles-surfing-gps.trycloudflare.com";
-async function openConsole(){
-let preview=location.search.includes('preview')
-if(!preview)try{
- const r=await fetch(url+'/online',{cache:'no-store',signal:AbortSignal.timeout(9000)})
- if(r.ok&&await r.text()==='aidn-ready'){location.replace(url+'/');return}
-}catch{}
-document.querySelector('#status').textContent=preview?'模块配置 · 只读预览':'在线工作台暂时无法连接，已切换至只读预览。'
-document.querySelector('#offline').hidden=false
-}
-openConsole()</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AIDN · 智算与 AI Token 运营控制台</title>
+  <style>
+    :root {
+      --canvas: #F7F5F0;
+      --card: #FFFFFF;
+      --ink: #14161B;
+      --muted: #5B6270;
+      --border: #E6E2D8;
+      --cobalt: #2563EB;
+      --cobalt-soft: #EFF6FF;
+      --emerald: #10B981;
+      --emerald-soft: #ECFDF5;
+      --orange: #F97316;
+      --orange-soft: #FFF7ED;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 22, 27, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover { background: #fff; color: var(--ink); }
+    .pill-live { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.45); color: #6EE7B7; }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    aside {
+      position: sticky;
+      top: 72px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(20,22,27,0.04);
+    }
+    .nav-label {
+      padding: 8px 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--canvas); }
+    .nav-btn.active { background: var(--ink); color: #fff; font-weight: 600; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(20,22,27,0.04);
+    }
+    .page-head { margin-bottom: 16px; }
+    .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { margin-top: 6px; font-size: 24px; font-weight: 800; }
+    .kpi-sub { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--emerald-soft); color: #047857; }
+    .b-info { background: var(--cobalt-soft); color: #1D4ED8; }
+    .b-warn { background: var(--orange-soft); color: #C2410C; }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .btn-primary:hover { background: #1D4ED8; }
+
+    .result-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .meter { height: 8px; border-radius: 999px; background: var(--canvas); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
+    .meter > span { display: block; height: 100%; background: var(--cobalt); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--muted); background: var(--canvas); }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>
+          <b>AIDN · 智算与 AI Token 运营控制台</b>
+          <div class="mono" style="font-size:11px;color:#94A3B8;">HIGRESS AI GATEWAY · GPUSTACK · 独立交互沙盒</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill-link pill-live">● 独立体验环境就绪</span>
+        <a class="pill-link" href="../#portfolio">返回项目目录 ↗</a>
+        <a class="pill-link" href="../#projects">项目经历 ↗</a>
+        <a class="pill-link" href="https://llh888666.github.io/">个人主站 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <div class="nav-label">控制台模块</div>
+      <button class="nav-btn active" data-tab="sim">路由与语义缓存演练</button>
+      <button class="nav-btn" data-tab="gateway">AI 网关策略配置</button>
+      <button class="nav-btn" data-tab="resources">模型库与 GPU 资源</button>
+      <button class="nav-btn" data-tab="arch">混合模型架构图</button>
+    </aside>
+
+    <main>
+      <!-- Tab 1: Live Route & Cache Simulator -->
+      <section data-panel="sim">
+        <div class="page-head">
+          <h1>AI 网关路由与 Token 成本演练</h1>
+          <p>按数据出域边界、语义缓存资格与主服务健康状态执行实时路由计算，并核算单次与百万 Token 成本。</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">已接入模型服务</div>
+            <div class="kpi-val mono" style="color:var(--cobalt);">3 款</div>
+            <div class="kpi-sub">Qwen3-8B · DeepSeek · BGE-M3</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">语义缓存阈值 / TTL</div>
+            <div class="kpi-val mono" style="color:var(--emerald);">90% / 600s</div>
+            <div class="kpi-sub">可复用问答优先边缘命中</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">全局 Token 限流</div>
+            <div class="kpi-val mono">60,000</div>
+            <div class="kpi-sub">Token / 分钟（chat-default）</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">纳管 GPU 显存池</div>
+            <div class="kpi-val mono" style="color:var(--orange);">152 GB</div>
+            <div class="kpi-sub">A100 80G + L40S 48G + A10 24G</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:16px;">发起模拟调用请求</h3>
+            <div class="form-row">
+              <label>请求业务场景</label>
+              <select id="sim-scene">
+                <option value="faq">可复用运维知识问答（允许边缘语义缓存）</option>
+                <option value="ticket">实时工单与告警查询（强制跳过缓存回源）</option>
+                <option value="sensitive">内部涉敏配置排查（禁止出域，仅走自有 GPUStack）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>自有 GPU 主服务健康状态</label>
+              <select id="sim-health">
+                <option value="healthy">健康运行（vLLM 主引擎在线）</option>
+                <option value="degraded">主服务离线（触发容灾边界判断）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>语义缓存相似度模拟（%）</label>
+              <input type="number" id="sim-sim" value="93" min="50" max="100" />
+            </div>
+            <button class="btn btn-primary" onclick="runSim()">执行网关路由与计量</button>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:16px;">路由决策与计量回执</h3>
+            <div class="result-box" id="sim-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Gateway Policies -->
+      <section data-panel="gateway" hidden>
+        <div class="page-head">
+          <h1>Higress AI 网关策略配置</h1>
+          <p>支持点击切换各项网关策略的启用状态，直观查看路由、限流、语义缓存、内容安全与计费参数。</p>
+        </div>
+
+        <div class="card" id="policy-list"></div>
+      </section>
+
+      <!-- Tab 3: Models & GPU Resources -->
+      <section data-panel="resources" hidden>
+        <div class="page-head">
+          <h1>模型部署与 GPU 算力资源池</h1>
+          <p>覆盖华北推理集群（Kubernetes）与华东测试集群（独立节点），统一计量显存占用与推理引擎状态。</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b class="mono">GPU-01 · A100</b>
+              <span class="badge b-ok">运行中</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">worker-01 · 华北推理集群 · Qwen3-8B (vLLM 0.9)</div>
+            <div class="meter"><span style="width:30%"></span></div>
+            <div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:6px;">已分配 24 GB / 80 GB</div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b class="mono">GPU-02 · L40S</b>
+              <span class="badge b-ok">运行中</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">worker-02 · 华北推理集群 · DeepSeek-Coder (Ollama 0.8)</div>
+            <div class="meter"><span style="width:33%;background:var(--emerald);"></span></div>
+            <div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:6px;">已分配 16 GB / 48 GB</div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b class="mono">GPU-03 · A10</b>
+              <span class="badge b-info">向量推理</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">worker-03 · 华东测试集群 · BGE-M3 (0.6B)</div>
+            <div class="meter"><span style="width:25%;background:var(--orange);"></span></div>
+            <div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:6px;">已分配 6 GB / 24 GB</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:16px;">已纳管模型与部署实例</h3>
+          <table>
+            <thead>
+              <tr><th>模型</th><th>类型 / 规模</th><th>部署实例</th><th>推理引擎</th><th>绑定路由</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Qwen3-8B</b></td><td class="mono">对话 · 8B</td><td>Qwen3-8B 服务</td><td class="mono">vLLM 0.9</td><td class="mono">chat-default</td><td><span class="badge b-ok">运行中</span></td></tr>
+              <tr><td><b>DeepSeek-Coder</b></td><td class="mono">代码 · 6.7B</td><td>Coder 服务</td><td class="mono">Ollama 0.8</td><td class="mono">code-assist</td><td><span class="badge b-ok">运行中</span></td></tr>
+              <tr><td><b>BGE-M3</b></td><td class="mono">向量 · 0.6B</td><td>Embedding 服务</td><td class="mono">llama.cpp</td><td class="mono">semantic-cache</td><td><span class="badge b-ok">运行中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 4: Architecture -->
+      <section data-panel="arch" hidden>
+        <div class="page-head">
+          <h1>AI Token 混合模型服务架构</h1>
+          <p>先校验数据出域边界，再按语义缓存、时延与成本在自有 GPUStack 与第三方模型间动态路由。</p>
+        </div>
+        <div class="card">
+          <img src="../diagram66.jpg" alt="AI Token 混合模型服务架构图" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block;" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const policies = [
+      { id: 'route', name: '模型路由（chat-default / code-assist）', desc: 'OpenAI 兼容服务 + 本地推理服务，超时 30s / 45s', on: true },
+      { id: 'cache', name: '边缘语义缓存（CDN + BGE-M3）', desc: '缓存时长 600 秒，向量相似度阈值 90%，实时工单强制跳过', on: true },
+      { id: 'ratelimit', name: 'Token 限流保护', desc: '按调用方与应用配额限流，chat-default 上限 60,000 Token/分钟', on: true },
+      { id: 'safety', name: '内容安全与脱敏拦截', desc: '过滤敏感词与认证凭证，涉敏任务禁止路由至外部模型', on: true },
+      { id: 'billing', name: 'Token 计量与成本核算', desc: '示例单价 ¥0.012 / 千 Token，结合自有 GPU 空闲率测算五年投入', on: true },
+      { id: 'tls', name: 'HTTPS 域名与通配证书管理', desc: '流式 SSE 单独关闭代理缓冲与 gzip，非流式保留 HTTP/2', on: true }
+    ];
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== tab);
+      });
+    });
+
+    function renderPolicies() {
+      document.getElementById('policy-list').innerHTML = policies.map((p, idx) => `
+        <div class="row-item" style="${idx === policies.length - 1 ? 'margin-bottom:0;' : ''}">
+          <div>
+            <b style="font-size:14px;">${p.name}</b>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${p.desc}</div>
+          </div>
+          <button class="btn" style="padding:6px 12px;font-size:12px;background:${p.on ? 'var(--emerald-soft)' : 'var(--canvas)'};color:${p.on ? '#047857' : 'var(--muted)'};border-color:${p.on ? '#6EE7B7' : 'var(--border)'};" onclick="togglePolicy(${idx})">
+            ${p.on ? '● 运行中' : '○ 已停用'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function togglePolicy(idx) {
+      policies[idx].on = !policies[idx].on;
+      renderPolicies();
+      runSim();
+    }
+
+    function runSim() {
+      const scene = document.getElementById('sim-scene').value;
+      const health = document.getElementById('sim-health').value;
+      const sim = Number(document.getElementById('sim-sim').value) || 0;
+      const cacheOn = policies.find(p => p.id === 'cache')?.on;
+
+      let route = '', status = '200 OK', ttft = '', cost = '', reason = '';
+
+      if (scene === 'faq' && cacheOn && sim >= 90) {
+        route = 'CDN 边缘语义缓存（命中）';
+        status = '200 CACHE HIT';
+        ttft = '38 ms';
+        cost = '¥0.0000（免模型推理）';
+        reason = `相似度 ${sim}% ≥ 90% 阈值且允许缓存，直接在 CDN 边缘返回历史回答。`;
+      } else if (scene === 'sensitive') {
+        if (health === 'healthy') {
+          route = 'Higress → GPUStack 自有算力（Qwen3-8B / vLLM）';
+          status = '200 LOCAL';
+          ttft = '182 ms';
+          cost = '¥0.0068（折算自有 GPU 分摊）';
+          reason = '涉敏请求禁止出域，路由至本域自有 GPUStack 集群执行推理。';
+        } else {
+          route = '阻断外部切换 · 显式排队/降级';
+          status = '503 POLICY HOLD';
+          ttft = '—';
+          cost = '¥0.0000';
+          reason = '主服务离线，因数据禁止出域策略生效，拒绝切至第三方外部 API，保留合规边界。';
+        }
+      } else {
+        if (health === 'healthy') {
+          route = 'Higress → GPUStack 自有算力（跳过语义缓存）';
+          status = '200 OK';
+          ttft = '210 ms';
+          cost = '¥0.0084（输入 620 / 输出 280 Token）';
+          reason = scene === 'ticket' ? '实时工单强制跳过语义缓存，直连自有算力读取最新状态。' : '未命中语义缓存，由自有算力主服务承接推理。';
+        } else {
+          route = 'Higress → 第三方外部模型 API（容灾切换）';
+          status = '200 FAILOVER';
+          ttft = '340 ms';
+          cost = '¥0.0120（按外部千 Token 单价计费）';
+          reason = '主服务离线且该请求允许出域，网关按容灾策略平滑切换至第三方模型并记录外部账单。';
+        }
+      }
+
+      document.getElementById('sim-result').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:12px;color:#94A3B8;">ROUTING DECISION</span>
+          <span class="badge ${status.includes('503') ? 'b-warn' : 'b-ok'} mono">${status}</span>
+        </div>
+        <div style="margin-top:10px;font-size:16px;font-weight:700;">${route}</div>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(255,255,255,0.07);padding:10px 12px;border-radius:12px;">
+            <div style="font-size:11px;color:#94A3B8;">首字时延（TTFT）</div>
+            <div class="mono" style="font-size:16px;font-weight:700;margin-top:3px;color:#60A5FA;">${ttft}</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07);padding:10px 12px;border-radius:12px;">
+            <div style="font-size:11px;color:#94A3B8;">本次估算费用</div>
+            <div class="mono" style="font-size:13.5px;font-weight:700;margin-top:5px;color:#34D399;">${cost}</div>
+          </div>
+        </div>
+        <p style="margin:12px 0 0;font-size:12.5px;color:#CBD5E1;line-height:1.7;">${reason}</p>
+      `;
+    }
+
+    renderPolicies();
+    runSim();
+  </script>
+</body>
+</html>
