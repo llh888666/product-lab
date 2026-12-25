@@ -18,7 +18,7 @@
   </defs>
 
   <style>
-    .s { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .s { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", system-ui, sans-serif; }
     .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
     .t { font-size: 22px; font-weight: 800; fill: #14161B; }
     .sub { font-size: 13px; fill: #4B5563; }

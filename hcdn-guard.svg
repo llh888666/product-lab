@@ -6,7 +6,7 @@
   </defs>
 
   <style>
-    .font-sans { font-family: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif; }
+    .font-sans { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", system-ui, sans-serif; }
     .font-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
     .title { font-size: 22px; font-weight: 800; fill: #14161B; }
     .subtitle { font-size: 13px; fill: #4B5563; }

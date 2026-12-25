@@ -16,8 +16,8 @@
 
 
 /* === 2026 Visual Redesign: Warm Tactile Editorial Theme (aligned with llh888666.github.io) === */
-html, body {
-  font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+html, body, .font-hn {
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 
