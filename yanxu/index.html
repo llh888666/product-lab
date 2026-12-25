@@ -179,6 +179,33 @@
     .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .page-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
+    .value-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cobalt);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(20,22,27,0.03);
+    }
+    .value-card.pain { border-top-color: var(--orange); }
+    .value-card.impact { border-top-color: var(--emerald); }
+    .value-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cobalt);
+      margin-bottom: 6px;
+    }
+    .value-card.pain .value-tag { color: #C2410C; }
+    .value-card.impact .value-tag { color: #047857; }
+    .value-card p { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.65; }
+
     /* KPI grid */
     .kpi-grid {
       display: grid;
@@ -393,6 +420,7 @@
     @media (max-width: 920px) {
       .shell { grid-template-columns: 1fr; }
       aside { position: static; }
+      .value-strip { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
     }
@@ -409,8 +437,9 @@
         </div>
       </div>
       <div class="top-actions">
-        <span class="pill-link pill-live">● 独立交互演示就绪</span>
-        <a class="pill-link" href="http://127.0.0.1:18885/" target="_blank" rel="noreferrer" title="若已在本地启动研序容器，可直接打开本机服务">本机服务 18885 ↗</a>
+        <span class="pill-link pill-live">● 免密交互沙盒（源码见私有仓 yanxu-workbench）</span>
+        <a class="pill-link" href="http://127.0.0.1:18885/" target="_blank" rel="noreferrer" title="连接本机 FastAPI V2 完整服务">本机 V2 (18885) ↗</a>
+        <a class="pill-link" href="http://127.0.0.1:18888/" target="_blank" rel="noreferrer" title="连接本机 release33 Docker 服务">本机 R33 (18888) ↗</a>
         <a class="pill-link" href="../#projects">返回项目经历 ↗</a>
         <a class="pill-link" href="https://llh888666.github.io/">个人主站 ↗</a>
       </div>
@@ -421,29 +450,29 @@
     <aside>
       <div class="nav-label">工作台模块</div>
       <button class="nav-btn active" data-tab="overview">
-        <span>总览与交付看板</span>
+        <span>总览与业务价值</span>
         <span class="nav-count mono" id="cnt-reqs">4</span>
       </button>
       <button class="nav-btn" data-tab="requirements">
-        <span>需求与交付批次</span>
-        <span class="nav-count mono">批次</span>
+        <span>需求与交付批次台账</span>
+        <span class="nav-count mono">台账</span>
       </button>
       <button class="nav-btn" data-tab="evidence">
-        <span>原件核查与补证</span>
+        <span>六步走材料核查</span>
         <span class="nav-count mono" id="cnt-missing">2</span>
       </button>
       <button class="nav-btn" data-tab="cosmic">
-        <span>EOMS 与 COSMIC 自检</span>
+        <span>周进展 · EOMS &amp; COSMIC</span>
         <span class="nav-count mono">AI</span>
       </button>
       <button class="nav-btn" data-tab="arch">
-        <span>V2 本机架构图</span>
+        <span>V2 架构与本机部署</span>
         <span class="nav-count mono">图谱</span>
       </button>
 
       <div class="sidebar-note">
-        <b style="color:var(--ink);display:block;margin-bottom:4px;">演示说明</b>
-        页面还原研序核心业务规则（需求 ID 关联、公共纪要不抵扣单项验收、COSMIC 风险自检），所有操作实时生效并保存在当前页面。
+        <b style="color:var(--ink);display:block;margin-bottom:4px;">关于真实系统与在线演示</b>
+        研序 V2 真实源码（Vue 3 + FastAPI + SQLite）托管于个人私有仓库，日常运行在本机 18885 / 18888 端口；公网端提供免密交互沙盒，可直接操作六步走核查与 COSMIC 自检。
       </div>
     </aside>
 
@@ -452,12 +481,27 @@
       <section data-panel="overview">
         <div class="page-head">
           <div>
-            <h1>交付核查与研发效能总览</h1>
-            <p>按需求 ID 串联交付批次、任务、测试记录与归档原件，逐条定位缺项证据与扣减风险。</p>
+            <h1>研序 · 研发管理六步走与交付核查总览</h1>
+            <p>同一账号入口办理需求、任务、交付批次、版本、六步走材料与周产出，解决跨月交付对账难与结算核减问题。</p>
           </div>
           <div class="filters">
-            <button class="btn" onclick="switchTab('evidence')">查看缺项清单 →</button>
+            <button class="btn" onclick="switchTab('evidence')">进入六步走核查 →</button>
             <button class="btn btn-primary" onclick="openAddModal()">+ 登记示例需求</button>
+          </div>
+        </div>
+
+        <div class="value-strip">
+          <div class="value-card">
+            <div class="value-tag">产品定位</div>
+            <p>面向运营商研发交付团队（产品、研发、测试、项目经理）的一体化研发过程管理与「六步走」材料归集工作台。</p>
+          </div>
+          <div class="value-card pain">
+            <div class="value-tag">解决什么问题</div>
+            <p>跨月多批次交付时，需求、测试记录与归档原件分散难对账，公共纪要误抵扣或漏交材料常导致结算阶段被核减。</p>
+          </div>
+          <div class="value-card impact">
+            <div class="value-tag">核心业务价值</div>
+            <p>以需求 ID 逐条核对实收与缺项，联动 EOMS 草稿生成与 COSMIC 风险自检；已审批次核查扣减率由约 10% 降至 5%（按年结算 5,000 万元测算，年化减扣约 250 万元）。</p>
           </div>
         </div>
 

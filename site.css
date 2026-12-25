@@ -712,3 +712,57 @@ dialog:not(.viewer)::backdrop {
     padding: 18px 16px;
   }
 }
+
+
+/* Project Positioning / Pain / Business Value 3-card strip */
+.proj-brief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 18px;
+}
+
+.proj-brief > div {
+  background: #F7F5F0;
+  border: 1px solid #E6E2D8;
+  border-top: 3px solid #2563EB;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.proj-brief > div:nth-child(2) {
+  border-top-color: #F97316;
+}
+
+.proj-brief > div:nth-child(3) {
+  border-top-color: #10B981;
+}
+
+.proj-brief b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2563EB;
+  margin-bottom: 5px;
+}
+
+.proj-brief > div:nth-child(2) b {
+  color: #C2410C;
+}
+
+.proj-brief > div:nth-child(3) b {
+  color: #047857;
+}
+
+.proj-brief p {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+  color: #374151 !important;
+}
+
+@media (max-width: 720px) {
+  .proj-brief {
+    grid-template-columns: 1fr;
+  }
+}

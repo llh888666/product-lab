@@ -134,6 +134,14 @@
     .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .page-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
+    .value-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .value-card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--cobalt); border-radius: 16px; padding: 14px 16px; }
+    .value-card.pain { border-top-color: var(--orange); }
+    .value-card.impact { border-top-color: var(--emerald); }
+    .value-tag { font-size: 11px; font-weight: 700; color: var(--cobalt); margin-bottom: 5px; }
+    .value-card.pain .value-tag { color: #C2410C; }
+    .value-card.impact .value-tag { color: #047857; }
+    .value-card p { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.65; }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; }
     .kpi-label { font-size: 12px; color: var(--muted); }
@@ -208,6 +216,7 @@
     @media (max-width: 920px) {
       .shell { grid-template-columns: 1fr; }
       aside { position: static; }
+      .value-strip { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col, .grid-3 { grid-template-columns: 1fr; }
     }
@@ -247,6 +256,21 @@
         <div class="page-head">
           <h1>AI 网关路由与 Token 成本演练</h1>
           <p>按数据出域边界、语义缓存资格与主服务健康状态执行实时路由计算，并核算单次与百万 Token 成本。</p>
+        </div>
+
+        <div class="value-strip">
+          <div class="value-card">
+            <div class="value-tag">产品定位</div>
+            <p>面向 AIOps、研序等内部智能体应用的统一混合模型网关与 GPU 算力运营控制台。</p>
+          </div>
+          <div class="value-card pain">
+            <div class="value-tag">解决什么问题</div>
+            <p>自有 GPU 算力与第三方 API 各自接入时，容易引发数据出域违规、重复问答算力浪费与模型费用账目割裂。</p>
+          </div>
+          <div class="value-card impact">
+            <div class="value-tag">核心业务价值</div>
+            <p>用 Higress 统一鉴权路由并守住数据出域红线，通过边缘语义缓存降低重复推理开销，按租户与应用精细化计量并核算五年投入。</p>
+          </div>
         </div>
 
         <div class="kpi-grid">
