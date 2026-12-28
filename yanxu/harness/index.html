@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研序 · Agent Harness 执行案例</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#162e51;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1120px;margin:auto;padding:30px 5%}nav,header,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav,header{justify-content:space-between}a{color:#1558bd;text-decoration:none}h1{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:34px 0 14px}p{margin:6px 0 19px}button{font:inherit;cursor:pointer;color:#21436c;background:white;border:1px solid #cdd9ec;border-radius:9px;padding:9px 16px}button[aria-pressed=true],#fix{background:#1558bd;color:white;border-color:#1558bd}article{background:white;border:1px solid #dae4f3;border-radius:16px;padding:22px;margin:18px 0}h2{font-size:20px;margin:5px 0}small,nav{font-size:14px;color:#496482}ol{padding:0;list-style:none}li{display:grid;grid-template-columns:42px 145px 1fr;gap:12px;padding:14px 0;border-top:1px solid #e6ecf6}em{font:600 15px/1.9 monospace;color:#1a66c8}strong{color:#007567}footer{padding:12px;background:#eef6fc;border-radius:9px}img{width:100%;margin-top:12px;border-radius:12px}#fix{margin-top:14px}@media(max-width:630px){li{grid-template-columns:30px 1fr}li span{grid-column:2}article{padding:14px}.tabs button{flex:1 1 42%}}</style>
+<main><nav><a href="../../#portfolio">← 返回作品集</a><a href="../">进入研序工作台 ↗</a></nav>
+<h1>研序 · 研发智能体中台</h1><p>用一次测试报告归档展示 Pi Agent 的执行循环。Harness 负责限定可用证据、约束工具调用，并在冲突时暂停任务。</p>
+<small>浏览器内的设计演示 · 仅使用本地样例，不调用模型或写入真实台账</small>
+<h2>选择执行场景</h2><div class="tabs" id="tabs"></div>
+<article><header><h2>RD-102　测试报告归档</h2><small>研发一组 · 原件核查</small></header>
+<div aria-live="polite"><ol id="log"></ol><footer id="out"></footer></div><button id="fix" hidden>人工补交正确版本并复查</button></article>
+<header><h2>Agent Harness 设计全景</h2><a href="../../atlas/yanxu-harness.png">打开原图 ↗</a></header><img src="../../atlas/yanxu-harness.png" alt="研序上下文管理、工具执行和结果评测"></main>
+<script>
+const el=id=>document.getElementById(id), names=['正常归档','编号冲突','越权查询','写入超时']
+function run(i,fixed=false){
+ const steps=[],drafts=new Map(),op='RD-102/report/'+(fixed?'v2':'v1')
+ const step=(a,b)=>steps.push([a,b])
+ step('限定上下文','仅核查研发一组 RD-102 的测试报告，当前任务只允许生成待审草稿。')
+ let state='待人工验收'
+ if(i===2){step('权限拦截','目标原件属于研发二组。读取前拒绝，未向模型传递正文。');state='已拒绝'}
+ else{
+ step('读取证据','已核验业务组。读取报告 v1，正文中的编号为 '+(i===1?'RD-108':'RD-102')+'。')
+ if(i===1){step('规则校验','RD-108 与 RD-102 不一致，暂停工具调用，保留冲突引用。');state='待补证'}
+ if(fixed){step('人工补证','补交报告 v2，重新核对权限、编号和版本。旧版证据保留，不再用于保存。');state='待人工验收'}
+ if(i!==1||fixed){
+ step('生成建议','编号一致，整理证据引用与待审摘要。正式验收不在本次工具权限内。')
+ drafts.set(op,'草稿 D-01')
+ if(i===3){step('响应超时','样例模拟服务端已保存、客户端未收到回执。暂停再次提交。');step('按操作号核对',op+' 已关联'+drafts.get(op)+'，复用已有结果。')}
+ else step('保存草稿','按操作号 '+op+' 保存待审记录，等待负责人确认。')
+ }}
+ el('log').innerHTML=steps.map(([a,b],j)=>'<li><em>0'+(j+1)+'</em><b>'+a+'</b><span>'+b+'</span></li>').join('')
+ el('out').innerHTML='<strong>'+state+'</strong>　草稿 '+drafts.size+' 份　正式验收 0 条'
+ el('fix').hidden=i!==1||fixed
+ Array.from(el('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>run(i);el('tabs').append(b)})
+el('fix').onclick=()=>run(1,true);run(0)
+</script></html>
