@@ -5,7 +5,7 @@
 </style></head><body>
 <div id="loading">载入调度工作台…</div>
 <div id="root" style="display:none">
-<header><b>IPTV　统一存储调度平台</b><nav><small>新疆移动　/　独立体验环境</small><span>●　管理员</span><a href="../#projects">返回作品集 ↗</a></nav></header>
+<header><b>IPTV　统一存储调度平台</b><nav><small>新疆移动　/　免密体验环境</small><span>●　管理员</span><a href="https://llh888666.github.io/">← 个人主页</a><a href="../#projects">作品集 ↗</a></nav></header>
 <aside><template v-for="(n,i) in names"><small v-if="[0,1,6,9].includes(i)">{{({0:'运行监控',1:'业务调度',6:'监控告警',9:'工作区'})[i]}}</small><button :class="{active:i===tab}" @click="go(i)"><i :class="'el-icon-'+icons[i]"></i>　{{n}}</button></template></aside>
 <main><div class=row><h2>{{names[tab]}}</h2><small>本机 SQLite　·　仅当前浏览器保存　·　不连接生产网</small></div>
 <template v-if="tab===0">
