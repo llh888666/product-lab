@@ -70,48 +70,67 @@ html, body, .font-hn {
 .identity > button.entryLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 22px;
-  padding: 10px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  gap: 8px;
+  margin-top: 24px;
+  padding: 13px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
   background: #2563EB;
   color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
   letter-spacing: 0.02em;
   text-shadow: none;
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42);
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .identity > button.entryLink:hover {
   background: #1D4ED8;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.5);
 }
 
 .identity div .entryLink {
   display: inline-flex;
   align-items: center;
-  margin-top: 12px;
-  padding: 7px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  gap: 6px;
+  margin-top: 14px;
+  padding: 12px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 999px;
-  background: rgba(20, 22, 27, 0.68);
+  background: rgba(20, 22, 27, 0.74);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #FFFFFF;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
   text-shadow: none;
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.identity div .entryLink.yanxu-entry {
+  padding: 13px 30px;
+  background: #07685F;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  font-size: 16.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(7, 104, 95, 0.48);
+}
+
+.identity div .entryLink.yanxu-entry:hover {
+  background: #06534C;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(7, 104, 95, 0.56);
 }
 
 .identity div .entryLink:hover {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   border-color: #FFFFFF;
   color: #14161B;
   transform: translateY(-1px);
@@ -314,27 +333,67 @@ dialog:not(.viewer)::backdrop {
   color: #FFFFFF;
 }
 
-/* Standout Cobalt CTA for live project demo links */
+/* Standout Cobalt / Emerald CTAs for live project demo links */
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 18px;
+}
+
+.ctaRow .openCase {
+  margin: 0;
+}
+
 .openCase {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin: 6px 0 18px;
-  padding: 9px 18px;
-  border-radius: 12px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 8px 0 18px;
+  padding: 12px 24px;
+  border-radius: 14px;
   background: #2563EB;
   color: #FFFFFF !important;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 15.5px;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.26);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .openCase:hover {
   opacity: 1 !important;
   background: #1D4ED8;
   transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+}
+
+.openCase.yanxu-cta {
+  min-height: 52px;
+  padding: 13px 30px;
+  background: #07685F;
+  font-size: 16.5px;
+  box-shadow: 0 8px 22px rgba(7, 104, 95, 0.32);
+}
+
+.openCase.yanxu-cta:hover {
+  background: #06534C;
+  box-shadow: 0 12px 26px rgba(7, 104, 95, 0.4);
+}
+
+.openCase.secondary-cta {
+  background: #FFFFFF;
+  color: #14161B !important;
+  border: 1px solid #D5CFC2;
+  box-shadow: none;
+}
+
+.openCase.secondary-cta:hover {
+  background: #F7F5F0;
+  border-color: #14161B;
 }
 
 /* Framed KPI cards & numbered ops steps */
@@ -614,6 +673,7 @@ dialog:not(.viewer)::backdrop {
 }
 
 .directory .dirItem {
+  grid-template-columns: minmax(150px, 1fr) 2fr auto;
   background: #FFFFFF;
   border: 1px solid #E6E2D8;
   border-radius: 16px;
@@ -627,6 +687,53 @@ dialog:not(.viewer)::backdrop {
   opacity: 1 !important;
   border-color: #2563EB;
   transform: translateY(-1px);
+}
+
+.directory .dir-cta-yanxu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: #07685F;
+  color: #FFFFFF !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(7, 104, 95, 0.28);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.directory .dir-cta-yanxu:hover {
+  opacity: 1 !important;
+  background: #06534C;
+  transform: translateY(-1px);
+}
+
+.directory .dir-cta-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.directory .dir-cta-demo:hover {
+  opacity: 1 !important;
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF !important;
 }
 
 .directory b {
