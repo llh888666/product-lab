@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <marker id="db" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="dg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="do" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <marker id="dp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="dsh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .s { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", system-ui, sans-serif; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .t { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .sub { font-size: 13px; fill: #4B5563; }
+    .zt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .nt { font-size: 13px; font-weight: 700; fill: #14161B; }
+    .ns { font-size: 11.2px; fill: #4B5563; }
+    .wt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .ws { font-size: 11.2px; fill: #E2E8F0; }
+    .nt-b { font-size: 13px; font-weight: 700; fill: #1D4ED8; }
+    .nt-g { font-size: 13px; font-weight: 700; fill: #047857; }
+    .nt-o { font-size: 13px; font-weight: 700; fill: #C2410C; }
+    .nt-p { font-size: 13px; font-weight: 700; fill: #6D28D9; }
+    .ns-b { font-size: 11.2px; fill: #1E40AF; }
+    .ns-g { font-size: 11.2px; fill: #047857; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="700" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="45" class="s t">CDN 智能体数据服务中台 · 七层双通道与查数 / RAG 融合架构</text>
+  <text x="40" y="68" class="s sub">设计原则：实时数据走湖仓指标接口查询，业务知识走 RAG 检索，融合证据后作答——避免海量现网数据全量向量化与指标编造</text>
+  <rect x="972" y="27" width="192" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1068" y="45" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#2563EB">7-LAYER DUAL PIPELINE</text>
+
+  <!-- Track 1: Structured Data Channel (Layers 1-5) -->
+  <rect x="36" y="92" width="1128" height="116" rx="16" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" filter="url(#dsh)"/>
+  <rect x="36" y="92" width="1128" height="30" rx="16" fill="#2563EB"/>
+  <rect x="36" y="108" width="1128" height="14" fill="#2563EB"/>
+  <text x="54" y="112" class="s zt">通道 A · 结构化实时数据通道（第 1–5 层：双机协同接入 → 指标计算 → 现有 CDN 数据湖仓 → 指标查询 API）</text>
+
+  <rect x="52" y="134" width="192" height="62" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="66" y="156" class="s nt" fill="#1D4ED8">01 数据源层</text>
+  <text x="66" y="175" class="s ns">现网 CDN · 日志中心</text>
+  <text x="66" y="190" class="s ns">多厂家业务运行数据</text>
+
+  <line x1="244" y1="165" x2="274" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#db)"/>
+
+  <rect x="278" y="134" width="192" height="62" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="292" y="156" class="s nt" fill="#1D4ED8">02 数据接入层（D 方案）</text>
+  <text x="292" y="175" class="s ns">中心双服务器协同接收</text>
+  <text x="292" y="190" class="s ns">负载均衡与容错接入</text>
+
+  <line x1="470" y1="165" x2="500" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#db)"/>
+
+  <rect x="504" y="134" width="192" height="62" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="518" y="156" class="s nt" fill="#1D4ED8">03 数据处理层</text>
+  <text x="518" y="175" class="s ns">清洗 · 去重 · 聚合</text>
+  <text x="518" y="190" class="s ns">标准业务指标计算</text>
+
+  <line x1="696" y1="165" x2="726" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#db)"/>
+
+  <rect x="730" y="134" width="192" height="62" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="744" y="156" class="s nt" fill="#1D4ED8">04 数据存储层</text>
+  <text x="744" y="175" class="s ns">Doris · 现有数据湖仓</text>
+  <text x="744" y="190" class="s ns">明细与汇总指标分层</text>
+
+  <line x1="922" y1="165" x2="952" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#db)"/>
+
+  <rect x="956" y="134" width="192" height="62" rx="10" fill="#1E40AF"/>
+  <text x="970" y="156" class="s wt">05 指标服务层</text>
+  <text x="970" y="175" class="s ws">实时指标查询 API</text>
+  <text x="970" y="190" class="s ws">统计分析 · 异常趋势</text>
+
+  <!-- Track 2: Unstructured Knowledge Channel (Layers 1-5) -->
+  <rect x="36" y="222" width="1128" height="116" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" filter="url(#dsh)"/>
+  <rect x="36" y="222" width="1128" height="30" rx="16" fill="#059669"/>
+  <rect x="36" y="238" width="1128" height="14" fill="#059669"/>
+  <text x="54" y="242" class="s zt">通道 B · 非结构化知识通道（第 1–5 层：文档审核入库 → 切片向量化 → PostgreSQL / pgvector + 原文库 → RAG 混合召回）</text>
+
+  <rect x="52" y="264" width="192" height="62" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="66" y="286" class="s nt" fill="#047857">01 知识源层</text>
+  <text x="66" y="305" class="s ns">技术文档 · 排障手册</text>
+  <text x="66" y="320" class="s ns">历史故障案例 · QA</text>
+
+  <line x1="244" y1="295" x2="274" y2="295" stroke="#10B981" stroke-width="2" marker-end="url(#dg)"/>
+
+  <rect x="278" y="264" width="192" height="62" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="292" y="286" class="s nt" fill="#047857">02 知识接入层</text>
+  <text x="292" y="305" class="s ns">文档上传 · 增量同步</text>
+  <text x="292" y="320" class="s ns">密级标注与人工审核</text>
+
+  <line x1="470" y1="295" x2="500" y2="295" stroke="#10B981" stroke-width="2" marker-end="url(#dg)"/>
+
+  <rect x="504" y="264" width="192" height="62" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="518" y="286" class="s nt" fill="#047857">03 文档处理层</text>
+  <text x="518" y="305" class="s ns">格式解析 · 边界切片</text>
+  <text x="518" y="320" class="s ns">Embedding 向量化</text>
+
+  <line x1="696" y1="295" x2="726" y2="295" stroke="#10B981" stroke-width="2" marker-end="url(#dg)"/>
+
+  <rect x="730" y="264" width="192" height="62" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="744" y="286" class="s nt" fill="#047857">04 向量与原文库</text>
+  <text x="744" y="305" class="s ns">PostgreSQL · pgvector</text>
+  <text x="744" y="320" class="s ns">不可变原文与版本留存</text>
+
+  <line x1="922" y1="295" x2="952" y2="295" stroke="#10B981" stroke-width="2" marker-end="url(#dg)"/>
+
+  <rect x="956" y="264" width="192" height="62" rx="10" fill="#047857"/>
+  <text x="970" y="286" class="s wt">05 RAG 检索层</text>
+  <text x="970" y="305" class="s ws">向量 + 关键词混合召回</text>
+  <text x="970" y="320" class="s ws">Rerank 重排 · 权限过滤</text>
+
+  <!-- Middle Band: Layer 6 Orchestration + Layer 7 Platform Modules -->
+  <rect x="36" y="356" width="588" height="176" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#dsh)"/>
+  <rect x="36" y="356" width="588" height="32" rx="16" fill="#14161B"/>
+  <rect x="36" y="374" width="588" height="14" fill="#14161B"/>
+  <text x="54" y="377" class="s zt">06 智能编排与证据融合层 · 场景示例（EPG 响应成功率下降排查）</text>
+
+  <rect x="52" y="402" width="128" height="50" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="116" y="423" text-anchor="middle" class="s nt">用户提问</text>
+  <text x="116" y="441" text-anchor="middle" class="s ns">EPG 成功率下降</text>
+
+  <line x1="180" y1="427" x2="204" y2="427" stroke="#2563EB" stroke-width="1.8" marker-end="url(#db)"/>
+
+  <rect x="208" y="402" width="132" height="50" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="274" y="423" text-anchor="middle" class="s nt" fill="#1D4ED8">意图识别拆解</text>
+  <text x="274" y="441" text-anchor="middle" class="s ns">并行路由双工具</text>
+
+  <line x1="340" y1="416" x2="368" y2="410" stroke="#2563EB" stroke-width="1.8" marker-end="url(#db)"/>
+  <line x1="340" y1="438" x2="368" y2="446" stroke="#10B981" stroke-width="1.8" marker-end="url(#dg)"/>
+
+  <rect x="372" y="396" width="236" height="30" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="382" y="416" class="s ns-b">指标工具 → 湖仓查成功率/时延趋势</text>
+
+  <rect x="372" y="432" width="236" height="30" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="382" y="452" class="s ns-g">RAG 工具 → 召回历史故障与排障手册</text>
+
+  <rect x="52" y="472" width="554" height="46" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="68" y="492" class="s nt" fill="#C2410C">权限校验 + 证据融合生成回答 → 输出分析结论与处置建议 → 反馈记录沉淀评测样本</text>
+  <text x="68" y="509" class="s ns">实时指标来自湖仓接口（零编造），操作指引附带原文出处（可核对），跨业务组越权数据自动过滤</text>
+
+  <!-- Right Card: Layer 7 Website & Apps -->
+  <rect x="642" y="356" width="522" height="176" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#dsh)"/>
+  <rect x="642" y="356" width="522" height="32" rx="16" fill="#F97316"/>
+  <rect x="642" y="374" width="522" height="14" fill="#F97316"/>
+  <text x="660" y="377" class="s zt">07 业务应用层 · 数据中台网站菜单规划（P0 / P1）</text>
+
+  <rect x="658" y="402" width="156" height="52" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="670" y="423" class="s nt" fill="#C2410C">核心工作台（P0）</text>
+  <text x="670" y="442" class="s ns">首页总览 · 数据源管理</text>
+
+  <rect x="826" y="402" width="156" height="52" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="838" y="423" class="s nt" fill="#1D4ED8">指标与知识（P0）</text>
+  <text x="838" y="442" class="s ns">指标中心 · 知识库管理</text>
+
+  <rect x="994" y="402" width="154" height="52" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="1006" y="423" class="s nt" fill="#047857">智能体服务（P0）</text>
+  <text x="1006" y="442" class="s ns">API / 工具注册与授权</text>
+
+  <rect x="658" y="466" width="156" height="52" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="670" y="487" class="s nt" fill="#6D28D9">问答与调试（P0）</text>
+  <text x="670" y="506" class="s ns">智能问答 · 召回链路调试</text>
+
+  <rect x="826" y="466" width="156" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="838" y="487" class="s nt">治理与开发（P1）</text>
+  <text x="838" y="506" class="s ns">数据开发 · 资产血缘质量</text>
+
+  <rect x="994" y="466" width="154" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="1006" y="487" class="s nt">权限与审计（P0）</text>
+  <text x="1006" y="506" class="s ns">组织权限 · 调用日志审计</text>
+
+  <!-- Bottom Strip: Collaboration with AIOps & Eval -->
+  <rect x="36" y="552" width="1128" height="122" rx="16" fill="#14161B" filter="url(#dsh)"/>
+  <text x="56" y="580" class="s zt" fill="#F8FAFC">与 AIOps 智能体平台、智能体评测中台的协同闭环（依托现有湖仓规划，接入现网按实测资源落地）</text>
+
+  <rect x="56" y="596" width="320" height="62" rx="10" fill="#1E3A8A" stroke="#3B82F6"/>
+  <text x="72" y="619" class="s wt">AIOps 智能体平台（运行与执行）</text>
+  <text x="72" y="639" class="s ws">调用指标与知识接口 · 运行记录送评测中台</text>
+
+  <line x1="376" y1="627" x2="424" y2="627" stroke="#60A5FA" stroke-width="2" marker-end="url(#db)"/>
+
+  <rect x="428" y="596" width="340" height="62" rx="10" fill="#065F46" stroke="#10B981"/>
+  <text x="444" y="619" class="s wt">CDN 智能体数据服务中台（数据底座）</text>
+  <text x="444" y="639" class="s ws">提供可信指标与检索证据 · 承接评测知识反哺</text>
+
+  <line x1="768" y1="627" x2="816" y2="627" stroke="#A78BFA" stroke-width="2" marker-end="url(#dp)"/>
+
+  <rect x="820" y="596" width="324" height="62" rx="10" fill="#4C1D95" stroke="#8B5CF6"/>
+  <text x="836" y="619" class="s wt">智能体评测中台（质量保障与优化）</text>
+  <text x="836" y="639" class="s ws">验证回答质量 · 识别知识缺失与数据问题反哺</text>
+</svg>

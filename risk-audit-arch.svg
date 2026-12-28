@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <marker id="rb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="ro" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <marker id="rg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="rp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="rsh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#14161B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    .s { font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", system-ui, sans-serif; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .t { font-size: 22px; font-weight: 800; fill: #14161B; }
+    .sub { font-size: 13px; fill: #4B5563; }
+    .zt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .nt { font-size: 13px; font-weight: 700; fill: #14161B; }
+    .ns { font-size: 11.2px; fill: #4B5563; }
+    .wt { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .ws { font-size: 11.2px; fill: #E2E8F0; }
+    .wsub { font-size: 11.2px; fill: #F8FAFC; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="700" rx="20" fill="#F7F5F0"/>
+
+  <!-- Header -->
+  <text x="40" y="45" class="s t">集团 AI 安全风控与全链路审计中台 · 统一安全网关与 Trace ID 溯源架构</text>
+  <text x="40" y="68" class="s sub">聚焦 AI 进入生产环境后的安全治理（事前可管控、事中可监测、事后可追溯）；CDN 业务与成本风险仍由既有业务系统承接</text>
+  <rect x="954" y="27" width="210" height="28" rx="14" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="1059" y="45" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#C2410C">AI SECURITY &amp; TRACE AUDIT</text>
+
+  <!-- Col 1: Access & Unified AI Security Gateway -->
+  <rect x="36" y="94" width="352" height="398" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#rsh)"/>
+  <rect x="36" y="94" width="352" height="34" rx="16" fill="#F97316"/>
+  <rect x="36" y="114" width="352" height="14" fill="#F97316"/>
+  <text x="54" y="116" class="s zt">01 · 接入层与统一 AI 安全网关（实时管控）</text>
+
+  <rect x="54" y="142" width="316" height="66" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="68" y="164" class="s nt" fill="#1D4ED8">AI 应用接入方</text>
+  <text x="68" y="183" class="s ns">集团 AI 应用 · AIOps 智能体 · 省侧智能体</text>
+  <text x="68" y="199" class="s ns">第三方 AI 应用（统一身份认证与接入鉴权）</text>
+
+  <line x1="212" y1="208" x2="212" y2="226" stroke="#F97316" stroke-width="2" marker-end="url(#ro)"/>
+
+  <rect x="54" y="230" width="316" height="136" rx="11" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="68" y="252" class="s nt" fill="#C2410C">统一 AI 安全网关（事前/事中策略执行）</text>
+  <text x="68" y="273" class="s ns">• 身份权限：用户/组织/角色/资源细粒度校验</text>
+  <text x="68" y="292" class="s ns">• 输入数据：提示词注入检测 · 敏感数据脱敏拦截</text>
+  <text x="68" y="311" class="s ns">• 工具配额：MCP/Skill 白名单 · Token 限流管控</text>
+  <text x="68" y="330" class="s ns">• 审批应急：高危变更人工确认 · 一键停用工具</text>
+  <text x="68" y="352" class="m" font-size="10.5" fill="#9A3412">策略引擎热下发 · 放行 / 脱敏 / 审批 / 拦截</text>
+
+  <line x1="212" y1="366" x2="212" y2="384" stroke="#10B981" stroke-width="2" marker-end="url(#rg)"/>
+
+  <rect x="54" y="388" width="316" height="88" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="68" y="410" class="s nt" fill="#047857">纳管 AI 资产台账（6 类核心资源）</text>
+  <text x="68" y="431" class="s ns">大模型（内外部署）· 智能体 · AI 应用 · 密级知识库</text>
+  <text x="68" y="449" class="s ns">Skill · MCP 服务 · 业务 API（读写与风险分级）</text>
+  <text x="68" y="466" class="s ns">建立统一资产目录与调用关联图谱</text>
+
+  <!-- Col 2: Full-Link Audit & Trace ID Replay -->
+  <rect x="410" y="94" width="394" height="398" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#rsh)"/>
+  <rect x="410" y="94" width="394" height="34" rx="16" fill="#2563EB"/>
+  <rect x="410" y="114" width="394" height="14" fill="#2563EB"/>
+  <text x="428" y="116" class="s zt">02 · 全链路审计与 Trace ID 溯源中心（核心优先）</text>
+
+  <rect x="428" y="142" width="358" height="134" rx="11" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="442" y="164" class="s nt" fill="#1E40AF">唯一 Trace ID 串联完整执行链路</text>
+  <text x="442" y="185" class="s ns">① 用户请求 → 身份认证与权限校验（决策记录）</text>
+  <text x="442" y="204" class="s ns">② 大模型意图识别与任务拆解（模型/Prompt 版本）</text>
+  <text x="442" y="223" class="s ns">③ 数据中台指标查询 + RAG 片段召回 + MCP 工具执行</text>
+  <text x="442" y="242" class="s ns">④ 汇聚生成回答 → 输出安全检测 → 返回用户并归档</text>
+  <text x="442" y="263" class="m" font-size="10.5" fill="#1D4ED8">默认脱敏摘要 + 受控引用 · 禁止明文密钥入库</text>
+
+  <rect x="428" y="288" width="358" height="92" rx="11" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="442" y="310" class="s nt" fill="#6D28D9">五类全过程审计记录（AIOps 埋点 + 网关采集）</text>
+  <text x="442" y="331" class="s ns">• 模型调用审计 · 智能体执行审计 · 知识/数据访问审计</text>
+  <text x="442" y="350" class="s ns">• Skill / MCP 工具参数与回执审计 · 人工审批与资源消耗</text>
+  <text x="442" y="368" class="s ns">覆盖：谁调用 / 调了什么 / 用了哪些数据 / 做了什么变更</text>
+
+  <rect x="428" y="392" width="358" height="84" rx="11" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="442" y="414" class="s nt">四视图全链路溯源回放</text>
+  <text x="442" y="435" class="s ns">1. 调用链路图（Agent/模型/工具）  2. 执行时间轴（逐跳耗时）</text>
+  <text x="442" y="455" class="s ns">3. 数据溯源图（文档/指标来源）    4. 风险关联图（主体与影响）</text>
+
+  <!-- Col 3: Risk Recognition & Security Ops -->
+  <rect x="826" y="94" width="338" height="398" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#rsh)"/>
+  <rect x="826" y="94" width="338" height="34" rx="16" fill="#14161B"/>
+  <rect x="826" y="114" width="338" height="14" fill="#14161B"/>
+  <text x="844" y="116" class="s zt">03 · 安全风险识别与运营中心</text>
+
+  <rect x="844" y="142" width="302" height="148" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="858" y="164" class="s nt" fill="#B91C1C">AI 专项风险规则库（拦截 / 审批 / 限流）</text>
+  <text x="858" y="185" class="s ns">• 敏感数据外发至未授权外部模型 → 拦截</text>
+  <text x="858" y="204" class="s ns">• 越权访问密级知识库 / 工具滥用 → 拦截</text>
+  <text x="858" y="223" class="s ns">• 提示词注入 / 敏感信息输出 → 隔离脱敏</text>
+  <text x="858" y="242" class="s ns">• 子智能体委托权限扩大 → 拦截</text>
+  <text x="858" y="261" class="s ns">• 生产配置高危变更 → 强制人工审批</text>
+  <text x="858" y="280" class="s ns">• 异常调用 / Token 超额 / 审计缺失 → 告警</text>
+
+  <rect x="844" y="302" width="302" height="86" rx="11" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="858" y="324" class="s nt">集团安全运营驾驶舱（P0）</text>
+  <text x="858" y="345" class="s ns">纳管应用与智能体数 · 模型/工具调用量</text>
+  <text x="858" y="364" class="s ns">高风险与违规拦截次数 · 外部模型占比</text>
+  <text x="858" y="381" class="s ns">全链路审计覆盖率 · 风险事件闭环率</text>
+
+  <rect x="844" y="400" width="302" height="76" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="858" y="422" class="s nt" fill="#047857">三期建设演进路线</text>
+  <text x="858" y="443" class="s ns">一期（看得见查得到）：资产纳管 + Trace 审计回放</text>
+  <text x="858" y="462" class="s ns">二期（管得住拦得下）→ 三期（能预警 + 评测联动）</text>
+
+  <!-- Arrows between columns -->
+  <line x1="388" y1="296" x2="408" y2="296" stroke="#2563EB" stroke-width="2" marker-end="url(#rb)"/>
+  <line x1="804" y1="230" x2="824" y2="230" stroke="#F97316" stroke-width="2" marker-end="url(#ro)"/>
+
+  <!-- Bottom Strip: One Platform, Three Mid-Platforms -->
+  <rect x="36" y="512" width="1128" height="162" rx="16" fill="#14161B" filter="url(#rsh)"/>
+  <text x="56" y="542" class="s zt" fill="#F8FAFC">集团 AI 治理总图 · 「一平台、三中台」清晰职责边界（评测看质量，风控看安全合规，共享脱敏运行记录）</text>
+
+  <rect x="56" y="558" width="260" height="98" rx="12" fill="#1E3A8A" stroke="#3B82F6"/>
+  <text x="72" y="582" class="s wt">一平台 · AIOps 智能体平台</text>
+  <text x="72" y="604" class="s ws">定位：智能体开发与业务运行</text>
+  <text x="72" y="624" class="s wsub">核心问题：AI 如何完成业务任务？</text>
+  <text x="72" y="644" class="s ws">承载客响 / 运维 / 运营智能体</text>
+
+  <rect x="332" y="558" width="260" height="98" rx="12" fill="#065F46" stroke="#10B981"/>
+  <text x="348" y="582" class="s wt">中台 01 · 数据服务中台</text>
+  <text x="348" y="604" class="s ws">定位：统一指标与知识供给</text>
+  <text x="348" y="624" class="s wsub">核心问题：AI 使用什么可信数据？</text>
+  <text x="348" y="644" class="s ws">双通道湖仓查数 + RAG 混合召回</text>
+
+  <rect x="608" y="558" width="260" height="98" rx="12" fill="#4C1D95" stroke="#8B5CF6"/>
+  <text x="624" y="582" class="s wt">中台 02 · 智能体评测中台</text>
+  <text x="624" y="604" class="s ws">定位：质量评估与持续优化</text>
+  <text x="624" y="624" class="s wsub">核心问题：AI 做得好不好？</text>
+  <text x="624" y="644" class="s ws">准确率 / 召回率 / 轨迹偏差复测</text>
+
+  <rect x="884" y="558" width="260" height="98" rx="12" fill="#9A3412" stroke="#F97316"/>
+  <text x="900" y="582" class="s wt">中台 03 · AI 安全风控与审计</text>
+  <text x="900" y="604" class="s ws">定位：安全管控与全链路溯源</text>
+  <text x="900" y="624" class="s wsub">核心问题：能不能做、是否安全？</text>
+  <text x="900" y="644" class="s ws">统一安全网关 + Trace ID 溯源</text>
+</svg>
