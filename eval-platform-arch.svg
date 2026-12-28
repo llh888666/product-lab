@@ -159,8 +159,8 @@
   <text x="418" y="640" class="s ns">一致的不同表述。</text>
 
   <rect x="56" y="672" width="512" height="42" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
-  <text x="70" y="690" class="s ns" fill="#9A3412">刷新排障实例：任务报错“路径格式错误” → 建议“更正路径重提”通过；若仅回复“稍后重试”则拦截并定位到</text>
-  <text x="70" y="706" class="s ns" fill="#9A3412">结果解读环节误判（把路径错误误判为系统繁忙），修订后同批复测路径错误与任务超时两类场景。</text>
+  <text x="68" y="690" class="s ns">刷新排障实例：报错“路径格式错误”，建议更正路径重提则通过；若回复“稍后重试”</text>
+  <text x="68" y="706" class="s ns">则定位到结果解读误判（误判为系统繁忙），修订后同批复测路径错误与任务超时。</text>
 
   <!-- Right Bottom Panel: RAG 4-Quadrant -->
   <rect x="608" y="524" width="556" height="206" rx="16" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1.5" filter="url(#esh)"/>
