@@ -36,7 +36,7 @@
 
   <!-- Header -->
   <text x="32" y="42" class="h1">研序平台 · 基于 Pi Agent 的 AI 原生研发效能与工作量治理架构</text>
-  <text x="32" y="65" class="h2">自研 Harness 控制平面 · 双轨 AgentRunner（Python 原生 / Pi Agent 协议插拔）· 15 模块工作台 · 集团反馈四合一解码进化闭环</text>
+  <text x="32" y="65" class="h2">极简三卡片工作台 · 程序管硬规则 + AI 管语义拆解（Pi Agent 双轨执行器）· 集团审核反馈自动升级规则</text>
 
   <!-- Header badges -->
   <rect x="852" y="24" width="96" height="26" rx="13" fill="#07685F"/>
@@ -52,8 +52,8 @@
 
   <!-- Entry Card 1 -->
   <rect x="46" y="114" width="388" height="54" rx="8" fill="#F0FAF8" stroke="#99D6CC"/>
-  <text x="60" y="135" class="nt">Vue 3 十五模块工作台（defineAsyncComponent 懒加载）</text>
-  <text x="60" y="154" class="ns">研发六步走台账（10 模块）+ 工作量管理五大控制台（仅 pm / admin）</text>
+  <text x="60" y="135" class="nt">研序极简三卡片工作台（单一侧栏入口 · 按角色可见）</text>
+  <text x="60" y="154" class="ns">① 需求出 EMOS · ② 原表出 COSMIC · ③ 审核包迭代 Skill + 六步走</text>
 
   <!-- Entry Card 2 -->
   <rect x="450" y="114" width="350" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
@@ -72,7 +72,7 @@
 
   <!-- ==================== LAYER 2: PI AGENT HARNESS & DUAL-TRACK RUNNER ==================== -->
   <rect x="30" y="204" width="1140" height="150" rx="14" fill="#0F172A" filter="url(#sh)"/>
-  <text x="48" y="227" class="sec-w">02 · 自研 Pi Agent Harness 控制平面 &amp; 双轨 AgentRunner（最小权限边界：模型绝不直连数据库与裸附件）</text>
+  <text x="48" y="227" class="sec-w">02 · Pi Agent Harness 控制平面 &amp; 双轨执行器（程序管确定性规则防乱改，AI 管语义拆解与局部改写）</text>
 
   <!-- Left: Harness Control Plane (3 sub-cards) -->
   <rect x="46" y="240" width="212" height="98" rx="9" fill="#1E293B" stroke="#334155"/>
@@ -146,7 +146,7 @@
 
   <!-- ==================== LAYER 4: FEEDBACK EVOLUTION HARNESS ==================== -->
   <rect x="30" y="518" width="1140" height="106" rx="12" fill="#FFFBF5" stroke="#F59E0B" stroke-width="1.3" filter="url(#sh)"/>
-  <text x="46" y="539" class="tag-o">04 · 集团审核反馈四合一解码与九项量化评测进化闭环（21WA 内容网络 / 30WA DNS 跨系统严格隔离）</text>
+  <text x="46" y="539" class="tag-o">04 · 集团审核反馈自动升级闭环（把季度审核被扣教训自动变成新规则，9 项体检全过再启用 · 跨系统隔离）</text>
 
   <!-- Loop Step 1 -->
   <rect x="46" y="549" width="256" height="60" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
