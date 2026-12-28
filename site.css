@@ -174,7 +174,7 @@ dialog:not(.viewer)::backdrop {
 }
 
 .reader > div.sticky > span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #4B5563;
@@ -223,7 +223,7 @@ dialog:not(.viewer)::backdrop {
 
 .reader small {
   color: #6B7280;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
   font-size: 12px;
 }
 
@@ -370,7 +370,7 @@ dialog:not(.viewer)::backdrop {
   border-radius: 8px;
   background: #2563EB;
   color: #FFFFFF;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -519,7 +519,7 @@ dialog:not(.viewer)::backdrop {
 }
 
 .reader .engineering > p {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
   font-size: 12.5px;
   color: #2563EB;
   margin-bottom: 12px;
@@ -559,7 +559,7 @@ dialog:not(.viewer)::backdrop {
 
 .topic button span {
   color: #2563EB;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
 }
 
 .topic h5 {
