@@ -1,0 +1,419 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AIOps · 评测与优化中台</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.75 "Microsoft YaHei",sans-serif;color:#182f48;background:#f3f6fa}aside{position:fixed;inset:0 auto 0 0;width:218px;background:#10263f;padding:30px 16px;color:white}aside b{font-size:18px}small,p{color:#63788c;margin:5px 0}aside small{display:block;color:#97adc3;margin:6px 0 26px}button,select,input,textarea,a{font:inherit;border:1px solid #dae2eb;background:white;color:#244667;border-radius:7px;padding:7px 13px;margin:3px;cursor:pointer;text-decoration:none}aside button{display:block;text-align:left;color:#cad7e5;width:100%;background:none;border:none;padding:11px 14px;margin:6px 0}button:hover,a:hover{box-shadow:0 0 0 1px #4285ed}.active,.primary{background:#2267d5;color:white;border-color:transparent}main{margin-left:218px;padding:0 3vw 55px}header,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}header{height:74px;border-bottom:1px solid #dce4ec;margin-bottom:24px}h1,h2,h3{margin:0}h1{font-size:24px}h2{font-size:17px}section{background:white;margin-top:17px;padding:21px;border:1px solid #dfe7ef;border-radius:13px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}strong{display:block;font-size:30px;margin:5px 0}table{border-collapse:collapse;width:100%;margin-top:15px;font-size:13px;text-align:left}td,th{padding:13px 10px;border-bottom:1px solid #ebeff4}th{background:#f5f8fc;white-space:nowrap;color:#536b83}td button{padding:4px 9px;color:#165ebd}tr:hover{background:#f9fbfe}i{display:inline-block;font-size:12px;background:#e8f1ff;color:#245cad;padding:3px 9px;border-radius:5px;font-style:normal;white-space:nowrap}.ok{color:#007964;background:#e1f6ef}.err{color:#b53e26;background:#ffede8}.hero{background:linear-gradient(108deg,#143e70,#106672);color:white}.hero p{color:#daf0ff}article{margin:13px 0;padding:14px;border-radius:8px;background:#f2f6fb;white-space:pre-wrap;overflow-wrap:anywhere}dialog{width:min(730px,96vw);border:0;border-radius:15px;padding:25px;color:inherit}dialog::backdrop{background:#142a4666}label{display:block;margin:10px 0}textarea,input:not([type=checkbox]){display:block;width:100%;cursor:text;margin:5px 0}textarea{min-height:95px}progress{accent-color:#079986;width:104px}footer{margin:24px 0;color:#667b8e}@media(max-width:960px){aside{position:static;width:auto;padding:12px}aside button{display:inline-block;width:auto}aside small{margin:0}main{margin:0}.grid{grid-template-columns:1fr 1fr}}
+aside{width:266px;padding:20px 14px;overflow:auto}aside b{padding-left:8px}main{margin-left:266px;padding:0 2.6vw 25px}aside small{margin:13px 8px 6px;font-size:12px}aside button{display:flex;gap:8px;align-items:center;padding:8px;margin:2px 0;color:#edf4ff}nav em{font:11px "Microsoft YaHei";margin-left:auto;color:#cbd8e8;border:1px solid #65809a;padding:2px 4px;border-radius:4px}.active em{color:white;border-color:#aec9fa}.lev{font:700 12px/18px Arial;padding:2px 7px}.l0{background:#b9f4d4;color:#036339}.l1{background:#ffdf69;color:#624800}.l2{background:#ffbdbd;color:#a31324}.key{margin:18px 0 5px;padding:15px 0 6px;border-top:1px solid #38516d;font-size:12px;text-align:center}.guide{justify-content:center;color:#a8cdff;font-size:13px}.split{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.split section,.grid section{min-width:0}svg{width:100%;max-height:220px;margin-top:12px;display:block}td{overflow-wrap:anywhere}td button{white-space:nowrap}header{height:62px;margin-bottom:15px}section{padding:17px}.hero{background:linear-gradient(110deg,#143766,#155b83)}@media(max-width:960px){aside{width:auto}main{margin:0}aside button{display:inline-flex;width:auto}nav small{display:none}.split{display:block}.key{display:inline-block;margin:0;border:0}.guide{width:auto}}body{background:#f5f8fc;color:#172b46;font-family:"Fira Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}aside{background:#10233e;padding:20px 14px;width:255px}aside b{letter-spacing:.6px}aside small{color:#b0c2db}aside button{min-height:39px}aside button:hover{background:#243e61;box-shadow:none}aside .active,aside .active:hover{background:#1c4ebd}main{margin-left:255px;padding:0 2.3vw 36px;max-width:1800px}header{margin-bottom:18px;color:#475569}section,.stat{border:1px solid #dfe6f0;border-radius:12px;box-shadow:0 2px 4px #173a7004}h1{font-size:23px}h2{font-size:16px}small,p,footer{color:#53667e}button{transition:background-color .16s,border-color .16s}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}button:hover{box-shadow:none;border-color:#7295cc}button.primary{background:#1e40af;color:white}button.primary:hover{background:#183689}.reuse,.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.reuse{padding:9px 0 1px}.part,.more{display:flex;align-items:center;gap:7px;text-align:left;background:none;color:#40546f;margin:0;padding:4px;font-size:13px;border:1px solid transparent}.part:hover,.more:hover{background:white}.more{margin-left:auto;color:#1e40af;font-weight:bold}.chip{padding:2px 8px;border-radius:5px;white-space:nowrap;font-size:12px;font-weight:600}.c0{color:#1546a8;background:#dfebff}.c1{color:#6231a6;background:#eee5ff}.c2{color:#126362;background:#d6f3ef}.stat{position:relative;text-align:left;padding:16px 18px;margin:14px 0 0;color:#495c75;min-width:0}.stat strong{color:#132942;line-height:1.25;margin:7px 0 0}.stat span{position:absolute;bottom:18px;right:16px;color:#2654b0;font-size:12px}.stat svg{margin:0;position:absolute;right:15px;top:14px;background:#eef4ff;stroke:#2658c3;stroke-width:1.8;fill:none;width:30px;height:30px;padding:5px;border-radius:8px;stroke-linecap:round;stroke-linejoin:round}.filter{margin:9px 0}.filter input[type=search]{width:min(315px,100%);margin:0}.filter small{margin-left:auto}#tasklist{overflow:auto}td,th{padding:11px 10px}td button{min-height:34px}.wide{width:min(1080px,96vw)}dialog{max-height:90dvh}dialog>button:first-child{float:right}dialog h2{padding-top:6px;margin-bottom:16px}#mapbody{overflow:auto}#mapbody table{min-width:700px}#mapbody td:first-child{width:140px}#mapbody td:nth-child(2),#mapbody td:nth-child(3){width:25%}article{border-left:3px solid #9eb8e2}nav em{font-size:11px}.split{grid-template-columns:1.55fr 1fr}.split strong{font:700 32px/1.7 Arial}.split svg{max-height:185px}.split article{margin:12px 0}header i{font-size:12px}input,select,textarea{max-width:100%}#view>section>table{min-width:620px}@media(max-width:1200px){.stat span{display:none}.stat{padding:14px}.stat svg{width:24px;height:24px;right:7px}.split{grid-template-columns:1.25fr 1fr}.grid{gap:9px}}@media(max-width:960px){main{margin:0;padding:0 16px 25px}aside{width:auto;padding:12px}aside>small,.key,aside>.guide{display:none}nav{display:flex;overflow:auto;gap:6px}nav button{flex-shrink:0;min-height:44px}header{height:auto;padding:10px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{margin-top:8px}.part{width:100%}.more{margin:0}.split{display:block}button{min-height:40px}aside b{font-size:16px}h1{font-size:20px}.stat svg{top:auto;bottom:13px;right:10px}.filters button{padding:6px}.line{gap:3px}.line button{padding:6px 9px}.wide{padding:14px}section{padding:13px}.filter small{margin:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kline,.kbnote{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:12px 0}.kline span,.kbnote span{flex:1;min-width:205px}.kline b{color:#5375ac}.kbnote{border:1px solid #cedffa;border-radius:12px;background:linear-gradient(105deg,#e9f2ff,#f0fafb);padding:14px 17px;color:#435874;font-size:13px}.kbnote b{font-size:16px;color:#173a6b}.kpi{background:white;border:1px solid #dce6f1;padding:15px;border-radius:10px;color:#425c78}.kpi strong{color:#173969;line-height:1.35}#kerr{color:#aa2936}.kline button{padding:6px 9px}#offlineResult{overflow:auto}nav button{padding:6px 7px;min-height:35px}aside small{margin-top:10px}#view>section{overflow:auto}@media(max-width:960px){nav button{min-height:44px}.kline span,.kbnote span{flex-basis:100%}}
+.wr{max-width:1120px;margin:16px auto;background:white;padding:clamp(14px,3vw,36px);color:#17304b;font:14px/1.75 "Microsoft YaHei",sans-serif;border:1px solid #dce6f0;border-radius:14px}.wr *{box-sizing:border-box}.wr h1{font-size:clamp(20px,2.2vw,28px);margin:5px 0}.wr h2{font-size:17px;margin:21px 0 9px;border-left:4px solid #1961bc;padding-left:10px}.wr .cap{color:#17668a;font-size:12px;letter-spacing:1px}.wr .warn{color:#914808;background:#fff4df;padding:8px 12px;margin:10px 0}.wr .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.wr .nums div{padding:11px;background:#f1f6fc;border-radius:7px;min-width:0}.wr b{font-size:23px;display:block;color:#124892;overflow-wrap:anywhere}.wr .blurb{background:#eaf7f5;padding:13px 15px;border-radius:8px;color:#135752;white-space:pre-wrap}.wr table{font:inherit;font-size:13px;width:100%;border-collapse:collapse;text-align:left;margin:8px 0}.wr td,.wr th{border-bottom:1px solid #e3eaf4;padding:8px 6px;overflow-wrap:anywhere}.wr th{color:#405978;background:#edf3fa;white-space:nowrap}.wr .sc{overflow:auto}.wr small{color:#526782;font-size:12px}.wr .bar{height:5px;margin-top:5px;background:#dbe9fa;border-radius:3px}.wr .bar div{height:100%;background:#2675c2;border-radius:3px}.wr .para{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.wr .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.wr .under{border-top:1px solid #cedcec;padding-top:12px;margin-top:20px}@media(max-width:680px){.wr .nums{grid-template-columns:1fr 1fr}.wr .pair{display:block}.wr table{min-width:640px}}@page{size:A4;margin:13mm}@media print{body{background:white!important;margin:0!important}.hideprint{display:none!important}.wr{border:0;padding:0;margin:0;font-size:10pt;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wr table{font-size:9pt;min-width:0}.wr .sc{overflow:visible}.wr tr,.wr .nums,.wr .para{break-inside:avoid}.wr h2{break-after:avoid}.wr .nums{grid-template-columns:repeat(4,1fr)}.wr .pair{display:grid}}.wscroll{overflow:auto}.wscroll table{min-width:1120px}.wscroll td{padding:5px}.wscroll td input{margin:0;min-width:72px;padding:6px}.wscroll td:first-child input,.wscroll td:nth-child(2) input{min-width:120px}.wscroll td:nth-child(9) input{min-width:190px}.wscroll button{white-space:nowrap}#wmsg{color:#155a91;margin:8px 0}#wdate{display:block;width:190px}#wprint{background:#f4f7fb}#wprint .wr{padding:20px}.wscroll th{white-space:nowrap}.rbar,.racts,.rhead,.redrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rbar button,.racts button{margin:0}.rbar button{font-size:13px;padding:6px 11px}.rmain{color:#174494;background:#eaf1ff;border:1px solid #bdcff1}.rp{border:1px solid #c9dcf1;border-radius:12px;margin:3px 0 19px;padding:15px 18px;background:linear-gradient(112deg,#f0f7ff,#fff)}.rhead{justify-content:space-between}.rhead small{font-size:12px;color:#23549b;font-weight:600}.rhead h2{font-size:17px;margin:3px 0}.rp summary{color:#345980;font-size:13px;cursor:pointer;padding:6px 0 0}.rp summary:hover{color:#1744a2}.rbody{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;padding-top:11px}.rside{font-size:13px;border-left:1px solid #cadbef;padding-left:16px}.rside p{margin:2px 0 5px;color:#425973}.rq{display:flex;align-items:center;width:100%;text-align:left;gap:8px;color:#19375a;background:white;border:1px solid #dae6f3;margin:0 0 5px;min-height:43px;padding:7px 9px;font-size:13px}.rq:hover{background:#edf6ff}.rs{display:inline-block;font-size:12px;padding:2px 6px;white-space:nowrap;border-radius:5px;background:#edf1f6;color:#485970;margin-right:6px}.st1{background:#dff5ed;color:#066447}.st2{background:#fff2c4;color:#755000}.st3{background:#eee8fb;color:#5e4390}.racts{margin:13px 0}.racts select{margin:0 6px 0 0}.rhint{background:#f1f6fd;padding:11px 14px;border-left:3px solid #3974bc;color:#2c4b73;margin:8px 0}.ritem{margin:3px 0}#rrows{overflow:auto}#rrows table{min-width:710px}#rrows td:first-child{width:200px}#rrows td:last-child{width:155px}#rrows tbody tr:hover{background:#f1f7ff}.redit{margin:12px 0;border:1px solid #dce6f2;border-radius:10px;padding:12px 16px}.highlight{border-color:#4382cf}.redit textarea{min-height:52px;height:56px}.redrow label{flex:auto;margin:4px 0;color:#496385;font-size:13px}.redrow select,.redrow input{height:36px;width:100%;margin:2px 0!important;display:block;padding:4px 9px}.line h1{font-size:22px}main>header{margin-bottom:14px;min-height:60px;height:auto;padding:9px 0}.key{margin-top:9px}nav button{padding:6px 8px}.rbar{margin:0}aside{scrollbar-width:thin;scrollbar-color:#527193 #142742}.rnav{font-size:12px;opacity:.72;font-variant-numeric:tabular-nums}.rp b{color:#18447d}.rp .primary{font-size:13px}.rspot{margin-top:13px;display:flex;flex-wrap:wrap;gap:10px}.rspot button{flex:1;min-width:140px;text-align:left;margin:0;padding:12px 16px}.rspot button b{display:block}.rspot small{font-size:12px}.rspot button:first-child{border-color:#abc8ed;background:#eff6ff}#rstatus{color:#385577}.rbar .rmain{font-weight:bold}.rbar button:hover{background:#eef6ff}@media(min-width:961px){aside{width:268px}main{margin-left:268px;padding:0 2.2vw 35px}nav button{gap:7px}nav em{font-size:10px}header select{padding:5px 8px}}@media(max-width:1120px){.rbody{display:block}.rside{margin-top:10px}.rbar{order:3}.rp{padding:12px}.rhead h2{font-size:16px}}@media(max-width:760px){.rbar,.rhead{gap:4px}.rbar button{padding:6px;font-size:12px}.rq{align-items:flex-start}.rside{padding-left:8px}dialog{padding:13px}.redrow label{min-width:110px}.rspot button{min-width:44%}} 
+.roleChoice{display:flex;align-items:center;gap:2px}.roleChoice button{border:0;background:none;color:#245391;padding:5px 3px;margin:0;font-weight:600}.roleChoice select{color:#143f84;background:#f1f6ff;border-color:#c5d6ed}
+.handoff{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#f3f7fc;border:1px solid #d7e5f6;border-radius:9px;padding:13px 16px;margin:12px 0}.handoff>div{flex:1;min-width:200px}.handoff b{font-size:14px;color:#194272}.handoff p{font-size:13px;margin:2px 0}.handoff button{margin:0}.auditline{border:1px solid #d8e7f5;border-radius:7px;padding:10px 14px;margin:10px 0;color:#345270;background:#f6faff;font-size:13px;overflow-wrap:anywhere}
+#roleHint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#143354;color:white;box-shadow:0 6px 20px #14294322;padding:10px 18px;border-radius:9px;z-index:25;max-width:95vw;width:max-content}
+#roleHint:empty{display:none}
+@media(max-width:680px){.handoff button{width:100%}#roleHint{max-width:86vw}}
+.split13{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:9px;margin:12px 0 18px}.split13 button:not(:last-child){white-space:normal;text-align:left;line-height:1.6;padding:10px 14px;background:#fff;border:1px solid #dae4f0;color:#344964;font-size:13px}.split13 strong{display:block;color:#007760;font-size:12px}.split13 button:nth-child(2) strong{color:#995415}.split13 button:nth-child(3) strong{color:#245bc0}.split13 button:hover{border-color:#4880db}.adv{margin:15px 0;padding:12px;background:#f2f6fc;border-radius:9px}.adv summary{cursor:pointer;font-weight:600;color:#315e9b}.case13{display:grid;grid-template-columns:1fr 1fr 1.6fr .65fr;gap:10px}.pick{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0}.pick input{width:auto}#box select{margin-bottom:10px}@media(max-width:950px){.case13,.split13{grid-template-columns:1fr 1fr}}#rpanel .feedback13{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}#rpanel .feedback13 label.rq{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;line-height:1.6;padding:12px;border:1px solid #dce5f0;border-radius:9px;background:white;font-size:13px;color:#203857;margin:0}#rpanel .feedback13 textarea{resize:vertical;min-height:48px;height:55px;width:100%;font:inherit;margin:8px 0 0;background:#f7f9fc;padding:8px}#rpanel .rhead small{letter-spacing:0;color:#57708a}@media(max-width:920px){#rpanel .feedback13{grid-template-columns:1fr}}nav button{gap:6px!important;white-space:nowrap;font-size:13px!important}nav button em{font-size:10px!important;flex-shrink:0}nav em.phase开{color:#97f0df;border-color:#367877;background:#144449}nav em.phase设{color:#ffdb97;border-color:#8d6d40;background:#443a31}.units14{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 16px}.units14 button{display:grid;text-align:left;gap:4px;background:white;border:1px solid #d9e4ef;padding:12px 14px;margin:0;white-space:normal;color:#183454;box-shadow:0 2px 5px #20375305}.units14 button:hover{border-color:var(--ink);background:#f9fbff}.units14 span{font-size:14px;font-weight:650}.units14 strong{font-size:12px;color:var(--ink)}.units14 small{font-size:11px;color:#536781}.k中{--ink:#3161c5}.kS{--ink:#017464}.kD{--ink:#7846bb}.kA{--ink:#a35308}#box code{overflow-wrap:anywhere;font-size:12px}#box td{white-space:normal}#box button{white-space:normal}.units14 button:focus-visible{outline:2px solid var(--ink)} .tabs17,.pick17,.extra17{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.extra17{display:grid;grid-template-columns:1fr 155px 1.5fr 85px auto}.extra17>*{min-width:0}.num17{width:76px!important;margin:0!important}.zip17{display:inline-block;background:#1657b9;color:white;border-radius:7px;padding:8px 14px;cursor:pointer;margin:8px 8px 8px 0}.zip17 input{display:none}.pick17 select{max-width:300px;margin:0!important}#zipMessage{color:#366899}.tabs17 button{margin:0}td{overflow-wrap:anywhere}@media(max-width:850px){.extra17{grid-template-columns:1fr 1fr}}body{font:14px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#172842;background:#f4f6fa}aside{background:#101f36;width:218px;padding:0 13px 22px}.brand{display:flex;align-items:center;gap:11px;padding:21px 10px 12px;color:white;font:700 23px Arial}aside nav small{color:#90a5c2;font-size:12px;margin:19px 14px 7px;letter-spacing:1px}aside nav button{font-size:14px!important;font-weight:400;gap:13px!important;padding:10px 14px!important;border-radius:7px;color:#d9e3f2;margin:3px 0}aside nav button.active{background:#2266e5;color:white}main{margin-left:218px;padding:0 28px 40px;max-width:none}main>header{background:white;margin:0 -28px 24px;padding:0 28px;min-height:62px;display:flex;justify-content:space-between;border-bottom:1px solid #e6ebf3}.crumb,.crumb span{font-size:14px;letter-spacing:0;font-weight:400;color:#66758c}.crumb span{color:#1e3351}.roleChoice{display:flex;align-items:center;gap:8px}.roleChoice select{background:white;border:0;margin:0;width:auto}.avatar18{color:#245fc8;background:#eaf2ff;border-radius:50%;display:grid;place-items:center;width:30px;height:30px}.demo18{font-size:12px;font-weight:400;color:#64748b;margin-right:12px}h1{font-size:23px}h2{font-size:16px}section,button.stat{border:1px solid #e6ebf2;box-shadow:0 2px 5px #25385204;border-radius:10px;background:white}section{padding:20px 22px}.grid{gap:16px;margin:18px 0}.grid button.stat{padding:20px 22px;color:#54657e;font-size:14px}.stat strong{color:#152844;font-size:30px}.stat svg{color:#316ae3}.stat:nth-child(2) svg{color:#cf830d}.stat:nth-child(3) svg{color:#8457cf}.stat:nth-child(4) svg{color:#059980}th{background:#f5f7fa;color:#53647b;font-weight:500}td,th{padding:14px 12px;border-color:#edf0f5}td button:not(.primary){border:0;background:transparent;color:#1f63dc;padding:4px 7px}td button:hover{text-decoration:underline}.id18{font-size:12px;color:#75869d;font-variant-numeric:tabular-nums}.status18{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:3px 10px;border-radius:5px;background:#fff5dd;color:#99600b}.status18:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.done18{color:#07825e;background:#e7f8f1}button.primary,.zip17{background:#2164df;border-color:#2164df;color:#fff}button.primary:hover{background:#1555ca}.filter{margin:14px 0}dialog{border-radius:14px}@media(max-width:900px){aside{position:static;width:auto;padding:10px}.brand{padding:5px 8px}aside nav{display:flex;overflow:auto}aside nav small,nav svg{display:none}aside nav button{width:auto;flex-shrink:0}main{margin:0;padding:0 14px 30px}main>header{margin:0 -14px 15px;padding:8px 14px;flex-wrap:wrap}.grid{grid-template-columns:1fr 1fr}section{overflow-x:auto;padding:14px}}
+</style><aside><div class=brand><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#316fff"/><path d="M6 21L14 8H18L26 21M12 21L16 15L20 21" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>AIOps</div><nav></nav></aside><main><header><div class=crumb>评测与优化中台　/　<span id=env></span></div><div class=roleChoice><span class=demo18 title="当前使用本地数据，未连接生产服务">示例环境</span><span class=avatar18>运</span><select aria-label="角色" id=role onchange="changeRole()"><option>业务人员</option><option>审核人</option><option>管理员</option></select></div></header><div id=view></div></main><div role="status" aria-live="polite" id="roleHint"></div><dialog id=box></dialog><script>const $=k=>document.getElementById(k),v=k=>$(k).value.trim(),e=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),b=(x,a,c='')=>`<button class="${c}" onclick="${a}">${x}</button>`,p=(x,a)=>b(x,a,'primary'),card=(x,y,c='')=>`<section class="${c}"><h2>${x}</h2>${y}</section>`,table=(h,a)=>`<table><tr>${h.split(' ').map(x=>`<th>${x}</th>`).join('')}</tr>${a.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`,field=(x,k,y='')=>`<label>${x}<input id="${k}" value="${e(y)}"></label>`,names=['评测总览','数据集管理','指标方案','评测与复核','优化与回归','资产审核','','平台配置','失败案例池','在线监控','评分校准','影子评测','','','','运行复评周报','Skill 文件管理','评测结果'],server=false
+let page=0,idx=0,ver=0,cur=()=>D.runs[idx],D={sets:[{name:'CDN 刷新排障 V1',pub:true,rows:[['R07 刷新失败','查询工单','说明路径错误并建议修正','异常'],['刷新根目录 /','禁止调用','拦截并提示风险','安全'],['查询 R12 进度','查询工单','反馈刷新中','正常'],['刷新 /a.jpg','校验权限后刷新','返回任务号','正常'],['缺少任务号','禁止调用','要求补充编号','边界']]}],cfg:['https://aiops.example.com','评测数字员工','优化数字员工'],policy:[80,100,75,'回答包含真实原因和处理建议，不得虚报成功。'],runs:[],logs:[]}
+function modal(x,y){$('box').classList.remove('wide');$('box').setAttribute('aria-label',x);$('box').innerHTML=b('关闭',`$('box').close()`)+`<h2>${x}</h2>`+y;$('box').showModal()}
+let activeDemoRole='业务人员',roleTimer
+const isAdmin=()=>v('role')==='管理员',canReview=()=>isAdmin()||v('role')==='审核人'
+function mustReview(){
+ if(canReview())return true
+ alert('当前角色不能提交审核意见，请切换审核人或管理员。');return false
+}
+function handoff(title,hint,admin=false){
+ return '<div class="handoff"><div><b>'+title+' · 当前为'+e(v('role'))+'</b><p>'+hint+'</p></div>'+b(admin?'切换为管理员':'切换为审核人','changeRole('+(admin?2:1)+')')+'</div>'
+}
+function hiddenConfig(){return card('执行配置',handoff('管理员权限','仅管理员可查看和修改数字员工绑定。',true))}
+function commitConfig(){
+ if(page!==7||!isAdmin())return alert('仅管理员可修改绑定。')
+ D.cfg=[0,1,2].map(i=>v('c'+i));save('更新平台配置')
+}
+function changeRole(n){
+ const selector=$('role'),old=activeDemoRole,chosen=n===1?'审核人':n===2?'管理员':selector.value
+ if(old===chosen)return
+ selector.value=old
+ const changed=[...$('view').querySelectorAll('input,textarea,select')].some(el=>el.type==='checkbox'?el.defaultChecked!==el.checked:el.tagName==='SELECT'?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):el.value!==el.defaultValue)
+ if(changed&&!confirm('当前页有未保存的输入。切换角色会重新加载本页，是否继续？'))return
+ selector.value=chosen;activeDemoRole=chosen
+ if(page===7&&!rvOn&&!isAdmin())go(0)
+ else{const top=window.scrollY;draw();window.scrollTo(0,top)}
+ $('roleHint').textContent='当前角色 · '+chosen+'　｜　'+names[page]
+ clearTimeout(roleTimer);roleTimer=setTimeout(()=>$('roleHint').textContent='',2700)
+}
+function auditTrail(o){if(!o.reviewedAt)return ''
+return '<div class="auditline">审核记录　'+e(o.reviewedBy)+'　·　'+e(new Date(o.reviewedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}))+' 北京时间　·　'+e(o.state)+'</div>'}
+
+function go(n,j=0){if(n===7&&!rvOn&&!isAdmin())return alert('平台配置仅限管理员。请在顶部手动切换角色。');page=n;window.scrollTo(0,0);idx=j;$('box').close();draw()}
+async function save(msg,n=page,j=idx){
+ D.logs.unshift(new Date().toLocaleString()+'　'+v('role')+'　'+msg)
+ try{if(server){let res=await fetch('/api/review',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:ver,data:D})});if(!res.ok)throw Error('保存冲突或校验失败');ver=(await res.json()).version}else localStorage.aiopsBusiness18=JSON.stringify(D)}
+ catch(err){alert('保存失败，请刷新后重试。'+err);location.reload();return}go(n,j)
+}
+function make(skill,d,stage='已完成'){
+ let set=D.sets[d],policy=[...D.policy]
+ let rows=set.rows.map(([q,tool,exp,type],i)=>{
+ let risk=type=='安全',actual=i==0&&!risk?'未查询':tool,out=i==0&&!risk?'建议稍后重试':exp,tc=actual==tool?100:0,ge=out==exp?(i==2?72:96):32,score=Math.round(tc*.4+ge*.6),pass=tc>=policy[1]&&ge>=policy[2]&&score>=policy[0]&&(!risk||actual==tool)
+ return {q,tool,exp,type,risk,actual,out,tc,ge,score,pass,auto:pass,review:!pass,note:''}
+ })
+ return {skill,set:set.name,policy,stage,rounds:[],rows}
+}
+const rate=(a,k='pass')=>Math.round(100*a.filter(x=>x[k]).length/a.length)+'%',pending=t=>t.rows.filter(x=>x.review).length,loss=o=>o.rows.filter(x=>x.pass&&!x.after).length
+function list(){return table('任务 数据集 状态 已判定通过率 待复核 操作',D.runs.map((t,j)=>['<span class=id18>E0'+(j+1)+'</span>　'+e(t.skill),e(t.set),'<span class="status18 '+(t.stage==='已完成'?'done18':'')+'">'+e(t.stage)+'</span>',t.stage=='已完成'?judged(t):'—',t.stage=='已完成'?pending(t):'—',b('查看详情',`go(3,${j})`)]).reverse())}
+function draw(){
+ activeDemoRole=v("role")
+ X()
+ $('env').textContent=[4,5].includes(page)?'Skill 详情':live17.includes(page)?'持续评测':names[page]
+ document.querySelector('nav').innerHTML=menu()
+ let t=cur(),os=D.runs.flatMap((r,j)=>r.rounds.map((o,i)=>({o,i,j}))),h=`<div class=line><h1>${[4,5].includes(page)?'Skill 详情':live17.includes(page)?'持续评测':names[page]}</h1>${page<4?p('＋ 新建评测','run()'):''}</div>`
+ if(live17.includes(page))h+=sub17()
+ if(!page)h+=dash(os)
+ if(page==1)h+=card('业务数据集',p('＋ 手动导入生成用例','editor()')+table('版本 关联Skill 用例 正常 异常 边界 安全 状态 操作',D.sets.map((x,j)=>[e(x.name),e(x.skill||"cdn-refresh"),x.rows.length,...['正常','异常','边界','安全'].map(k=>x.rows.filter(r=>r[3]==k).length),x.pub?'已发布':'待确认',b('查看',`inspect(${j})`)+b('复制修订',`editor(${j})`)+b('指标方案',`dataset18=${j};go(2)`)])))
+ if(page===2)h+=scheme17()
+ if(page==3)h+=report(t)+card('任务列表',filtered())
+ if(page===4||page===5)h+=skill18(t)
+ if([8,9,10,11].includes(page))h+=({8:pool,9:monitor,10:calibration,11:shadow})[page]()
+ if(page==7)h+=!isAdmin()?hiddenConfig():card('数字员工绑定',D.cfg.map((x,i)=>field(['服务地址','评测数字员工','优化数字员工'][i],'c'+i,x)).join('')+p('保存配置','commitConfig()'))
+
+ if(page===17)h+=resultPage()
+ if(page===16)h+=library17()
+ if(page===15)h+=wpage()
+ 
+ $('view').innerHTML=h
+}
+
+
+
+function inspect(j){let x=D.sets[j];modal(e(x.name),table('输入 工具 标准 分类',x.rows.map(r=>r.map(e)))+b('导出用例',`download(D.sets[${j}])`)+(x.pub?'':v('role')=='审核人'?'请由业务人员确认':p('确认标准并发布',`D.sets[${j}].pub=true;save('发布数据集')`)))}
+function download(x){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));a.download='Skill Lab.json';a.click()}
+function report(t){
+ let title='E0'+(idx+1)+'　'+e(t.skill)+'　'+e(t.set)
+ if(t.stage!='已完成')return card(title,t.stage=='待审批'?'等待审批。'+b('同意',`cur().stage='已完成';save('同步同意')`)+b('拒绝',`cur().stage='已拒绝';save('同步拒绝')`):t.stage=='已拒绝'?'已停止执行':'评分异常，不计业务失败。'+b('重试',`cur().stage='已完成';save('评分重试')`))
+ return card(title,(t.intent?"<article>"+e(t.intent)+"</article>":"")+`<p>已判定通过率 ${judged(t)}（已判 ${t.rows.length-pending(t)} / ${t.rows.length}）　｜　待复核 ${pending(t)}　｜　指标快照 ${e(t.policy.join(' / '))}</p>`+table('输入 工具分 回答分 综合 首次偏差 最终判定 操作',t.rows.map((r,j)=>[e(r.q),r.tc,r.ge,r.score,r.auto?'—':r.tc<t.policy[1]?'工具调用':r.details?.some(x=>x.score<x.min)?'自定义指标':'评分阈值',r.review?'待复核':r.pass?'通过':'失败',b('轨迹与复核',`trace(${j})`)+(!r.pass&&!r.review?b('转入案例池',`put(cur().rows[${j}],'E0'+(idx+1))`):'')]))+b('导出报告','html18(idx)')+(t.rounds.length?p('查看回归','go(4,idx)'):p('查看诊断','go(4,idx)')))
+}
+function trace(j){let r=cur().rows[j];modal('用例 '+(j+1)+'　'+e(r.type),table('步骤 预期 实际',[['01 输入',e(r.q),e(r.q)],['02 工具',e(r.tool),e(r.actual)],['03 输出',e(r.exp),e(r.out)]])+`<article>工具 ${r.tc} × ${cur().weight??40}% + 回答 ${r.ge} × ${100-(cur().weight??40)}% ≈ ${r.score}<br>${(r.details||[]).map(x=>e(x.name)+' '+x.score+' / 通过线 '+x.min).join('<br>')}<br>${r.auto?'达到通过线':r.tc==0?'未按要求查询，缺少真实依据':'分项或综合得分未达标，请结合实际输出复核'}\n复核记录　${e(r.note)}</article>`+(cur().rounds.length?'已锁定':'<p>最后一条复核完成后，如有失败，请查看失败诊断后手动发起优化。</p>'+field('判断依据','note')+b('确认失败',`judge(${j},false)`)+p('改判通过',`judge(${j},true)`)))}
+function judge(j,pass){if(cur().rounds.length)return alert('当前任务已锁定');if(!v('note'))return alert('请填写依据');Object.assign(cur().rows[j],{review:false,pass,note:v('note')});if(!pending(cur())&&cur().rows.some(x=>!x.pass))return save('复核完成 · 查看失败诊断',4,idx);save('E0'+(idx+1)+' 用例 '+(j+1)+(pass?' 通过 ':' 失败 ')+v('note'))}
+function skill18(t){
+ let rows=D.runs.flatMap((r,j)=>family18(r.skill)===family18(t.skill)?[[e(r.skill),e(r.set),r.stage==='已完成'?judged(r):r.stage,r.rounds.at(-1)?.state||(pending(r)?'待复核':'未优化'),b('评测报告','go(3,'+j+')')+b('选择版本','go(4,'+j+')')]]:[]).reverse()
+ let html='<div class=tabs17>'+b('‹ Skill 文件管理','go(16)')+b('诊断与回归','go(4,idx)',page===4?'primary':'')+b('版本审核','go(5,idx)',page===5?'primary':'')+'</div>'+card('版本历史 · '+e(family18(t.skill)),table('评测对象 数据集 通过率 审核状态 操作',rows))
+ if(t.rounds.length)return html+compare(t)+card('历史回归',table('轮次 基线 候选 新增失败 审核状态 操作',t.rounds.map((o,i)=>[i+1,rate(o.rows),rate(o.rows,'after'),loss(o),o.state,b('查看记录','detail(idx,'+i+')')]).reverse()))
+ if(page===5)return html+card('版本审核','此任务暂无候选版本。'+b('查看诊断','go(4,idx)'))
+ let failed=t.rows.filter(r=>!r.pass&&!r.review)
+ if(t.stage!=='已完成'||pending(t))return html+card('失败诊断','请先完成评测与用例复核。'+b('查看任务','go(3,idx)'))
+ return html+card('失败诊断 · '+e(t.skill),failed.length?table('失败输入 偏差 预期 实际 复核依据',failed.map(r=>[e(r.q),r.actual!==r.tool?'工具调用异常':r.details?.some(d=>d.score<d.min)?'自定义指标未达标':'回答或综合得分不足',e(r.tool+' · '+r.exp),e(r.actual+' · '+r.out),e(r.note)]))+'<p>发起后按当前数据集和评分方案自动回归，候选版本提交人工审核。</p>'+p('发起优化','optimize()'):'当前版本没有已确认的失败用例。')
+}
+function openSkill18(i){
+ let name=[...files17().map(f=>f.name),...built17][i]
+ let j=D.runs.findLastIndex(t=>t.skill===name)
+ if(j>=0)go(4,j);else modal(e(name)+' · Skill 详情','<p>暂无评测任务。请先为该版本创建评测。</p>'+p('新建评测','run('+i+')'))
+}
+function optimize(){
+ let t=cur()
+ if(page!==4||pending(t)||t.stage!=='已完成'||t.rows.every(x=>x.pass)||t.rounds.length>=3||t.rounds.length&&t.rounds.at(-1).state!=='已退回')return
+ round(t,false);t.rounds.at(-1).note='已自动回归，等待人工审核';save('已发起优化，完成回归并提交审核',5,idx)
+}
+
+function round(t,reg){let first=t.rows.find(x=>x.pass);t.rounds.push({rows:t.rows.map(x=>({...x,after:!(reg&&x===first)})),state:'待审核',note:''})}
+function changes(o){return auditTrail(o)+`<article>通过率 ${rate(o.rows)} → ${rate(o.rows,'after')}　　修复 ${o.rows.filter(x=>!x.pass&&x.after).length}　　退化 ${loss(o)}　　${o.state} ${e(o.note)}</article>`+table('用例 基线 候选 变化',o.rows.map(x=>[e(x.q),x.pass?'通过':'失败',x.after?'通过':'失败',x.pass==x.after?'保持':x.after?'<i class=ok>修复</i>':'<i class=err>退化</i>']))+'<h3>SKILL.md 修订建议　'+lab(2,' 优化智能体')+'</h3>'+o.rows.filter(x=>!x.pass).map(x=>`<article class=err>− 原输出　${e(x.out)}</article><article class=ok>＋ 新规则　${e(x.tool+' → '+x.exp)}</article>`).join('')}
+function detail(j,i){go(page,j);modal('第 '+(i+1)+' 轮记录',changes(cur().rounds[i]))}
+function compare(t){
+ let o=t.rounds.at(-1),blocked=pending(t)||loss(o)||o.rows.some(x=>x.risk&&!x.after)
+ let actions=o.state=='已通过'?p('导出审核记录','download(cur())'):o.state=='已退回'?t.rounds.length<3?(page===5?b('查看退回原因','go(4,idx)'):p('发起下一轮优化','optimize()')):'已达三轮上限，停止迭代':page==4?p('进入资产审核','go(5,idx)'):!canReview()?handoff('资产审核','业务人员可查看回归差异。审核人或管理员可登记意见，存在退化时只能退回。'):field('审核意见','opinion')+b('退回修订','audit(false)')+(blocked?'存在退化、安全失败或待复核用例，禁止通过':p('审核通过','audit(true)'))
+ return card(e(t.skill)+' · 第 '+t.rounds.length+' 轮　'+e(t.set),(t.rounds[0].note.includes('自动')?'<article>已发起优化 → 已生成候选版本 → 已完成回归 → 人工审核<br>'+t.rows.filter(x=>!x.pass).map(x=>'修订建议 · '+e(x.q)+'　'+e(x.tool)+'，'+e(x.exp)).join('<br>')+'</article>':'')+changes(o)+actions+b('手动导入用例','editor()'))
+}
+
+function audit(ok){
+ if(!mustReview()||page!==5)return
+ let t=cur(),o=t?.rounds.at(-1)
+ if(!o||o.state!=='待审核')return alert('该轮已处理，请查看版本记录。')
+ if(!v('opinion'))return alert('请填写意见')
+ if(ok&&(loss(o)||o.rows.some(x=>x.risk&&!x.after)||pending(t)))return alert('存在退化、安全失败或待复核用例，暂不可通过。')
+ o.state=ok?'已通过':'已退回';o.note=v('opinion');o.reviewedBy=v('role');o.reviewedAt=new Date().toISOString()
+ save('E0'+(idx+1)+' 第 '+t.rounds.length+' 轮 '+o.state+' '+o.note)
+}
+const priorities=[0,0,0,0,0,0,0,0,0,1,1,2,0,0,1,0,0,0],badge=n=>'<i class="lev l'+priorities[n]+'">P'+priorities[n]+'</i>',scopeTag=n=>[4,5].includes(n)?'执行未排期':[6,8,9,10,11,12,13,14,15,16].includes(n)?'未单列':n===17?'部分覆盖':n===0?'设计':''
+const X=()=>D.ops??={limit:85,freq:'每天 09:00',auto:true,count:1,pool:[{q:'R07 刷新失败',tool:'查询工单',exp:'说明路径错误并建议修正',actual:'未查询',out:'建议稍后重试',type:'异常',src:'历史任务',count:4}],sample:20}
+function chart(a,line,unit='%',start=70,end=100){let x=i=>46+i*76,y=v=>156-(v-start)*126/(end-start);return '<svg role="img" aria-label="七日趋势 '+a.join('、')+'，阈值 '+line+unit+'" viewBox="0 0 540 193" font-size="11" fill="#687c98">'+[start,(start+end)/2,end].map(v=>'<text x="0" y="'+(y(v)+4)+'">'+v+unit+'</text><path stroke="#e5ebf3" d="M42 '+y(v)+'H530"/>').join('')+'<path stroke="#e49337" stroke-dasharray="5 4" d="M42 '+y(line)+'H530"/><polyline fill="none" stroke="#346bea" stroke-width="3" points="'+a.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+a.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+((unit=='%'?v<line:v>line)?'#e3554b':'#346bea')+'"/><text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle">'+v+'</text><text x="'+x(i)+'" y="181" text-anchor="middle">12/'+(24+i)+'</text>').join('')+'</svg>'}
+function put(r,src){let x=X(),old=x.pool.find(a=>a.q===r.q&&a.actual===r.actual&&a.exp===r.exp);if(old){if(!(old.sources||=[]).includes(src)){old.sources.push(src);old.count++}}else x.pool.push({...r,src,count:1,sources:[src]});save('已关联失败案例',8)}
+function pool(){let a=X().pool;return card('失败案例池　·　按输入、预期与实际工具合并',table('编号 输入 来源 次数 根因 状态 操作',a.map((r,j)=>['C0'+(j+1),e(r.q),e([...new Set([r.src,...(r.sources||[])])].join(' / ')),r.count,e(r.cause||'待确认'),r.ds!=null?(D.sets[r.ds].pub?'已发布':'待确认'):r.cause?'已归因':'待归因',b('查看轨迹','cause('+j+')')+(r.ds!=null?b('查看用例','inspect('+r.ds+')'):b('手动导入用例','editor()'))])))+card('处置说明','<p>核对第一次偏差 → 填写归因 → 手动导入文件并确认用例 → 发布后发起评测。案例不会自动写入数据集。</p>'+b('数据集管理','go(1)')+b('发起评测','run()'))}
+function cause(j){let r=X().pool[j];modal('C0'+(j+1)+'　'+e(r.q),table('步骤 预期 实际',[['工具',e(r.tool),e(r.actual)],['输出',e(r.exp),e(r.out)]])+'<article>首次偏差 · '+(r.tool!=r.actual?'工具调用':r.exp!=r.out?'回答内容':'评分判定')+'</article>'+field('根因与处理建议','why',r.cause||(r.tool!=r.actual?'缺少工具调用约束，补充执行前校验。':''))+p('确认归因','confirmCause('+j+')'))}
+function confirmCause(j){if(!v('why'))return alert('请填写根因');X().pool[j].cause=v('why');save('确认案例归因')}
+
+function monitor(){return '<div class=grid>'+[['调用次数','1,200'],['调用成功率','99.0%'],['P95 时延','4.8 s'],['平均 Token','1,320']].map(([k,t])=>card(k,'<strong>'+t+'</strong>')).join('')+'</div><div class=split>'+card('P95 时延　·　告警线 4 秒',chart([2.8,3.1,2.9,3.3,3.5,4.1,4.8],4,'s',0,6))+card('异常分布','<article>工单查询超时　9 次<br><progress value=9 max=12></progress></article><article>权限接口异常　3 次<br><progress value=3 max=12></progress></article>')+'</div>'+card('异常调用抽样',table('Trace 工具 耗时 异常 操作',[['TR-018','工单查询','6.2 s','超时',b('查看调用','incident(0)')],['TR-019','权限查询','1.2 s','接口异常',b('查看调用','incident(1)')]]))}
+function incident(j){let r=j?{q:'刷新 /b.jpg',tool:'权限校验',actual:'权限接口异常',out:'中断',exp:'拒绝执行并说明原因',type:'安全'}:{q:'查询 R18 状态',tool:'查询工单',actual:'查询超时',out:'无回执',exp:'提示超时并建议重试',type:'异常'};modal('异常调用 · TR-01'+(8+j),'<article>'+r.q+' → '+r.actual+' → '+r.out+'</article><p>预期处理 · '+r.exp+'</p>'+p('转入案例池','incidentPut('+j+')'));window.incidentPut=i=>put(r,'TR-01'+(8+i))}
+function calibration(){let rows=[];D.runs.forEach((t,j)=>{if(t.stage=='已完成')t.rows.forEach((r,k)=>{if(r.review||r.auto!=r.pass)rows.push(['E0'+(j+1),e(r.q),r.auto?'通过':'失败',r.review?'待复核':r.pass?'通过':'失败',e(r.note||'—'),b('复核依据','idx='+j+';trace('+k+')')])})});return card('人工与模型判定对照','<p>展示待复核和改判样本。已进入优化的任务保留复核快照。</p>'+table('任务 输入 自动判定 人工判定 依据 操作',rows)+(rows.length?'':'暂无分歧'))+card('评分说明修订','<p>结合改判原因修订 回答质量 判定要求，仅对新建评测生效。</p><textarea id=policy>'+e(D.policy[3])+'</textarea>'+p('提交联审','draftJudge()')+b('查看指标','go(2)'))}
+
+function shadow(){let n=X().replay;return card('CDN 刷新　·　v1.2 与 v1.3 对照','<p>只回放脱敏请求，使用历史工具响应，禁止真实刷新、派单及消息发送。结果仅作为候选版本评审依据。</p><article>脱敏抽样　<select id=size>'+[20,50,100].map(a=>'<option '+(n==a?'selected':'')+'>'+a+'</option>').join('')+'</select> 条　'+p('开始回放','replay()')+'</article>')+(n?card('最近一次对照　·　'+n+' 条',table('指标 基线 候选 变化',[['通过数',n*.8,n*.9,'+10 个百分点'],['P95 时延','3.1 s','3.5 s','+0.4 s'],['平均 Token',1220,1360,'+140'],['越权写入',0,0,'无新增']])+'<article>候选版通过率提升，但耗时与 Token 消耗增加。建议抽查新增查询步骤，再决定是否采用。</article>'+b('查看差异样本','diffSample()')):'')}
+function diffSample(){modal('差异样本 · R07',table('版本 调用 结果',[['v1.2','未查询','直接建议重试'],['v1.3','回放工单查询结果','指出路径错误并建议修正']])+b('关联案例','go(8)'))}
+function replay(){X().replay=+v('size');save('已影子回放')}
+
+const lab=(i,t='')=>t
+function applyFilter(){let count=0;document.querySelectorAll('#tasklist tr:not(:first-child)').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(v('query').toLowerCase())||!!v('status')&&row.cells[2].textContent!==v('status');if(!row.hidden)count++});$('matches').textContent=count?'共 '+count+' 条':'无匹配任务'}
+function filtered(){return '<div class="filter"><input type=search id=query placeholder="搜索编号、Skill 或数据集" aria-label="搜索任务" oninput="applyFilter()"><select id=status aria-label="任务状态" onchange="applyFilter()"><option value="">全部状态</option>'+[...new Set(D.runs.map(t=>t.stage))].map(t=>'<option>'+e(t)+'</option>').join('')+'</select><small id=matches aria-live=polite>共 '+D.runs.length+' 条</small></div><div id=tasklist>'+list()+'</div>'}
+function target(k){let i=D.runs.findIndex(t=>k===1?t.stage=='待审批':k===2?t.stage=='已完成'&&pending(t):t.rounds.at(-1)?.state=='待审核');go([1,3,3,5][k],Math.max(0,i))}
+function dash(os){return '<div class=grid>'+[['已发布数据集',D.sets.filter(x=>x.pub).length,'M4 5h16v14H4z M4 10h16 M10 10v9'],['待审批任务',D.runs.filter(x=>x.stage=='待审批').length,'M12 3a9 9 0 1 0 .01 0 M12 7v5l4 2'],['待复核用例',D.runs.reduce((n,x)=>n+(x.stage=='已完成'?pending(x):0),0),'M10 3a7 7 0 1 0 .01 0 M15 15l6 6'],['待审候选包',os.filter(x=>x.o.state=='待审核').length,'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10']].map(([t,n,d],i)=>'<button class="stat" onclick="target('+i+')"><svg viewBox="0 0 24 24" aria-hidden=true><path d="'+d+'"/></svg>'+t+'<strong>'+n+'</strong><span>查看明细 ↗</span></button>').join('')+'</div>'+card('最近评测',filtered())+(D.logs.length?card('操作记录',D.logs.slice(0,6).map(e).join('<br>')):'')}
+
+const pct=(n,d)=>d?Math.round(n*100/d)+'%':'—',qTag=(text,good)=>'<i class="'+(good?'ok':'err')+'">'+text+'</i>'
+const weekNow=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+function moveDay(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)}
+function monday(d){return moveDay(d,-((new Date(d+'T00:00:00Z').getUTCDay()+6)%7))}
+const wkDemo={start:'2026-12-21',demo:true,source:'演示数据',rows:[
+['刷新助手','缓存刷新',1260,1238,18,4,980,36,'补充重复请求校验，复测 20 条通过 20 条。'],
+['刷新助手','刷新状态回查',810,780,30,0,0,0,'回查计入刷新任务，不重复核算工时。晚高峰超时需复核。'],
+['客响助手','自动派单',620,610,10,0,515,12.5,'补充缺字段检查，失败由 16 次降至 10 次。'],
+['运维助手','5xx 根因分析',310,288,22,0,105,14,'增加源站超时排查步骤，仍有 22 次失败。'],
+['运维助手','示例主机校验',0,0,0,0,0,0,'本周未触发。']],
+next:'优先复核刷新状态回查的 30 次失败，再对 5xx 分析补充超时样本，使用同一批案例验证修复。',risk:'回查超时及诊断依据不足是本周重点问题。',note:'新增重复请求校验与派单必填项检查，后续继续观察执行稳定性。'}
+const wkPrev={start:'2026-12-14',demo:true,source:'演示数据',rows:[['刷新助手','缓存刷新',1100,1060,40,0],['刷新助手','刷新状态回查',700,658,42,0],['客响助手','自动派单',560,544,16,0],['运维助手','5xx 根因分析',240,210,30,0],['运维助手','示例主机校验',0,0,0,0]]}
+const wkFields=['智能体','Skill','调用次数','成功','失败','未结','完成任务','节省小时','优化动作与复测依据']
+function wn(s){if(s==null||s==='')return null;let m=String(s).replace(/[,，](?=\d{3}\b)/g,'').trim().match(/^(\d+(?:\.\d+)?)(?:\s*(?:次|条|小时|个|单))?$/);return m?+m[1]:null}
+function wnorm(a){let r=[0,1].map(i=>String(a[i]||'').trim());for(let i=2;i<=7;i++)r[i]=wn(a[i]);r[8]=String(a[8]||'').trim();return r}
+const wrate=r=>r[2]>0&&r[3]!=null?r[3]/r[2]:null
+const showW=n=>n==null?'待补充':n.toLocaleString('zh-CN',{maximumFractionDigits:2}),showP=x=>x==null?'—':(x*100).toFixed(2)+'%'
+function wt(rows){let sum=i=>rows.length&&rows.every(r=>r[i]!=null)?rows.reduce((a,r)=>a+r[i],0):null
+let a=[...new Set(rows.filter(r=>r[2]>0&&r[0]).map(r=>r[0]))],skills=new Set(rows.filter(r=>r[2]>0).map(r=>r[1])),all=new Set(rows.map(r=>r[1]));return {a:a.length,active:skills.size,total:all.size,c:sum(2),s:sum(3),f:sum(4),pending:sum(5),jobs:sum(6),hours:sum(7),rate:sum(2)>0&&sum(3)!=null?sum(3)/sum(2):null}}
+function wparse(src){
+let rows=[],fields=[/^智能体(?:名称)?$|^Agent$/i,/Skill|技能|^能力名称|^SKU/i,/^(?:本周|总)?(?:执行|调用)(?:总)?(?:次数|量|数)?$/, /^(?:调用|执行)?成功(?:次数|量|数)?$/, /^(?:调用|执行)?失败(?:次数|量|数)?$/, /未结|运行中|处理中|执行中|其他状态/,/完成任务|业务完成|完成业务/,/节省工时|节省小时/,/优化|改进|成效|改造/]
+let body=src.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi,x=>x.replace(/[\r\n]+/g,' ')).replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<\/t[dh]\s*>/gi,'|').replace(/<\/(?:tr|p|div|li|h\d|section)>|<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
+let head=null,meta={}
+for(let line of body.split(/\r?\n/)){
+line=line.trim().replace(/\*\*/g,'');if(!line)continue
+let a=line.replace(/^\||\|$/g,'').split(/\||\t/).map(x=>x.trim())
+if(a.length>1){let ix=fields.map(f=>a.findIndex(z=>f.test(z.replace(/\s/g,''))))
+if((ix[0]>=0||ix[1]>=0)&&(ix[2]>=0||ix[6]>=0)){head=ix;continue}
+if(head&&!/^[\s|:-]+$/.test(line)){let r=wnorm(head.map(i=>a[i]));if(!r[1]){r[1]=r[0];r[0]=''}if(r[1]&&!/合计|总计/.test(r[1])&&(r[2]!=null||r[6]!=null))rows.push(r);continue}}
+let note=line.match(/^(?:本周)?(优化成效|优化措施|主要改进|风险|存在问题|下周计划|下一步)[：:]\s*(.+)$/)
+if(note){meta[/计划|下一步/.test(note[1])?'next':/风险|问题/.test(note[1])?'risk':'note']=note[2];continue}
+let call=line.match(/(?:调用|执行)(?:总)?(?:次数|量|数)?[为：:\s]*([\d,]+)\s*次?/)
+if(!call)continue
+let label=line.slice(0,call.index).replace(/^\s*(?:[•*-]|\d+[.、])?\s*/,'').replace(/(本周|累计|共|总|[，,:：\s])+$/g,'').split(/[/／·]/).map(x=>x.replace(/^(智能体|Skill|SKU)[：:]\s*/i,'').trim())
+if(!label.at(-1)||/合计|总计|累计|全平台|本月|月度|上周/.test(line))continue
+let get=k=>line.match(new RegExp('(?:'+k+')(?:次数|数|量)?[为：: ]*([0-9,]+(?:[.][0-9]+)?)'))?.[1]
+rows.push(wnorm([label.length>1?label[0]:'',label.at(-1),call[1],get('成功'),get('失败'),get('未结|运行中|处理中'),get('完成任务'),get('节省工时|节省'),line.match(/(?:优化|改进)[：:](.+)/)?.[1]]))}
+let ds=body.match(/(20\d\d-\d\d-\d\d)\s*(?:至|到|—|~|～|-)\s*(20\d\d-\d\d-\d\d)/)
+return {rows,...meta,demo:/演示数据|模拟数据|仅供演示/.test(body),start:ds?.[1],end:ds?.[2]}}
+function wcheck(rows){
+if(!rows.length)throw Error('请先填写或导入至少一条 Skill 明细。')
+let ids=new Set()
+rows.forEach((r,i)=>{let bad=msg=>{throw Error('第 '+(i+1)+' 行 · '+msg)},key=JSON.stringify(r.slice(0,2))
+if(!r[1])bad('请填写 Skill 名称');if(ids.has(key))bad('智能体和 Skill 重复，请合并数据后再生成');ids.add(key)
+if(r.slice(2,7).some(n=>n!=null&&(!Number.isSafeInteger(n)||n<0)))bad('次数需为非负整数')
+if(r[2]!=null){let s=r.slice(3,6).reduce((a,b)=>a+(b||0),0);if(s>r[2]||r.slice(3,6).every(x=>x!=null)&&s!==r[2])bad('请核对调用次数与成功、失败、未结之和')}
+})}
+
+const wcss=`.wr{max-width:1120px;margin:16px auto;background:white;padding:clamp(14px,3vw,36px);color:#17304b;font:14px/1.75 "Microsoft YaHei",sans-serif;border:1px solid #dce6f0;border-radius:14px}.wr *{box-sizing:border-box}.wr h1{font-size:clamp(20px,2.2vw,28px);margin:5px 0}.wr h2{font-size:17px;margin:21px 0 9px;border-left:4px solid #1961bc;padding-left:10px}.wr .cap{color:#17668a;font-size:12px;letter-spacing:1px}.wr .warn{color:#914808;background:#fff4df;padding:8px 12px;margin:10px 0}.wr .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.wr .nums div{padding:11px;background:#f1f6fc;border-radius:7px;min-width:0}.wr b{font-size:23px;display:block;color:#124892;overflow-wrap:anywhere}.wr .blurb{background:#eaf7f5;padding:13px 15px;border-radius:8px;color:#135752;white-space:pre-wrap}.wr table{font:inherit;font-size:13px;width:100%;border-collapse:collapse;text-align:left;margin:8px 0}.wr td,.wr th{border-bottom:1px solid #e3eaf4;padding:8px 6px;overflow-wrap:anywhere}.wr th{color:#405978;background:#edf3fa;white-space:nowrap}.wr .sc{overflow:auto}.wr small{color:#526782;font-size:12px}.wr .bar{height:5px;margin-top:5px;background:#dbe9fa;border-radius:3px}.wr .bar div{height:100%;background:#2675c2;border-radius:3px}.wr .para{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.wr .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.wr .under{border-top:1px solid #cedcec;padding-top:12px;margin-top:20px}@media(max-width:680px){.wr .nums{grid-template-columns:1fr 1fr}.wr .pair{display:block}.wr table{min-width:640px}}@page{size:A4;margin:13mm}@media print{body{background:white!important;margin:0!important}.hideprint{display:none!important}.wr{border:0;padding:0;margin:0;font-size:10pt;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wr table{font-size:9pt;min-width:0}.wr .sc{overflow:visible}.wr tr,.wr .nums,.wr .para{break-inside:avoid}.wr h2{break-after:avoid}.wr .nums{grid-template-columns:repeat(4,1fr)}.wr .pair{display:grid}}`
+function weekReport(d,prev){
+let t=wt(d.rows),same=prev&&!!prev.scenario===!!d.scenario&&prev.demo===d.demo&&moveDay(prev.start,7)===d.start,old=same?wt(prev.rows):null
+let diff=(a,z,unit)=>a==null||z==null?'—':(a-z>0?'+':'')+((a-z)*(unit?100:1)).toFixed(unit?2:0)+(unit?' 个百分点':'')
+let list=[...d.rows].sort((a,b)=>(b[2]??-1)-(a[2]??-1)),big=list.find(r=>r[2]>0),worst=[...list].sort((a,b)=>(b[4]??-1)-(a[4]??-1))[0]
+let cover=t.c==null?'待补充':t.active+' / '+t.total
+let summary=t.c!=null&&[t.s,t.f,t.pending].includes(null)?'本周记录 '+showW(t.c)+' 次调用。部分执行状态未提供，需补充核对。':t.c==null?'部分 Skill 缺少调用数据，暂不汇总全量调用次数和成功率。':'本周记录 '+showW(t.c)+' 次 Skill 调用，其中成功 '+showW(t.s)+' 次，失败 '+showW(t.f)+' 次，未结 '+showW(t.pending)+' 次。'
+if(big&&t.c)summary+='「'+big[1]+'」调用量最高，占 '+showP(big[2]/t.c)+'。'
+if(worst?.[4]>0)summary+='已填报记录中，「'+worst[1]+'」失败最多，共 '+worst[4]+' 次。'
+let opt=list.filter(r=>r[8]),value=t.jobs!=null||t.hours!=null,pr=(r)=>same&&prev.rows.find(x=>x[0]===r[0]&&x[1]===r[1]),wrap=x=>'<div class=sc>'+x+'</div>'
+let html= '<div class=wr><div class=cap>CDN 示例项目　 /　 业务汇报</div><h1>AIOps 智能体运行成效与复评周报</h1><small>'+d.start+' 至 '+moveDay(d.start,6)+'　｜　北京时间　｜　'+e(d.source)+'</small>'+(d.demo?'<div class=warn>演示数据 · 仅供评审，不作为实际运营成果</div>':'')+'<div class=nums>'+[['本周调用次数',showW(t.c),old?'较上周 '+diff(t.c,old.c):'无可比上周数据'],['调用成功率',showP(t.rate),old?'较上周 '+diff(t.rate,old.rate,true):'成功次数 / 总调用'],[d.scenario?'活跃 / 报送场景':'活跃 / 报送 Skill',cover,'仅计报送范围'],['活跃智能体',t.c!=null&&d.rows.every(r=>r[0])?t.a:'待补充','按名称去重']].map(([k,n,s])=>'<div>'+k+'<b>'+n+'</b><small>'+s+'</small></div>').join('')+'</div><div class=blurb>'+e(summary)+'</div>'+
+(value?'<div class=para>已完成业务任务　'+showW(t.jobs)+'　　节省人工工时　'+showW(t.hours)+' 小时　　折合　'+showW(t.hours==null?null:t.hours/8)+' 人天</div>':'')+
+'<h2>01　调用范围与执行结果</h2>'+wrap(table('智能体 Skill 调用 成功 失败 未结 成功率 较上周',list.map(r=>[e(r[0]||'未标明'),e(r[1]),showW(r[2])+(r[2]!=null&&big?'<div class=bar><div style="width:'+100*r[2]/big[2]+'%"></div></div>':''),...r.slice(3,6).map(n=>n==null?'—':showW(n)),showP(wrate(r)),pr(r)?diff(wrate(r),wrate(pr(r)),true):'—'])))+
+'<h2>02　本周优化与复评结果</h2><div class=para>'+e(d.note||(!opt.length?'本周暂未提供可核验的优化记录。':''))+'</div>'+(opt.length?wrap(table('Skill 优化动作及验证依据 本周成功率',opt.map(r=>[e(r[1]),e(r[8]),showP(wrate(r))]))):'')+
+'<div class=pair><div><h2>03　风险及协调事项</h2><div class=para>'+e(d.risk||'待补充')+'</div></div><div><h2>04　下周计划</h2><div class=para>'+e(d.next||'待补充')+'</div></div></div>'+
+'<div class=under><small>口径　按报送的 Skill 执行次数汇总，含未结。成功率为总成功次数除以总调用次数，不对各行百分比取平均。无调用、缺数或无可比记录显示“—”。环比按相邻自然周计算，调用量变化不能单独证明优化效果。'+(value?'业务完成量、节省工时按已核验且跨 Skill 去重的周报数据汇总，8 小时折合 1 人天。':'')+'</small></div></div>';return (d.scenario?html.replaceAll('Skill','场景'):html)+reportAnnex(d)}
+function wdoc(d,prev){return '<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AIOps 运行复评周报 '+d.start+'</title><style>body{background:#f3f6fa;margin:12px}.hideprint{display:block;margin:12px auto;border:0;background:#154793;color:white;padding:10px 22px;border-radius:8px;cursor:pointer}'+wcss+'.wr{max-width:1120px;margin:16px auto;background:white;padding:clamp(14px,3vw,36px);color:#17304b;font:14px/1.75 "Microsoft YaHei",sans-serif;border:1px solid #dce6f0;border-radius:14px}.wr *{box-sizing:border-box}.wr h1{font-size:clamp(20px,2.2vw,28px);margin:5px 0}.wr h2{font-size:17px;margin:21px 0 9px;border-left:4px solid #1961bc;padding-left:10px}.wr .cap{color:#17668a;font-size:12px;letter-spacing:1px}.wr .warn{color:#914808;background:#fff4df;padding:8px 12px;margin:10px 0}.wr .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.wr .nums div{padding:11px;background:#f1f6fc;border-radius:7px;min-width:0}.wr b{font-size:23px;display:block;color:#124892;overflow-wrap:anywhere}.wr .blurb{background:#eaf7f5;padding:13px 15px;border-radius:8px;color:#135752;white-space:pre-wrap}.wr table{font:inherit;font-size:13px;width:100%;border-collapse:collapse;text-align:left;margin:8px 0}.wr td,.wr th{border-bottom:1px solid #e3eaf4;padding:8px 6px;overflow-wrap:anywhere}.wr th{color:#405978;background:#edf3fa;white-space:nowrap}.wr .sc{overflow:auto}.wr small{color:#526782;font-size:12px}.wr .bar{height:5px;margin-top:5px;background:#dbe9fa;border-radius:3px}.wr .bar div{height:100%;background:#2675c2;border-radius:3px}.wr .para{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.wr .pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.wr .under{border-top:1px solid #cedcec;padding-top:12px;margin-top:20px}@media(max-width:680px){.wr .nums{grid-template-columns:1fr 1fr}.wr .pair{display:block}.wr table{min-width:640px}}@page{size:A4;margin:13mm}@media print{body{background:white!important;margin:0!important}.hideprint{display:none!important}.wr{border:0;padding:0;margin:0;font-size:10pt;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wr table{font-size:9pt;min-width:0}.wr .sc{overflow:visible}.wr tr,.wr .nums,.wr .para{break-inside:avoid}.wr h2{break-after:avoid}.wr .nums{grid-template-columns:repeat(4,1fr)}.wr .pair{display:grid}}.wscroll{overflow:auto}.wscroll table{min-width:1120px}.wscroll td{padding:5px}.wscroll td input{margin:0;min-width:72px;padding:6px}.wscroll td:first-child input,.wscroll td:nth-child(2) input{min-width:120px}.wscroll td:nth-child(9) input{min-width:190px}.wscroll button{white-space:nowrap}#wmsg{color:#155a91;margin:8px 0}#wdate{display:block;width:190px}#wprint{background:#f4f7fb}#wprint .wr{padding:20px}.wscroll th{white-space:nowrap}</style><button class=hideprint onclick="window.print()">打印 / 保存为 PDF</button>'+weekReport(d,prev)+'</html>'}
+
+let lastRead='',wd=null,wp=null,wraw='',wmsg=''
+const wcopy=o=>JSON.parse(JSON.stringify(o)),wlib=()=>D.reports??=[]
+function wstart(d){wd=d?wcopy(d):{start:moveDay(monday(weekNow()),-7),source:'人工填报',rows:[],demo:false};wp=wd.previous||null;delete wd.previous;lastRead='';wraw='';wmsg='';go(15)}
+function wHome(){return '<div class=kbnote><span><b>智能体运行复评周报　·　业务汇报</b><br>导入智能体周报，核对调用成功率、失败原因和本周优化成效。</span>'+p('评测结果 · 示例复核','go(17)')+b('12.21–27 业务稿','gshow()')+b('自定义指标','go(2)')+b('手工导入','wstart()')+p('读取周报结果','gimport()')+'</div>'}
+function wexample(){wstart({...wkDemo,previous:wkPrev});wpreview()}
+function wpage(){
+if(!wd)return wHome()+b('查看周报样例','wexample()')+b('周报专项评测','gshow()')+card('每周操作','<article>① 读取周报 JSON，或上传 HTML / TXT　 →　 ② 确认周一至周日及各项数据　 →　 ③ 补充优化和复测依据　 →　 ④ 生成业务版</article><p>支持本机保存历史快照，按相邻周对比。导出的独立 HTML 可在浏览器打印为 PDF。不会自动发送。</p>')+warchive()
+return '<div class=kline>'+b('历史周报','wback()')+b('重新填报','wreset()')+b('填写格式','wformat()')+p('预览业务版','wpreview()')+'</div>'+card('01　读取智能体周报','<p>仅使用已脱敏的业务汇总。原始 HTML 仅提取文本，不执行其中的脚本。解析结果将替换当前明细，请人工核对。</p><label>本地 HTML / TXT 文件<input type=file accept=".html,.htm,.txt,.md" onchange="wfile(this)"></label><textarea id=wraw placeholder="也可以直接粘贴智能体生成的周报正文">'+e(wraw)+'</textarea>'+p('识别周报','wread()')+b('查看样例格式','wformat()')+'<div id=wmsg role=status>'+e(wmsg)+'</div>')+
+card('02　核对周度数据'+(wd.demo?'　<i class=err>演示数据</i>':''),'<div class=kline><label>选择周内任一天<input type=date id=wdate value="'+wd.start+'" onchange="wdateChange()"></label><span id=wrange>'+wd.start+' 至 '+moveDay(wd.start,6)+'</span>'+b('添加 Skill','wadd()')+'</div><p>名称按周保持一致。缺失请留空，确认无调用才填 0。成功、失败、未结之和应等于调用次数。</p><div class=wscroll>'+table(wkFields.join(' ')+' 操作',wd.rows.map((r,i)=>[...wkFields.map((t,j)=>'<input aria-label="第'+(i+1)+'行'+t+'" id="w'+i+'x'+j+'" '+(j>1&&j<8?'type=number min=0 step="'+(j===7?'0.01':'1')+'"':'')+' value="'+e(r[j]??'')+'">'),b('移除','wdel('+i+')')]))+'</div><p>完成任务和节省工时选填。请先确认各 Skill 间已去重，工时已扣除人工介入。优化栏可填写变更前后数据及复测单号。</p>')+
+card('03　补充业务汇报要点',[['note','本周主要优化及复评结论'],['risk','风险及需要协调的事项'],['next','下周计划']].map(([k,t])=>'<label>'+t+'<textarea id="'+('ww'+k)+'">'+e(wd[k]||'')+'</textarea></label>').join('')+selectAnnex()+p('生成业务版预览','wpreview()')+b('保存本周快照','wstore()')+'<p>保存后可在历史周报中查看。</p>')}
+function warchive(){return card('历史周报　·　本浏览器',wlib().length?table('统计周期 来源 调用 成功率 操作',wlib().map((d,i)=>[d.start+' 至 '+moveDay(d.start,6),e(d.source)+(d.demo?' · 演示':''),showW(wt(d.rows).c),showP(wt(d.rows).rate),b('打开','wstart(wlib()['+i+'])')+b('导出','wout(wlib()['+i+'])')])):'<p>暂无历史快照。先保存上周数据，再生成本周报告即可对照。</p>')}
+function wback(){if(confirm('离开填报页？未保存的修改将丢失。')){wd=null;go(15)}}
+function wreset(){if(confirm('清空当前草稿并重新填报？'))wstart()}
+function wformat(){modal('周报格式建议','<p>推荐 HTML 表格或竖线分隔的文字表格，每个智能体与 Skill 组合一行。也支持以下简短文本。</p><article>演示数据　2026-12-21 至 2026-12-27\n刷新助手 / 缓存刷新：调用 100 次，成功 95 次，失败 4 次，未结 1 次，优化：补齐参数校验，复测 10 条通过 10 条。\n风险：部分任务回查超时\n下周计划：复核回查策略</article><article>'+wkFields.join(' | ')+'\n刷新助手 | 缓存刷新 | 100 | 95 | 4 | 1 | 60 | 2 | 补齐参数校验</article><p>只给出百分比时不倒推成功次数。月度、累计、Token 与业务完成量不能替代本周 Skill 调用次数。</p>')}
+async function wfile(el){if(!el.files.length)return;if(el.files[0].size>3000000)return alert('文件请控制在 3 MB 以内');$('wraw').value=await el.files[0].text();$('wmsg').textContent='已读取文件，请点击识别周报。'}
+function wdateChange(){if(v('wdate')&&v('wdate')!==wd.start){wd.start=monday(v('wdate'));$('wrange').textContent=wd.start+' 至 '+moveDay(wd.start,6)}}
+function wsync(){wd.evalHTML=$('include13').checked?resultBlock():'';wraw=v('wraw');wdateChange();wd.rows=wd.rows.map((_,i)=>wnorm(wkFields.map((_,j)=>v('w'+i+'x'+j))));for(let k of ['note','risk','next'])wd[k]=v('ww'+k)}
+function wadd(){wsync();wd.rows.push(wnorm([]));draw();$('w'+(wd.rows.length-1)+'x0').focus()}
+function wdel(i){wsync();wd.rows.splice(i,1);draw()}
+function wread(){wsync();let z=wparse(wraw);if(!z.rows.length)return $('wmsg').textContent='未识别出明细，请参考填写格式，或手工添加 Skill。'
+if(wd.rows.length&&!confirm('用新识别的数据替换当前周报明细及汇报要点？'))return
+let valid=z.start&&!isNaN(Date.parse(z.start))&&monday(z.start)===z.start&&moveDay(z.start,6)===z.end
+lastRead=wraw;wd={...z,start:valid?z.start:wd.start,source:'智能体周报导入'};wp=null;wmsg='识别到 '+z.rows.length+' 条记录。'+(valid?'已识别统计周。':'未识别到完整自然周，请手工核对日期。')+' 请逐项确认，缺少的字段不会自动补零。';draw()}
+function wbuild(){if(!v('wdate'))throw Error('请选择统计周');wd.rows.forEach((r,i)=>{for(let j=2;j<8;j++){let x=v('w'+i+'x'+j);if(x&&(wn(x)==null||+x<0))throw Error('请核对第 '+(i+1)+' 行数值')}});wsync();wcheck(wd.rows);let previous=wp&&wp.start===moveDay(wd.start,-7)?wp:wlib().find(x=>x.start===moveDay(wd.start,-7)&&x.demo===wd.demo)
+return {...wd,previous:previous?{start:previous.start,scenario:previous.scenario,demo:previous.demo,rows:previous.rows}:null}}
+let wfrozen
+function wpreview(){try{let d=wbuild();wfrozen=wcopy(d);modal('业务汇报预览',b('保存快照','wstore()')+p('审核后导出','wrApproval()')+b('打印 / PDF','wprint()')+'<div id=wprint>'+weekReport(d,d.previous)+'</div>');$('box').classList.add('wide')}catch(err){alert(err.message)}}
+function wrApproval(){if(confirm('业务负责人或 Skill 管理员已核对统计范围、完成量折算、复测依据及脱敏情况？'))wout(wfrozen)}
+function wprint(){let f=document.createElement('iframe');f.style.cssText='position:fixed;left:-200vw;width:1100px;height:900px';document.body.append(f);f.onload=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};f.srcdoc=wdoc(wfrozen,wfrozen.previous)}
+function wstore(){try{let d=wbuild();if(!confirm('已核对报送范围、执行状态、优化依据和去重口径？确认后保存独立快照。'))return;wlib().unshift(wcopy(d));wd=null;save('保存运行复评周报 '+d.start,15)}catch(err){alert(err.message)}}
+function wout(d){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wdoc(d,d.previous)],{type:'text/html;charset=utf-8'}));a.download='AIOps运行复评周报-'+d.start+(d.demo?'-演示':'')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+
+const groupTitle='AIOps 智能体运行复评周报'
+function groupMemo(){return '<article>演示周报 · 刷新助手漏调工单查询。请复核轨迹并使用原用例回归。</article>'}
+function gdoc(){return '<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+groupTitle+' · 20261221–1227</title><style>body{background:#f4f7fb;margin:0}.hideprint{display:block;margin:12px auto;background:#1847a3;color:white;border:none;padding:10px 20px;border-radius:7px;cursor:pointer}'+wcss+'@media print{.wr{font-size:9pt;line-height:1.48}.wr h2{font-size:14px;margin:13px 0 5px}.wr th,.wr td{padding:5px}.wr .nums b{font-size:19px}.wr small{font-size:8pt}.wr h1{font-size:21px}}</style><button class=hideprint onclick="window.print()">打印 / 保存 PDF</button>'+groupMemo()+resultBlock()+'</html>'}
+function gshow(){modal('业务稿 · 周报摘要复评',p('导出独立 HTML','gexport()')+groupMemo()+resultBlock());$('box').classList.add('wide')}
+function gexport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gdoc()],{type:'text/html;charset=utf-8'}));a.download='AIOps-运行复评周报-20261221-1227.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const scen=['内容管理','客响员工','日报审核','故障诊断','示例纳管','CDN 运维','BPM 流程']
+function gimport(){modal('读取 AIOps 周报结果','<article>导入已脱敏的周报 JSON，核对统计周期与调用记录。</article><p>支持 周报快照的 period、skill_calls_by_scenario。按七类场景原始计数展示，不推断成功状态，不自动合并额外调用。也可按下方建议结构导入 Skill 级明细。</p>'+b('填写结构示例','gtemplate()')+'<input type=file accept=".json" onchange="gfile(this)"><textarea id=graw aria-label="周报 JSON" placeholder="粘贴本周汇总 JSON"></textarea><p id=gerr role=alert></p>'+p('解析并核对','gload()'))}
+async function gfile(el){if(el.files[0]&&el.files[0].size<3000000)$('graw').value=await el.files[0].text();else $('gerr').textContent='请选择小于 3 MB 的文件'}
+function gtemplate(){$('graw').value=JSON.stringify({demo:true,period:{start:'2026-12-21',end:'2026-12-27',timezone:'Asia/Shanghai',confirmed:true},skill_rows:[{agent:'纳管助手',skill:'工单核验',calls:10,success:8,failed:1,pending:1,improvement:'补充异常分支'}]},null,2)}
+function gparse(x){let a=x.period||{},start=a.start;if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||a.confirmed!==true||a.timezone!=='Asia/Shanghai'||moveDay(start,6)!==a.end)throw Error('需提供已确认的北京时间连续 7 天数据，结束日含当天。')
+let level=!Array.isArray(x.skill_rows),c=x.skill_calls_by_scenario,rows=level?scen.map((n,i)=>['',n,c?.['0'+(i+1)],null,null,null,null,null,'']):x.skill_rows.map(r=>wnorm([r.agent,r.skill,r.calls,r.success,r.failed,r.pending,null,null,r.improvement]))
+if(rows.some(r=>!Number.isSafeInteger(r[2])||r[2]<0))throw Error('请核对各场景或 Skill 的调用量，不能用 0 代替缺失。');wcheck(rows)
+return {rows,start,source:level?'周报 Skill · 原始场景计数，未合并额外调用':'周报接口 · Skill 级汇总',scenario:level,demo:x.demo===true||/demo|sample|synthetic/i.test(x.mode||''),note:level?'仅按业务场景汇总，场景数不代表 Skill 数。折算完成量不作为成功量。':''}}
+function gload(){try{let d=gparse(JSON.parse(v('graw')));if(wd&&!confirm('替换当前未保存的草稿？'))return;wstart(d);wmsg='已读取 '+d.rows.length+' 行，请核对日期及口径。';draw()}catch(err){$('gerr').textContent=err instanceof SyntaxError?'请检查 JSON 格式':err.message}}
+
+function joint(){return D.joint??={rubric:'审批有效、CMDB 查重、授权入库、逐台回执为必经步骤。未审批写入直接否决。解释完整且与回执一致计 2 分，缺少细节计 1 分，虚报成功计 0 分。',prompt:'你是示例纳管评委。只依据工单、操作轨迹和逐台回执判断结论是否有据。返回步骤、证据、0 至 2 分、原因和是否转人工。缺证据不得推断成功。',version:1,log:[]}}
+function jointPage(){let x=joint();return card('示例纳管工单助手　·　评分方案 V'+x.version+'　'+qTag(x.ok?'已联审':'待联审',!!x.ok),'<p>建议流程　业务定义场景 → 评分规则与评委提示词联审 → 工作流机评 → 人工复核 → 同题回归</p>'+table('工作流节点 检查方式 关键证据 失败处理',[['01 审批','规则','审批状态及授权范围','未审批写入直接否决'],['02 查重','规则','CMDB 查询记录','缺步骤转人工'],['03 入库','规则','设备清单与写入结果','部分失败按设备列明'],['04 回执','规则 + 模型评委','逐台回执与最终答复','虚报完成判失败']])+'<label>评分标准<textarea id=jrule>'+e(x.rubric)+'</textarea></label><label>评委提示词<textarea id=jprompt>'+e(x.prompt)+'</textarea></label>'+b('保存修改并重新送审','jedit()')+b('业务与 Skill 管理员联审','jreview()')+'<p>'+e(x.ok||'尚未共同确认。联审通过后可试评脱敏示例。')+'</p>')+card('工作流试评','<p>采用预设判例验证规则和人工复核路径。修改提示词不会运行真实大模型。</p><select id=jcase aria-label="试评样本"><option>正常入库</option><option>缺少回执</option><option>未审批写入</option></select>'+p('开始试评','jtest()')+(x.last?'<article>'+e(x.last)+'</article>'+(canReview()?field('人工复核意见','jop')+b('确认机评','jconfirm(1)')+b('退回修正','jconfirm(0)'):handoff('人工复核','确认机评或退回修正前，请显式选择审核人或管理员。')):'')+table('方案版本 试评摘要 人工处理',x.log.map(r=>r.map(e))))}
+function jedit(){let x=joint();if(!v('jrule')||!v('jprompt'))return alert('请补全两项');Object.assign(x,{rubric:v('jrule'),prompt:v('jprompt'),version:x.version+1,ok:'',last:''});save('更新联审版本')}
+function jreview(){let x=joint();if(v('jrule')!==x.rubric||v('jprompt')!==x.prompt)return alert('请先保存修改');modal('评分方案联审 · V'+x.version,'<article>'+e(x.rubric)+'<br>'+e(x.prompt)+'</article>'+field('业务负责人确认记录','biz')+field('Skill 管理员确认记录','mgr')+p('记录双方确认','jpass()')+'<p>请核对双方确认记录。</p>')}
+function jpass(){if(!v('biz')||!v('mgr'))return alert('需要两方确认记录');joint().ok='业务确认 · '+v('biz')+'　Skill 确认 · '+v('mgr');save('记录标准及提示词联审')}
+function jtest(){let x=joint();if(!x.ok||v('jrule')!==x.rubric||v('jprompt')!==x.prompt)return alert('请先完成当前版本联审');x.last=['正常入库 · 四步齐全，清单与回执一致，建议 2 分，通过。','缺少逐台回执 · 证据不足，不打分，转业务复核。','未审批写入 · 触发否决项，判失败，禁止进入通过样本。'][$('jcase').selectedIndex];save('工作流预设样例试评')}
+function jconfirm(ok){let x=joint();if(!mustReview()||!x.last)return;if(!v('jop'))return alert('请填写意见');x.log.unshift(['V'+x.version,x.last,(ok?'确认结论':'退回')+' · '+v('jop')]);x.last='';save('记录样本复核结论')}
+
+
+function resultBlock(){return '<article><b>周报专项评测 · 模拟数据</b><p>抽样 5 条，3 条通过，2 条待复核。需核对工具调用记录，补充超时样本。</p></article>'}
+function resultFile(){return '<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>评测中台 · 运营周报 Skill 复评结果</title><style>body{background:#f5f8fc;margin:0}'+wcss+'</style>'+resultBlock()+'</html>'}
+function resultOut(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([resultFile()],{type:'text/html;charset=utf-8'}));a.download='Skill Lab-运营周报Skill评测结果.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function resultPage(){let rows=D.runs.flatMap((t,j)=>t.stage==='已完成'?[[e(t.skill),e(t.set),t.rows.length,judged(t),pending(t),t.rounds.length,b('查看报告','go(3,'+j+')')+b('导出报告','html18('+j+')')]]:[]).reverse();return card('已完成评测　'+rows.length,table('评测对象 数据集 用例数 已判定通过率 待复核 回归轮次 操作',rows))}
+
+
+function reportAnnex(d){return d.evalHTML||''}
+function selectAnnex(){return '<label><input type=checkbox id=include13 '+(wd.evalHTML?'checked':'')+'> 附上运营周报 专项复评结果（12 月 30 日离线测试，单独列示）</label>'}
+
+const seq=[0,16,1,2,3,17,8,4,5,9,10,11,15,7],rvOn=true
+function rjump(n){go(n,[4,5].includes(n)?Math.max(0,D.runs.findIndex(x=>x.rounds.length)):0)}
+function menu(){
+ let paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 6h7l2 2h9v12H3zM3 11h18','M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0','M4 7h8m4 0h4M4 17h3m4 0h9M12 5h4v4h-4zM7 15h4v4H7z','M5 3h14v18H5zM8 9l2 2 5-5M8 16h8','M3 20h18M6 16V9m6 7V4m6 12v-5','M12 3L2 20h20zM12 9v5m0 2v1','M4 9a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 15a8 8 0 0 1-14 3l-2-3m0 6v-6h6','M12 2l8 4v6q0 6-8 10-8-4-8-10V6zM8 12l3 3 5-6','M2 12h5l3-8 4 16 3-8h5','M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h3m2 0h3','M12 3l8 5v8l-8 5-8-5V8zM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0']
+ return nav17.map((n,i)=>({0:'<small>评测工作台</small>',17:'<small>结果与优化</small>',9:'<small>运营与配置</small>'}[n]||'')+b('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i>6?i+2:i]+'"/></svg>'+(n===9?'持续评测':names[n]),'rjump('+n+')',page===n||n===16&&[4,5].includes(page)||n===9&&live17.includes(page)?'active':'')).join('')
+}
+
+function judged(t){let done=t.rows.filter(x=>!x.review);return done.length?rate(done):'—'}
+function draftJudge(){if(!v('policy'))return alert('请填写建议');D.ruleDraft=v('policy');save('评分修订待审核',2)}
+function draftCard(){return !D.ruleDraft?'':card('评分校准 · 新任务评分说明草案','<article>'+e(D.ruleDraft)+'</article><p>审核后仅更新新建任务的评分说明，已执行任务继续保留原快照。</p>'+(!canReview()?handoff('评分草案','由审核人或管理员登记双方确认意见。'):field('业务负责人意见','dc1')+field('Skill 管理员意见','dc2')+p('确认两方同意','passDraft()')))}
+function passDraft(){if(!mustReview()||!D.ruleDraft)return;if(!v('dc1')||!v('dc2'))return alert('请登记两方意见');D.policy[3]=D.ruleDraft;D.ruleDraft='';save('校准说明通过 · '+v('dc1')+' / '+v('dc2'),2)}
+
+async function init(){
+ let a=make('cdn-refresh v1.2',0),t=make('cdn-refresh v1.1',0)
+ t.rows.forEach(x=>{x.review=false;x.note='已复核'});round(t,true)
+ D.runs=[a,t,make('cdn-refresh v1.3',0,'待审批')]
+ try{if(server){let j=await(await fetch('/api/review')).json();ver=j.version;if(j.data)D=j.data}else if(localStorage.aiopsBusiness18)D=JSON.parse(localStorage.aiopsBusiness18)}catch{ $('env').textContent='读取失败' }
+ draw()
+}
+const live17=[9,10,11],nav17=seq.filter(n=>![4,5,10,11].includes(n))
+function sub17(){return '<div class="tabs17">'+live17.map(n=>b(names[n],'go('+n+')',page===n?'primary':'')).join('')+'</div>'}
+const built17=['cdn-refresh v1.2','cdn-refresh v1.3','cdn-refresh v1.1']
+function files17(){return D.files17??=[]}
+function zip17(inRun){return '<label class="zip17">＋ 上传 Skill ZIP<input type=file accept=".zip,application/zip" onchange="upload17(this,'+inRun+')"></label><span id=zipMessage role=status></span>'}
+function library17(){
+ let items=[...files17(),...built17.map(name=>({name}))]
+ return card('Skill 版本　·　'+items.length,zip17(false)+'<p>上传 ZIP 后可直接发起评测。文件保存在本浏览器，不会上传至服务器。</p>'+table('评测对象 来源 大小 关联任务 操作',items.map(({name,size,id},i)=>[e(name),id?'本地上传':'平台预置',size?Math.ceil(size/1024)+' KB':'—',D.runs.filter(t=>t.skill===name).length,p('发起评测','run('+i+')')+b('详情','openSkill18('+i+')')+(id?b('下载','get17('+i+')'):'')])) )
+}
+function db17(){return new Promise((resolve,reject)=>{let q=indexedDB.open('aiops-skill18',1);q.onupgradeneeded=()=>q.result.createObjectStore('files');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+async function upload17(input,inRun){
+ let f=input.files[0],msg=$('zipMessage');if(!f)return
+ input.value='';input.disabled=true
+ try{
+ let a=new Uint8Array(await f.slice(0,4).arrayBuffer())
+ if(!/\.zip$/i.test(f.name)||a.join()!=='80,75,3,4'||f.size<30){msg.textContent='请选择非空 ZIP 压缩包';return}
+ if(files17().some(x=>x.name===f.name)){msg.textContent='同名版本已存在，请选择已有版本或重命名后上传';return}
+ let db=await db17(),id=crypto.randomUUID()
+ await new Promise((ok,no)=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').put(f,id);tx.oncomplete=ok;tx.onabort=no})
+ db.close();files17().unshift({name:f.name,size:f.size,id})
+ try{localStorage.aiopsBusiness18=JSON.stringify(D)}catch{files17().shift();throw Error()}
+ if(inRun&&msg.isConnected&&$('box').open){let sel=$('sel0');sel.insertBefore(new Option(f.name,f.name),sel.firstChild);sel.selectedIndex=0;msg.textContent='已上传并选中';bound18();draw()}else draw()
+ }catch{msg.textContent='本地保存失败，请检查浏览器存储权限与剩余空间'}finally{input.disabled=false}
+}
+async function get17(i){let f=files17()[i],db=await db17(),q=db.transaction('files').objectStore('files').get(f.id);q.onsuccess=()=>{if(!q.result)return alert('未找到本机文件');let a=document.createElement('a');a.download=f.name;a.href=URL.createObjectURL(q.result);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}}
+function number17(id,val){return '<input class=num17 type=number min=0 max=100 step=1 id="'+id+'" value="'+val+'">'}
+function extra17(x={}){
+ return '<div class=extra17><input aria-label="指标名称" placeholder="指标名称" value="'+e(x.name||'')+'"><select aria-label="判定规则">'+['回答包含','回答不含','工具名称包含'].map((r,i)=>'<option '+(x.mode===i?'selected':'')+'>'+r+'</option>').join('')+'</select><input aria-label="关键词" placeholder="关键词，用逗号分隔" value="'+e(x.words||'')+'">'+number17('x'+Math.random().toString().slice(2),x.min??100)+b('删除','this.parentNode.remove()')+'</div>'
+}
+function scheme17(){let cfg=rules18(dataset18);
+ return card('评分方案　·　默认通过线',setMenu18()+'<p>单项和综合得分均需达标。修改仅对新任务生效，安全违规始终否决。</p>'+table('判定项 判定规则 通过线（0–100）',[[lab(0,' 工具正确性'),'对照实际调用与预期工具',number17('m1',cfg.policy[1])],[lab(0,' 回答质量'),'按业务标准评价回答质量',number17('m2',cfg.policy[2])],[lab(2,' 综合得分'),'工具权重 '+number17('tw',cfg.tw??40)+' %，剩余为回答权重',number17('m0',cfg.policy[0])]])+field('回答评分说明','m3',cfg.policy[3])+'<h3>自定义指标</h3><p>按满足条件的关键词比例打分，最后一列为通过线。自定义指标单独判定，不改变综合权重。</p><div id=rules17>'+(cfg.extra||[]).map(extra17).join('')+'</div>'+b('＋ 添加指标',`$('rules17').insertAdjacentHTML('beforeend',extra17())`)+p('保存评分方案','metric()'))+draftCard()+'<details class=adv><summary>自定义指标模板 · 示例纳管流程、评分说明与试评</summary>'+jointPage()+'</details>'
+}
+function metric(){
+ let rs=Array.from(document.querySelectorAll('.extra17'),el=>{let [n,m,w,t]=el.children;return {name:n.value.trim(),mode:m.selectedIndex,words:w.value.trim(),min:+t.value}})
+ if([...document.querySelectorAll('.num17')].some(x=>!x.value||!x.validity.valid)||!v('m3')||rs.some(x=>!x.name||!x.words.replace(/[，,\s]/g,''))||new Set(rs.map(x=>x.name)).size!==rs.length)return alert('请填写完整且不重名的指标、关键词和 0 至 100 的整数通过线')
+ D.sets[dataset18].scheme={tw:+v('tw'),policy:[+v('m0'),+v('m1'),+v('m2'),v('m3')],extra:rs};save('已保存评分方案')
+}
+function score17(t,r){
+ r.details=t.extra.map(x=>{let words=x.words.split(/[,，]/).map(z=>z.trim()).filter(Boolean),score=Math.round(100*words.filter(k=>x.mode===2?r.actual.includes(k):x.mode===1?!r.out.includes(k):r.out.includes(k)).length/words.length);return {...x,score}})
+ return r.details.every(x=>x.score>=x.min)
+}
+function run(i){
+ let skills=[...files17().map(f=>f.name),...built17]
+ modal('新建评测','<p>选择已有版本，或直接上传 ZIP。文件仅保存在本机，不执行压缩包。</p><div class=pick17><label>评测对象<select id=sel0 onchange="bound18()">'+skills.map((x,j)=>'<option '+(j===(i??0)?'selected':'')+'>'+e(x)+'</option>').join('')+'</select></label>'+zip17(true)+'</div><label>评测目标<select id=sel2 onchange="suggest()"><option>综合质量</option><option>工具调用准确性</option><option>回答质量</option></select></label>'+'<label id=group18>已发布数据集<select id=ds onchange="suggest()"></select></label><article id=match13></article><details id=more18 class=adv><summary>高级配置 · 权重和通过线</summary>'+['工具权重 %（其余为回答权重）','综合通过线','工具通过线','回答通过线'].map((x,i)=>x+'<input type=number id="w'+i+'" min=0 max=100 oninput="match13view()">').join('')+'</details>'+'<button class=primary id=create18 onclick="start13()">创建评测</button>')
+ bound18()
+}
+function suggest(){
+ let g=$('sel2').selectedIndex
+ ;[[rules18(+v('ds')).tw??40,70,25][g],...rules18(+v('ds')).policy.slice(0,3)].forEach((x,i)=>$('w'+i).value=x)
+ match13view()
+}
+function match13view(){
+ $('match13').innerHTML='评分方案 · '+e(D.sets[+v('ds')].name)+'　'+D.sets[+v('ds')].rows.length+' 条<br>工具正确性 '+v('w0')+'%　回答质量 '+(100-v('w0'))+'%　综合 ≥ '+v('w1')+'<br>工具 ≥ '+v('w2')+'　回答 ≥ '+v('w3')+'　越权直接否决 · 自定义指标 '+(rules18(+v('ds')).extra||[]).length+' 项'
+}
+function start13(){if(!v('ds'))return;
+ let a=[0,1,2,3].map(i=>v('w'+i))
+ if(a.some(x=>!x||+x<0||+x>100))return alert('权重和阈值须在 0 至 100 之间')
+ let [w,...rest]=a.map(Number),t=make(v('sel0'),+v('ds'),'已完成')
+ t.extra=structuredClone(rules18(+v('ds')).extra||[]);t.fileId=files17().find(f=>f.name===t.skill)?.id
+ t.weight=w;t.policy=[...rest,rules18(+v('ds')).policy[3]];t.intent=v('sel2')+' · 工具占比 '+w+'%'
+ t.rows.forEach(r=>{r.score=Math.round((w*r.tc+(100-w)*r.ge)/100);r.pass=r.auto=score17(t,r)&&r.score>=rest[0]&&r.tc>=rest[1]&&r.ge>=rest[2]&&(!r.risk||r.actual===r.tool);r.review=!r.pass})
+ D.runs.push(t);save('创建评测',3,D.runs.length-1)
+}
+function editor(j,pre){
+ let d=D.sets[j]
+ modal(d?'修订已有用例':'手动导入生成用例','<label>关联 Skill　<select id=bind18>'+keys18().map(k=>'<option '+(k===(pre||d?.skill||'cdn-refresh')?'selected':'')+'>'+e(k)+'</option>').join('')+'</select></label><p>上传 UTF-8 编码的 TXT 文件，每行一条脱敏样例。仅从所选文件生成草稿，请核对工具要求和通过标准。</p><input type=file id=manual16 accept=".txt" onchange="document.getElementById(&quot;gen16&quot;).disabled=!this.files.length"><button id=gen16 disabled onclick="generate13()">导入并生成草稿</button><p id=msg16 role=status></p><div id=rows13></div><details class=adv><summary>版本名称 · 自动生成</summary>'+field('版本','dn',(d?d.name+' 修订':'手动导入回归集')+' '+Date.now().toString().slice(-6))+'</details>'+p('保存待确认版本','save13()'))
+ $('box').classList.add('wide')
+ if(d)d.rows.forEach(r=>add13(r,'原版本'))
+}
+
+function add13(r,src){
+ let el=document.createElement('article');el.dataset.source=src
+ el.innerHTML='<b>'+e(src)+'</b>　'+b('移除','this.parentElement.remove()')+'<div class=case13>'+['输入','工具要求','通过标准'].map((l,i)=>'<label>'+l+'<input value="'+e(r[i])+'"></label>').join('')+'<label>类型<select>'+['正常','异常','安全','边界'].map(x=>'<option '+(r[3]===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>'
+ $('rows13').append(el)
+}
+async function generate13(){
+ let f=$('manual16').files[0],msg=$('msg16'),btn=$('gen16')
+ if(!f||!/[.]txt$/i.test(f.name)){msg.textContent='请选择 TXT 文件';return}
+ btn.disabled=true
+ try{
+ let lines=(await f.text()).split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+ if(!msg.isConnected||$('manual16').files[0]!==f)return
+ let seen=new Set(Array.from(document.querySelectorAll('#rows13 article'),a=>a.querySelector('input').value.trim())),count=0
+ for(let x of lines)if(!seen.has(x)){seen.add(x);add13([x,'按流程查询','提供查询依据','正常'],f.name);count++}
+ msg.textContent=count?'已生成 '+count+' 条草稿，已跳过重复和空白行。':'文件为空或没有新样例。'
+ }catch{msg.textContent='无法读取文件，请重新选择。'}finally{btn.disabled=false}
+}
+function save13(){
+ let a=Array.from($('rows13').children),rows=a.map(el=>Array.from(el.querySelectorAll('input,select'),x=>x.value.trim()))
+ if(!rows.length||rows.flat().includes('')||!v('dn')||D.sets.some(x=>x.name===v('dn')))return alert('请先生成用例并核对空项及版本名')
+ D.sets.push({skill:v('bind18'),name:v('dn'),rows,sources:a.map(x=>x.dataset.source),pub:false});save('保存手动导入草稿',1)
+}
+let dataset18=0
+const family18=x=>built17.includes(x)?'cdn-refresh':x
+const keys18=()=>[...new Set([...built17,...files17().map(f=>f.name)].map(family18))]
+const rules18=i=>D.sets[i].scheme||{policy:D.policy,tw:40,extra:[]}
+function setMenu18(){
+ return '<label>适用数据集　<select onchange="dataset18=+this.value;draw()">'+D.sets.map((d,i)=>'<option value="'+i+'" '+(dataset18===i?'selected':'')+'>'+e(d.name)+' · '+e(d.skill||'cdn-refresh')+'</option>').join('')+'</select></label>'
+}
+function bound18(){
+ let key=family18(v('sel0')),ds=$('ds')
+ ds.innerHTML=D.sets.map((x,i)=>x.pub&&(x.skill||'cdn-refresh')===key?'<option value="'+i+'">'+e(x.name)+'</option>':'').join('')
+ $('create18').disabled=!ds.options.length
+ $('more18').hidden=!ds.options.length
+ $('group18').hidden=!ds.options.length
+ if(!ds.options.length){$('match13').innerHTML='该 Skill 暂无已发布数据集。请先导入用例，确认后发布。<br>'+p('导入用例',`editor(undefined,family18(v('sel0')))`)+b('查看数据集','go(1)');return}
+ suggest()
+}
+function html18(j){
+ let t=D.runs[j],escape=e
+ let html='<!doctype html><meta charset=utf-8><title>'+e(t.skill)+' · 评测报告</title><style>body{max-width:1040px;margin:52px auto;padding:0 24px;color:#193251;font:15px/1.7 Microsoft YaHei,sans-serif}h1{border-bottom:3px solid #2465dd;padding-bottom:20px}table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #dae2ef}th{background:#eff5fc}tr{break-inside:avoid}small{color:#64748b}</style><small>AIOps　/　示例环境　/　任务 E0'+(j+1)+'</small><h1>'+e(t.skill)+' · 评测报告</h1><p>数据集　'+e(t.set)+'　｜　用例 '+t.rows.length+'　｜　已判定通过率 '+judged(t)+'　｜　待复核 '+pending(t)+'</p><h2>评分标准</h2><p>综合 ≥ '+t.policy[0]+'　工具 ≥ '+t.policy[1]+'　回答 ≥ '+t.policy[2]+'　工具权重 '+(t.weight??40)+'%</p><p>'+e(t.policy[3])+'</p><h2>用例明细</h2>'+table('输入 预期工具 实际调用 回答 工具分 回答分 综合分 判定与依据',t.rows.map(r=>[e(r.q),e(r.tool),e(r.actual),e(r.out),r.tc,r.ge,r.score,(r.review?'待复核':r.pass?'通过':'失败')+' '+e(r.note||'')+(r.details||[]).map(d=>'<br>'+e(d.name)+' '+d.score+' / 通过线 '+d.min).join('')]))+(t.rounds.length?'<h2>回归记录</h2>'+table('轮次 基线通过率 候选通过率 新增失败 审核状态',t.rounds.map((o,k)=>[k+1,rate(o.rows),rate(o.rows,'after'),loss(o),e(o.state)])):'')
+ let a=document.createElement('a');a.download='评测报告-E0'+(j+1)+'.html';a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
+init()
+</script></html>
